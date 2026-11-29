@@ -17,7 +17,6 @@
 <body>
 <a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
 <div class="site-shell">
-  {% if not PAYMENTS_ENABLED %}<div class="notice-bar" role="note">{% trans "Catalog mode: browse and get free products. Paid checkout is not enabled yet." %}</div>{% endif %}
   {% include "public/components/navbar.html" %}
   <main id="main" class="site-main {% block main_class %}{% endblock %}">
     <div class="container">
