@@ -37,15 +37,29 @@ def env_list(name, default=""):
 ENVIRONMENT = env("ENVIRONMENT", "development")
 DEBUG = env_bool("DEBUG", False)
 SECRET_KEY = env("SECRET_KEY")
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
-# Render expose automatiquement le nom d'hôte public du service
-_render_host = env("RENDER_EXTERNAL_HOSTNAME")
+# Domaines autorisés. Le domaine personnalisé de production est inclus par défaut
+# pour éviter l'erreur Django DisallowedHost (HTTP 400) sur Render.
+# Vous pouvez remplacer cette liste dans Render avec la variable ALLOWED_HOSTS.
+ALLOWED_HOSTS = env_list(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,market.indpns.com,inmarket-9o6a.onrender.com",
+)
+
+# Origines HTTPS autorisées pour les formulaires et requêtes protégés par CSRF.
+# Les origines doivent inclure le schéma (https://), contrairement à ALLOWED_HOSTS.
+CSRF_TRUSTED_ORIGINS = env_list(
+    "CSRF_TRUSTED_ORIGINS",
+    "https://market.indpns.com",
+)
+
+# Render expose automatiquement le nom d'hôte public du service.
+_render_host = env("RENDER_EXTERNAL_HOSTNAME").strip().lower().rstrip(".")
 if _render_host:
     if _render_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_render_host)
-    if "https://" + _render_host not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append("https://" + _render_host)
+    _render_origin = "https://" + _render_host
+    if _render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_render_origin)
 SITE_URL = env("SITE_URL", ("https://" + _render_host) if _render_host else "http://localhost:8000").rstrip("/")
 SITE_NAME = "INDPNS Market"
 
