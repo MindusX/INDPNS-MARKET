@@ -37,6 +37,13 @@ def home(request):
         "categories": Category.objects.filter(parent__isnull=True, is_active=True)[:8],
         "recommended": [],
         "plans_url": "sellers:pricing",
+        "free_products": base.filter(base_price=0).order_by("-published_at")[:4],
+        "stats": {
+            "products": Product.objects.public().count(),
+            "free": Product.objects.public().filter(base_price=0).count(),
+            "shops": Shop.objects.filter(is_active=True, products__status="approved").distinct().count(),
+            "categories": Category.objects.filter(is_active=True).count(),
+        },
     }
     if request.user.is_authenticated:
         cat_ids = list(Favorite.objects.filter(user=request.user).values_list("product__category_id", flat=True)[:20])
