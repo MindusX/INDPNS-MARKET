@@ -16,6 +16,7 @@ from apps.accounts.models import LoginEvent, UserSession
 from apps.commissions.models import LedgerEntry
 from apps.commissions.services import seller_available, seller_balance
 from apps.core.permissions import seller_required
+from apps.core.storage import missing_media_names
 from apps.core.ratelimit import ratelimit
 from apps.core.services import audit
 from apps.licenses.models import License
@@ -230,6 +231,8 @@ def product_edit(request, pk, step="info"):
                 img.save()
                 return redirect("dashboard:product_edit", pk=product.pk, step="media")
             extra["gform"] = gform
+            names = ([product.cover.name] if product.cover else []) + [i.image.name for i in product.images.all()]
+            extra["missing_media"] = missing_media_names(names)      # fichiers perdus (ancien disque éphémère) : à renvoyer
     elif step == "files":
         form = VersionForm(request.POST or None, request.FILES or None)
         if request.method == "POST" and editable and form.is_valid():

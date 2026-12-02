@@ -29,13 +29,14 @@ from apps.commissions.services import platform_revenue
 from apps.core.models import AuditLog, ContactMessage
 from apps.core.permissions import owner_email, owner_required
 from apps.core.services import audit
+from apps.core.storage import missing_media_names
 from apps.moderation.services import ModerationError, decide
 from apps.notifications.models import Notification
 from apps.orders.models import Order
 from apps.orders.services import OrderError, refund_order
 from apps.payouts.models import Payout
 from apps.payouts.services import PayoutError, approve_payout, mark_paid, reject_payout
-from apps.products.models import Product, ProductReport
+from apps.products.models import Product, ProductImage, ProductReport
 from apps.sellers.models import IdentityVerification, SellerPlan
 
 from .forms_admin import AnnouncementForm, PlanAdminForm
@@ -432,6 +433,17 @@ def admin_system(request):
         return {"label": label, "value": value, "state": state, "hint": hint}
 
     yes, no = _("Configured"), _("Not configured")
+    backend = settings.STORAGES["default"]["BACKEND"]
+    if settings.S3_ENABLED:
+        storage_row = row(_("Public images storage"), "S3", "ok", _("Images are served from the bucket address: it must allow public reads."))
+    elif backend.endswith("DatabaseStorage"):
+        storage_row = row(_("Public images storage"), _("Database (permanent)"), "ok")
+    else:
+        storage_row = row(_("Public images storage"), _("Server disk"), "warn", _("Erased at every deploy on Render. Use S3 or the database storage."))
+    refs = list(Product.objects.exclude(cover="").values_list("cover", flat=True)[:2000]) + list(ProductImage.objects.values_list("image", flat=True)[:2000])
+    lost = missing_media_names(refs)
+    media_row = row(_("Product images"), _("%(ok)s found · %(lost)s missing") % {"ok": len(set(refs)) - len(lost), "lost": len(lost)},
+                    "warn" if lost else "ok", _("Sellers must upload these images again. Run: python manage.py check_media") if lost else "")
     ok_or_warn = lambda flag: "ok" if flag else "warn"   # noqa: E731
     groups = [
         (_("Access"), [
@@ -453,6 +465,7 @@ def admin_system(request):
             row(_("Payments"), yes if payments_enabled() else _("Catalog mode (payments off)"), "ok" if payments_enabled() else "warn"),
             row(_("File storage (S3)"), yes if settings.S3_ENABLED else _("Database storage"), "ok" if settings.S3_ENABLED else "muted"),
             row(_("Redis / background tasks"), yes if settings.CELERY_ENABLED else no, "ok" if settings.CELERY_ENABLED else "muted"),
+            storage_row, media_row,
             row(_("Identity documents encryption"), yes if encryption_available() else no, ok_or_warn(encryption_available())),
             row(_("Error monitoring (Sentry)"), yes if settings.SENTRY_DSN else no, "ok" if settings.SENTRY_DSN else "muted"),
         ]),

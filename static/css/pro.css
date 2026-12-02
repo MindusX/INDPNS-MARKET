@@ -27,6 +27,9 @@ body.pro .btn { font-weight: 600; transition: background var(--t-fast), border-c
 body.pro .badge, body.pro .chip { border-radius: 6px; }
 body.pro .input:focus, body.pro .field input:focus, body.pro .field select:focus, body.pro .field textarea:focus { box-shadow: none; outline: 2px solid var(--color-accent-2); outline-offset: 1px; }
 
+/* image introuvable remplacée par le visuel neutre : centrée, jamais rognée */
+body.pro img[data-media-missing] { object-fit: contain; background: var(--color-surface-2); }
+
 /* tableaux : filets fins, en-têtes discrets */
 body.pro .table { border-collapse: collapse; width: 100%; }
 body.pro .table th { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); background: transparent; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--color-border-strong); }

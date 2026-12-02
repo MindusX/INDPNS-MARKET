@@ -12,5 +12,6 @@ import { initFullMenu } from "./modules/fullmenu.js";
 import { initPublicSidebar } from "./modules/public_sidebar.js";
 import { initProfile } from "./modules/profile.js";
 import { initConnect } from "./modules/connect.js";
+import { initMediaFallback } from "./modules/media_fallback.js";
 
-initTheme(); initNav(); initFavorites(); initPricing(); initGallery(); initFilters(); initPWA(); initUI(); initSidebar(); initLegal(); initFullMenu(); initPublicSidebar(); initProfile(); initConnect();
+initTheme(); initNav(); initFavorites(); initPricing(); initGallery(); initFilters(); initPWA(); initUI(); initSidebar(); initLegal(); initFullMenu(); initPublicSidebar(); initProfile(); initConnect(); initMediaFallback();

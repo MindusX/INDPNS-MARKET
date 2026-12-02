@@ -150,6 +150,7 @@ def stored_media(request, name):
     Défense en profondeur : seuls les vrais types image sont affichés ; tout le reste est forcé en téléchargement ;
     la CSP « sandbox » neutralise tout script, même dans un SVG."""
     from .models import StoredFile
+    from .storage import sniff_image_type
 
     row = StoredFile.objects.filter(name=name).first()
     if row is None:
@@ -161,8 +162,11 @@ def stored_media(request, name):
     if request.headers.get("If-None-Match") == etag:
         resp = HttpResponseNotModified()
     else:
-        is_image = (row.content_type or "").startswith("image/") and row.content_type != "image/svg+xml"
-        resp = HttpResponse(bytes(row.content), content_type=row.content_type if is_image else "application/octet-stream")
+        data = bytes(row.content)
+        declared = row.content_type if (row.content_type or "").startswith("image/") and row.content_type != "image/svg+xml" else ""
+        ctype = sniff_image_type(data) or declared          # le contenu prime : un type enregistré absent ou inexact ne casse plus l'image
+        is_image = bool(ctype)
+        resp = HttpResponse(data, content_type=ctype if is_image else "application/octet-stream")
         if not is_image:
             resp["Content-Disposition"] = "attachment"
     resp["ETag"] = etag

@@ -4,6 +4,7 @@
   <div class="side-title">{% if space == "seller" %}{% trans "Seller" %}{% elif space == "admin" %}{% trans "Administration" %}{% else %}{% trans "My account" %}{% endif %}</div>
   {% for item in menu %}<a class="side-link {% if current_view == item.url_name %}active{% endif %}" href="{% url item.url_name %}" title="{{ item.label }}" {% if current_view == item.url_name %}aria-current="page"{% endif %}>{% icon item.icon 20 %}<span class="side-label">{{ item.label }}</span></a>{% endfor %}
   <div class="side-foot">
+    {% if user.is_internal and space != "admin" %}<a class="side-link" href="{% url 'dashboard:admin_home' %}" title="{% trans 'Administration' %}">{% icon "shield" 20 %}<span class="side-label">{% trans "Administration" %}</span></a>{% endif %}
     <a class="side-link" href="{% url 'products:explore' %}" title="{% trans 'Marketplace' %}">{% icon "store" 20 %}<span class="side-label">{% trans "Marketplace" %}</span></a>
     {% if user.is_staff %}<a class="side-link" href="{% url 'admin:index' %}">{% icon "settings" 20 %}<span class="side-label">Django admin</span></a>{% endif %}
     <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="side-link" style="width:100%;background:none;border:0;font:inherit;cursor:pointer" type="submit">{% icon "logout" 20 %}<span class="side-label">{% trans "Log out" %}</span></button></form>

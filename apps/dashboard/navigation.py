@@ -47,11 +47,11 @@ MENUS = {
 
 
 def spaces_for(user):
+    """Espaces proposés dans le sélecteur de la barre du haut : acheteur et vendeur seulement.
+    L'administration n'y figure plus : son lien est dans la barre latérale (propriétaire uniquement)."""
     s = [("buyer", _("Buyer"), "dashboard:buyer_home")]
     if user.is_seller:
         s.append(("seller", _("Seller"), "dashboard:seller_home"))
-    if user.is_internal:
-        s.append(("admin", _("Admin"), "dashboard:admin_home"))
     return s
 
 
