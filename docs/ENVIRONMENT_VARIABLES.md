@@ -37,5 +37,6 @@ Les valeurs d'exemple ci-dessous sont **fictives**.
 | `ANTIVIRUS_ENABLED` `ANTIVIRUS_REQUIRED` `ANTIVIRUS_CLAMD_HOST` `ANTIVIRUS_CLAMD_PORT` | ClamAV (clamd) | Non | serveur clamd à héberger | |
 | `MAX_PRODUCT_FILE_MB` `MAX_IMAGE_MB` `BLOCKED_ARCHIVE_EXTENSIONS` … | Limites d'upload | Non | — | `200` |
 | `ADMIN_URL` | Chemin de l'admin Django (changez-le) | Non | — | `gestion-7f3k/` |
+| `ADMIN_EMAIL` | Seul compte (e-mail confirmé) autorisé dans le tableau de bord administrateur `/dashboard/admin/` et dans l'admin Django | Non | — | `parisienthis@gmail.com` (défaut) |
 | `SENTRY_DSN` | Suivi d'erreurs | Non | sentry.io | |
 | `BOOTSTRAP_MIGRATIONS` | `1` = génère les migrations initiales au build si le dépôt n'en a pas | Non | — | `0` |

@@ -1,0 +1,23 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Messages" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Messages" %}</h1><p class="muted">{% trans "Messages sent through the contact form." %}</p></div>
+  <form method="get" class="inline-search"><input type="hidden" name="filter" value="{{ flt }}"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search messages' %}"></form></div>
+<nav class="subtabs" aria-label="{% trans 'Filter messages' %}">
+  <a class="{% if flt == 'open' %}active{% endif %}" href="?filter=open&q={{ q|urlencode }}">{% trans "To handle" %} <span>{{ counts.open }}</span></a>
+  <a class="{% if flt == 'done' %}active{% endif %}" href="?filter=done&q={{ q|urlencode }}">{% trans "Handled" %} <span>{{ counts.done }}</span></a>
+  <a class="{% if flt == 'all' %}active{% endif %}" href="?filter=all&q={{ q|urlencode }}">{% trans "All" %} <span>{{ counts.all }}</span></a>
+</nav>
+<div class="msg-list">
+{% for m in page %}<details class="msg{% if not m.handled %} unread{% endif %}">
+  <summary><span class="msg-from">{{ m.name }} <span class="muted">&lt;{{ m.email }}&gt;</span></span><span class="msg-subject">{{ m.subject }}</span><span class="muted msg-date">{{ m.created_at|date:"DATETIME_FORMAT" }}</span></summary>
+  <div class="msg-body">{{ m.message|linebreaksbr }}</div>
+  <div class="ad-actions">
+    <a class="btn btn-sm btn-primary" href="mailto:{{ m.email }}?subject={{ m.subject|urlencode }}">{% trans "Reply by email" %}</a>
+    <form method="post" class="ad-inline">{% csrf_token %}<input type="hidden" name="message_id" value="{{ m.pk }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm" type="submit">{% if m.handled %}{% trans "Mark as to handle" %}{% else %}{% trans "Mark as handled" %}{% endif %}</button></form>
+    <form method="post" class="ad-inline" onsubmit="return confirm('{% trans "Delete this message?" %}')">{% csrf_token %}<input type="hidden" name="message_id" value="{{ m.pk }}"><input type="hidden" name="action" value="delete"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-danger" type="submit">{% trans "Delete" %}</button></form>
+  </div>
+</details>{% empty %}<div class="empty"><h3>{% trans "No messages here" %}</h3></div>{% endfor %}
+</div>
+{% include "dashboard/components/pagination.html" %}{% endblock %}

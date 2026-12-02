@@ -1,10 +1,23 @@
 {% extends "dashboard/base_dashboard.html" %}
 {% load i18n core_tags %}
 {% block title %}{% trans "Users" %}{% endblock %}
-{% block content %}<div class="page-head"><h1>{% trans "Users" %}</h1><form method="get"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search email or name' %}"></form></div>
-<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "User" %}</th><th>{% trans "Role" %}</th><th>{% trans "Verified" %}</th><th>{% trans "Active" %}</th><th></th></tr></thead><tbody>
-{% for u in page %}<tr><td>{{ u.email }}<div class="muted">{{ u.display_name }}</div></td>
-<td><form method="post" style="display:flex;gap:6px">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.pk }}"><input type="hidden" name="action" value="role"><select class="input" name="role">{% for r in roles %}<option value="{{ r }}" {% if u.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select><button class="btn btn-sm" type="submit">{% trans "Set" %}</button></form></td>
-<td>{% if u.email_verified %}✓{% else %}—{% endif %}</td><td>{% if u.is_active %}✓{% else %}✕{% endif %}</td>
-<td><form method="post">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.pk }}"><input type="hidden" name="action" value="toggle_active"><button class="btn btn-sm" type="submit">{% if u.is_active %}{% trans "Deactivate" %}{% else %}{% trans "Activate" %}{% endif %}</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Users" %}</h1><p class="muted">{% trans "Search accounts, suspend or reactivate them, and close their sessions." %}</p></div>
+  <form method="get" class="inline-search"><input type="hidden" name="filter" value="{{ flt }}"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search email or name' %}"></form></div>
+<nav class="subtabs" aria-label="{% trans 'Filter users' %}">
+  <a class="{% if flt == 'all' %}active{% endif %}" href="?filter=all&q={{ q|urlencode }}">{% trans "All" %} <span>{{ counts.all }}</span></a>
+  <a class="{% if flt == 'active' %}active{% endif %}" href="?filter=active&q={{ q|urlencode }}">{% trans "Active" %} <span>{{ counts.active }}</span></a>
+  <a class="{% if flt == 'suspended' %}active{% endif %}" href="?filter=suspended&q={{ q|urlencode }}">{% trans "Suspended" %} <span>{{ counts.suspended }}</span></a>
+  <a class="{% if flt == 'unverified' %}active{% endif %}" href="?filter=unverified&q={{ q|urlencode }}">{% trans "Email not confirmed" %} <span>{{ counts.unverified }}</span></a>
+  <a class="{% if flt == 'sellers' %}active{% endif %}" href="?filter=sellers&q={{ q|urlencode }}">{% trans "Sellers" %} <span>{{ counts.sellers }}</span></a>
+</nav>
+<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "User" %}</th><th>{% trans "Status" %}</th><th>{% trans "Joined" %}</th><th>{% trans "Last login" %}</th><th></th></tr></thead><tbody>
+{% for u in page %}<tr>
+  <td>{{ u.email }}<div class="muted">{{ u.display_name|default:"—" }}</div></td>
+  <td>{% if not u.is_active %}<span class="badge badge-danger">{% trans "Suspended" %}</span> {% endif %}{% if not u.email_verified %}<span class="badge badge-warning">{% trans "Email not confirmed" %}</span> {% endif %}{% if u.shop %}<span class="badge">{% trans "Seller" %}</span> {% endif %}{% if u.email|lower == owner %}<span class="badge badge-premium">{% trans "Owner" %}</span>{% endif %}{% if u.is_active and u.email_verified and not u.shop and u.email|lower != owner %}<span class="muted">—</span>{% endif %}</td>
+  <td>{{ u.date_joined|date:"DATE_FORMAT" }}</td>
+  <td>{{ u.last_login|date:"DATETIME_FORMAT"|default:"—" }}</td>
+  <td><a class="btn btn-sm" href="{% url 'dashboard:admin_user_detail' u.pk %}">{% trans "Manage" %}</a></td>
+</tr>{% empty %}<tr><td colspan="5" class="muted">{% trans "No users match." %}</td></tr>{% endfor %}
+</tbody></table></div>
 {% include "dashboard/components/pagination.html" %}{% endblock %}

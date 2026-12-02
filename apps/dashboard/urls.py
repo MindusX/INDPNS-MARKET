@@ -3,6 +3,7 @@ from django.urls import path, reverse_lazy
 
 from . import views as v
 from . import views_connect as vc
+from . import views_admin as va
 from . import views_kyc as vk
 
 app_name = "dashboard"
@@ -40,16 +41,25 @@ urlpatterns = [
     path("seller/payout-methods/paypal/callback/", vc.seller_paypal_callback, name="seller_paypal_callback"),
     path("seller/payout-methods/stripe/return/", vc.seller_stripe_return, name="seller_stripe_return"),
     path("seller/payout-methods/stripe/refresh/", vc.seller_stripe_refresh, name="seller_stripe_refresh"),
-    # admin
-    path("admin/", v.admin_home, name="admin_home"),
-    path("admin/moderation/", v.admin_moderation, name="admin_moderation"),
-    path("admin/moderation/<int:pk>/", v.admin_moderation_detail, name="admin_moderation_detail"),
-    path("admin/users/", v.admin_users, name="admin_users"),
-    path("admin/orders/", v.admin_orders, name="admin_orders"),
-    path("admin/payouts/", v.admin_payouts, name="admin_payouts"),
+    # administration : réservée au propriétaire (ADMIN_EMAIL) — voir views_admin.py
+    path("admin/", va.admin_home, name="admin_home"),
+    path("admin/users/", va.admin_users, name="admin_users"),
+    path("admin/users/<int:pk>/", va.admin_user_detail, name="admin_user_detail"),
+    path("admin/products/", va.admin_products, name="admin_products"),
+    path("admin/moderation/", va.admin_moderation, name="admin_moderation"),
+    path("admin/moderation/<int:pk>/", va.admin_moderation_detail, name="admin_moderation_detail"),
+    path("admin/orders/", va.admin_orders, name="admin_orders"),
+    path("admin/payouts/", va.admin_payouts, name="admin_payouts"),
     path("admin/kyc/", vk.admin_kyc, name="admin_kyc"),
     path("admin/kyc/<int:pk>/", vk.admin_kyc_detail, name="admin_kyc_detail"),
     path("admin/kyc/<int:pk>/document/<int:doc_id>/", vk.admin_kyc_document, name="admin_kyc_document"),
-    path("admin/reports/", v.admin_reports, name="admin_reports"),
-    path("admin/audit/", v.admin_audit, name="admin_audit"),
+    path("admin/reports/", va.admin_reports, name="admin_reports"),
+    path("admin/plans/", va.admin_plans, name="admin_plans"),
+    path("admin/plans/new/", va.admin_plan_edit, name="admin_plan_new"),
+    path("admin/plans/<int:pk>/", va.admin_plan_edit, name="admin_plan_edit"),
+    path("admin/messages/", va.admin_messages, name="admin_messages"),
+    path("admin/announcements/", va.admin_announce, name="admin_announce"),
+    path("admin/security/", va.admin_security, name="admin_security"),
+    path("admin/audit/", va.admin_audit, name="admin_audit"),
+    path("admin/system/", va.admin_system, name="admin_system"),
 ]

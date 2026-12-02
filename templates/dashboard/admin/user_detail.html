@@ -1,0 +1,47 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{{ target.email }}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> › <a href="{% url 'dashboard:admin_users' %}">{% trans "Users" %}</a> › {{ target.email }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ target.email }}</h1><p class="muted">{{ target.display_name|default:"—" }}</p></div>
+  <div>{% if not target.is_active %}<span class="badge badge-danger">{% trans "Suspended" %}</span> {% endif %}{% if not target.email_verified %}<span class="badge badge-warning">{% trans "Email not confirmed" %}</span> {% endif %}{% if shop %}<span class="badge">{% trans "Seller" %}</span>{% endif %}</div></div>
+
+{% if last_suspension %}<div class="notice"><strong>{% trans "Suspended" %}</strong> · {{ last_suspension.created_at|date:"DATETIME_FORMAT" }}{% if last_suspension.metadata.reason %} — {{ last_suspension.metadata.reason }}{% endif %}</div>{% endif %}
+
+<div class="stats">
+  <div class="stat"><div class="v">{{ n_orders }}</div><div class="l">{% trans "Paid orders" %}</div></div>
+  <div class="stat"><div class="v">{{ spent|money }}</div><div class="l">{% trans "Total spent" %}</div></div>
+  {% if shop %}<div class="stat"><div class="v">{{ n_products }}</div><div class="l">{% trans "Products" %}</div></div>{% endif %}
+  <div class="stat"><div class="v">{{ target.date_joined|date:"DATE_FORMAT" }}</div><div class="l">{% trans "Joined" %}</div></div>
+</div>
+
+<h2 class="sect-title">{% trans "Actions" %}</h2>
+<div class="ad-actions">
+  {% if target.is_active %}
+  {% if is_me %}<p class="muted">{% trans "This is your own account: it cannot be suspended." %}</p>{% else %}
+  <form method="post" class="ad-inline" onsubmit="return confirm('{% trans "Suspend this account and close its sessions?" %}')">{% csrf_token %}<input type="hidden" name="action" value="suspend">
+    <input class="input" name="reason" maxlength="300" required placeholder="{% trans 'Reason (kept in the audit log)' %}"><button class="btn btn-danger" type="submit">{% trans "Suspend" %}</button></form>
+  {% endif %}
+  {% else %}
+  <form method="post" class="ad-inline">{% csrf_token %}<input type="hidden" name="action" value="reactivate"><button class="btn btn-primary" type="submit">{% trans "Reactivate account" %}</button></form>
+  {% endif %}
+  {% if not target.email_verified %}<form method="post" class="ad-inline">{% csrf_token %}<input type="hidden" name="action" value="verify_email"><button class="btn" type="submit">{% trans "Mark email as confirmed" %}</button></form>{% endif %}
+  <form method="post" class="ad-inline">{% csrf_token %}<input type="hidden" name="action" value="logout_all"><button class="btn" type="submit">{% trans "Close all sessions" %}</button></form>
+</div>
+
+<div class="ad-cols">
+  <section><h2 class="sect-title">{% trans "Recent sign-ins" %}</h2>
+    <div class="card table-wrap"><table class="table"><tbody>
+      {% for e in logins %}<tr><td>{{ e.created_at|date:"DATETIME_FORMAT" }}</td><td>{% if e.success %}<span class="badge badge-success">{% trans "OK" %}</span>{% else %}<span class="badge badge-danger">{% trans "Failed" %}</span>{% endif %}</td><td>{{ e.ip|default:"—" }}</td></tr>{% empty %}<tr><td class="muted">{% trans "No sign-ins recorded." %}</td></tr>{% endfor %}
+    </tbody></table></div></section>
+  <section><h2 class="sect-title">{% trans "Open sessions" %}</h2>
+    <div class="card table-wrap"><table class="table"><tbody>
+      {% for s in sessions %}<tr><td>{{ s.last_seen|date:"DATETIME_FORMAT" }}</td><td>{{ s.ip|default:"—" }}</td><td class="muted">{{ s.user_agent|truncatechars:40 }}</td></tr>{% empty %}<tr><td class="muted">{% trans "No open session." %}</td></tr>{% endfor %}
+    </tbody></table></div></section>
+</div>
+
+{% if history %}<h2 class="sect-title">{% trans "Admin history for this account" %}</h2>
+<div class="card table-wrap"><table class="table"><tbody>
+  {% for a in history %}<tr><td>{{ a.created_at|date:"DATETIME_FORMAT" }}</td><td><code>{{ a.action }}</code></td><td class="muted">{{ a.metadata.reason|default:"" }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

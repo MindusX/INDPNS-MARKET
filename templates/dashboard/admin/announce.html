@@ -1,0 +1,21 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Announcements" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Announcements" %}</h1><p class="muted">{% trans "Send a notification to users. It appears in their notification list; no email is sent." %}</p></div></div>
+<form method="post" class="form-card ad-form" novalidate onsubmit="return confirm('{% trans "Send this announcement now?" %}')">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="ad-form-grid">
+    <div class="field">{{ form.audience.label_tag }}{{ form.audience }}{{ form.audience.errors }}</div>
+    <div class="field">{{ form.user_email.label_tag }}{{ form.user_email }}{{ form.user_email.errors }}</div>
+  </div>
+  <div class="field">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+  <div class="field">{{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}</div>
+  <div class="field">{{ form.url.label_tag }}{{ form.url }}{% if form.url.help_text %}<div class="help">{{ form.url.help_text }}</div>{% endif %}{{ form.url.errors }}</div>
+  <div class="ad-actions"><button class="btn btn-primary" type="submit">{% icon "bell" 16 %} {% trans "Send announcement" %}</button></div>
+</form>
+{% if sent %}<h2 class="sect-title">{% trans "Recently sent" %}</h2>
+<div class="card table-wrap"><table class="table"><tbody>
+  {% for a in sent %}<tr><td>{{ a.created_at|date:"DATETIME_FORMAT" }}</td><td>{{ a.metadata.title }}</td><td>{{ a.metadata.audience }}</td><td>{{ a.metadata.count }} {% trans "recipients" %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

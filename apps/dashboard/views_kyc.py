@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
 from apps.core.crypto import encryption_available
-from apps.core.permissions import seller_required, staff_role_required
+from apps.core.permissions import owner_required, seller_required
 from apps.core.ratelimit import ratelimit
 from apps.core.services import audit
 from apps.sellers import kyc
@@ -53,8 +53,8 @@ def seller_verification(request):
         kyc_available=encryption_available()))
 
 
-# ------------------------------------------------------------------ côté équipe (administrateurs)
-@staff_role_required("admin")
+# ------------------------------------------------------------------ côté administration (propriétaire uniquement)
+@owner_required
 def admin_kyc(request):
     status = request.GET.get("status", "pending")
     qs = IdentityVerification.objects.select_related("shop", "shop__user")
@@ -63,7 +63,7 @@ def admin_kyc(request):
     return render(request, "dashboard/admin/kyc_list.html", context(request, "admin", page=paginate(request, qs), status=status))
 
 
-@staff_role_required("admin")
+@owner_required
 def admin_kyc_detail(request, pk):
     v = get_object_or_404(IdentityVerification.objects.select_related("shop", "shop__user", "reviewed_by").prefetch_related("documents"), pk=pk)
     if v.shop.user_id == request.user.pk:
@@ -84,7 +84,7 @@ def admin_kyc_detail(request, pk):
     return render(request, "dashboard/admin/kyc_detail.html", context(request, "admin", v=v, documents={d.kind: d for d in v.documents.all()}))
 
 
-@staff_role_required("admin")
+@owner_required
 def admin_kyc_document(request, pk, doc_id):
     """Image d'une pièce d'identité : déchiffrée à la volée, jamais mise en cache, chaque consultation est journalisée."""
     doc = get_object_or_404(KycDocument.objects.select_related("verification__shop"), pk=doc_id, verification_id=pk)

@@ -6,8 +6,9 @@
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/public.css' %}">
   <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pro.css' %}">
 </head>
-<body>
+<body class="pro pro-auth">
 <div class="auth-split">
   <aside class="auth-aside" aria-hidden="true">
     <a class="brand" href="{% url 'core:home' %}" tabindex="-1">{% include "components/brand.html" %}</a>

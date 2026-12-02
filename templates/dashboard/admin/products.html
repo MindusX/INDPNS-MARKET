@@ -1,0 +1,25 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Products" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Products" %}</h1><p class="muted">{% trans "Every product on the marketplace, whatever its status." %}</p></div>
+  <form method="get" class="inline-search"><input type="hidden" name="status" value="{{ status }}"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search title, shop or slug' %}"></form></div>
+<nav class="subtabs" aria-label="{% trans 'Filter products' %}">
+  {% for s in statuses %}<a class="{% if status == s %}active{% endif %}" href="?status={{ s }}&q={{ q|urlencode }}">{{ s|capfirst }} <span>{% if s == "all" %}{{ counts.all }}{% elif s == "pending" %}{{ counts.pending|default:0 }}{% elif s == "approved" %}{{ counts.approved|default:0 }}{% elif s == "suspended" %}{{ counts.suspended|default:0 }}{% elif s == "rejected" %}{{ counts.rejected|default:0 }}{% elif s == "draft" %}{{ counts.draft|default:0 }}{% else %}{{ counts.archived|default:0 }}{% endif %}</span></a>{% endfor %}
+</nav>
+<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Product" %}</th><th>{% trans "Shop" %}</th><th>{% trans "Status" %}</th><th>{% trans "Price" %}</th><th>{% trans "Created" %}</th><th></th></tr></thead><tbody>
+{% for p in page %}<tr>
+  <td>{{ p.title }}<div class="muted">{{ p.category.name|default:"—" }}</div></td>
+  <td>{{ p.shop.name }}</td>
+  <td><span class="badge {% if p.status == 'approved' %}badge-success{% elif p.status == 'rejected' or p.status == 'suspended' %}badge-danger{% elif p.status == 'pending' %}badge-warning{% else %}badge-muted{% endif %}">{{ p.status|capfirst }}</span></td>
+  <td>{{ p.base_price|money }}</td>
+  <td>{{ p.created_at|date:"DATE_FORMAT" }}</td>
+  <td class="row-actions">
+    {% if p.status == "pending" %}<a class="btn btn-sm btn-primary" href="{% url 'dashboard:admin_moderation_detail' p.pk %}">{% trans "Review" %}</a>{% endif %}
+    {% if p.status == "approved" %}<a class="btn btn-sm" href="{{ p.get_absolute_url }}">{% trans "View" %}</a>
+      <form method="post" class="ad-inline" onsubmit="var r=prompt('{% trans "Reason for suspending this product?" %}'); if(!r){return false}; this.reason.value=r; return true;">{% csrf_token %}<input type="hidden" name="product_id" value="{{ p.pk }}"><input type="hidden" name="action" value="suspend"><input type="hidden" name="reason" value=""><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-danger" type="submit">{% trans "Suspend" %}</button></form>{% endif %}
+    {% if p.status == "suspended" %}<form method="post" class="ad-inline">{% csrf_token %}<input type="hidden" name="product_id" value="{{ p.pk }}"><input type="hidden" name="action" value="reinstate"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm" type="submit">{% trans "Reinstate" %}</button></form>{% endif %}
+  </td>
+</tr>{% empty %}<tr><td colspan="6" class="muted">{% trans "No products match." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "dashboard/components/pagination.html" %}{% endblock %}

@@ -1,6 +1,15 @@
 from django.contrib import admin
 
 from .models import AuditLog, ContactMessage
+from .permissions import is_site_owner
+
+
+def _owner_only(request):
+    """Admin Django : propriétaire uniquement (ADMIN_EMAIL, e-mail confirmé), comme le tableau de bord."""
+    return is_site_owner(request.user) and request.user.is_staff
+
+
+admin.site.has_permission = _owner_only
 
 
 @admin.register(AuditLog)

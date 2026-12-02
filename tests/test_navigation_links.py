@@ -5,7 +5,7 @@ import re
 from django.test import TestCase
 from django.urls import reverse
 
-from .conftest_helpers import make_seller, make_user, seed
+from .conftest_helpers import make_owner, make_seller, make_user, seed
 
 
 def segment(html, start, end):
@@ -65,8 +65,7 @@ class AdminLinkTests(TestCase):
         seed()
 
     def test_admin_sees_identity_checks_in_both_sidebars(self):
-        admin = make_user("admin@example.com", role="admin")
-        self.client.force_login(admin)
+        self.client.force_login(make_owner())
         url = reverse("dashboard:admin_kyc")
         html = self.client.get(reverse("dashboard:admin_home")).content.decode()
         self.assertGreaterEqual(html.count(f'href="{url}"'), 2)

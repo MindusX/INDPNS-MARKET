@@ -2,11 +2,39 @@
 {% load i18n core_tags %}
 {% block title %}{% trans "Admin overview" %}{% endblock %}
 {% block content %}
-<div class="welcome"><div><h1>{% trans "Administration" %}</h1><p>{% trans "Moderation, orders, payouts and platform health." %}</p></div><a class="btn" href="{% url 'dashboard:admin_moderation' %}">{% trans "Open moderation queue" %}</a></div>
+<div class="page-head">
+  <div><h1>{% trans "Administration" %}</h1><p class="muted">{% trans "What needs your attention, and how the marketplace is doing." %}</p></div>
+  <a class="btn btn-primary" href="{% url 'dashboard:admin_moderation' %}">{% trans "Open moderation queue" %}</a>
+</div>
+
+<h2 class="sect-title">{% trans "Needs your attention" %}</h2>
+<ul class="todo">
+  {% for a in attention %}<li{% if a.n %} class="has"{% endif %}><a href="{% url a.url %}"><span>{{ a.label }}</span><b>{{ a.n }}</b></a></li>{% endfor %}
+</ul>
+
+<h2 class="sect-title">{% trans "Marketplace" %}</h2>
 <div class="stats">
-<div class="stat"><div class="v">{{ n_users }}</div><div class="l">{% trans "Users" %}</div></div><div class="stat"><div class="v">{{ n_sellers }}</div><div class="l">{% trans "Sellers" %}</div></div><div class="stat"><div class="v">{{ n_buyers }}</div><div class="l">{% trans "Buyers" %}</div></div>
-<div class="stat"><div class="v">{{ products.approved|default:0 }}</div><div class="l">{% trans "Published products" %}</div></div><div class="stat"><div class="v">{{ products.pending|default:0 }}</div><div class="l">{% trans "Pending review" %}</div></div><div class="stat"><div class="v">{{ n_orders }}</div><div class="l">{% trans "Paid orders" %}</div></div>
-<div class="stat"><div class="v">{{ gmv|money }}</div><div class="l">GMV</div></div><div class="stat"><div class="v">{{ revenue|money }}</div><div class="l">{% trans "Platform commissions (net)" %}</div></div><div class="stat"><div class="v">{{ n_refunds }}</div><div class="l">{% trans "Refunds" %}</div></div>
-<div class="stat"><div class="v">{{ pending_payouts }}</div><div class="l">{% trans "Payouts to process" %}</div></div><div class="stat"><div class="v">{{ open_reports }}</div><div class="l">{% trans "Open reports" %}</div></div></div>
-{% if recent %}<h2>{% trans "Recent activity" %}</h2><div class="card table-wrap"><table class="table"><tbody>{% for a in recent %}<tr><td>{{ a.created_at|date:"DATETIME_FORMAT" }}</td><td>{{ a.actor.email|default:"—" }}</td><td>{{ a.action }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+  <div class="stat"><div class="v">{{ n_users }}</div><div class="l">{% trans "Users" %} · +{{ n_new_users }} {% trans "this week" %}</div></div>
+  <div class="stat"><div class="v">{{ n_sellers }}</div><div class="l">{% trans "Sellers" %}</div></div>
+  <div class="stat"><div class="v">{{ n_buyers }}</div><div class="l">{% trans "Buyers" %}</div></div>
+  <div class="stat"><div class="v">{{ n_suspended }}</div><div class="l">{% trans "Suspended accounts" %}</div></div>
+  <div class="stat"><div class="v">{{ products.approved|default:0 }}</div><div class="l">{% trans "Published products" %}</div></div>
+  <div class="stat"><div class="v">{{ n_orders }}</div><div class="l">{% trans "Paid orders" %}</div></div>
+  <div class="stat"><div class="v">{{ gmv|money }}</div><div class="l">GMV</div></div>
+  <div class="stat"><div class="v">{{ revenue|money }}</div><div class="l">{% trans "Platform commissions (net)" %}</div></div>
+  <div class="stat"><div class="v">{{ n_refunds }}</div><div class="l">{% trans "Refunds" %}</div></div>
+</div>
+
+<h2 class="sect-title">{% trans "Sales, last 14 days" %}</h2>
+<div class="bars" role="table" aria-label="{% trans 'Sales, last 14 days' %}">
+  {% for d in daily %}<div class="bar-row" role="row"><span class="bar-date">{{ d.date|date:"D j M" }}</span><span class="bar-track"><i style="width:{{ d.pct }}%"></i></span><span class="bar-val">{{ d.total|money }}</span><span class="bar-n muted">{{ d.n }} {% trans "orders" %}</span></div>{% endfor %}
+</div>
+
+{% if recent %}
+<h2 class="sect-title">{% trans "Recent activity" %}</h2>
+<div class="card table-wrap"><table class="table"><tbody>
+  {% for a in recent %}<tr><td>{{ a.created_at|date:"DATETIME_FORMAT" }}</td><td>{{ a.actor.email|default:"—" }}</td><td><code>{{ a.action }}</code></td></tr>{% endfor %}
+</tbody></table></div>
+<p><a href="{% url 'dashboard:admin_audit' %}">{% trans "Open the full audit log" %} ›</a></p>
+{% endif %}
 {% endblock %}

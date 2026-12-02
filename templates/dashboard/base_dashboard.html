@@ -7,9 +7,10 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="{% static 'css/public.css' %}">
   <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pro.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="pro pro-dash">
 <div class="dash">
   {% include "dashboard/components/sidebar.html" %}
   <div class="dash-main">

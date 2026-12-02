@@ -1,0 +1,22 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Security" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Security" %}</h1><p class="muted">{% trans "Sign-in activity. Open a user to close their sessions or suspend the account." %}</p></div>
+  <form method="get" class="inline-search"><input type="hidden" name="kind" value="{{ kind }}"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Email or IP address' %}"></form></div>
+<div class="stats">
+  <div class="stat"><div class="v">{{ failed_24h }}</div><div class="l">{% trans "Failed sign-ins, last 24 h" %}</div></div>
+  <div class="stat"><div class="v">{{ ok_24h }}</div><div class="l">{% trans "Successful sign-ins, last 24 h" %}</div></div>
+  <div class="stat"><div class="v">{{ n_sessions }}</div><div class="l">{% trans "Tracked sessions" %}</div></div>
+</div>
+{% if failing %}<h2 class="sect-title">{% trans "Addresses with the most failures (24 h)" %}</h2>
+<div class="card table-wrap"><table class="table"><tbody>{% for f in failing %}<tr><td><code>{{ f.ip }}</code></td><td>{{ f.n }} {% trans "failed attempts" %}</td><td><a href="?kind=failed&q={{ f.ip|urlencode }}">{% trans "See attempts" %}</a></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<nav class="subtabs" aria-label="{% trans 'Filter sign-ins' %}">
+  <a class="{% if kind == 'failed' %}active{% endif %}" href="?kind=failed&q={{ q|urlencode }}">{% trans "Failed" %}</a>
+  <a class="{% if kind == 'success' %}active{% endif %}" href="?kind=success&q={{ q|urlencode }}">{% trans "Successful" %}</a>
+  <a class="{% if kind == 'all' %}active{% endif %}" href="?kind=all&q={{ q|urlencode }}">{% trans "All" %}</a>
+</nav>
+<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Email" %}</th><th>{% trans "Result" %}</th><th>IP</th><th>{% trans "Browser" %}</th><th></th></tr></thead><tbody>
+{% for e in page %}<tr><td>{{ e.created_at|date:"DATETIME_FORMAT" }}</td><td>{{ e.email|default:"—" }}</td><td>{% if e.success %}<span class="badge badge-success">{% trans "OK" %}</span>{% else %}<span class="badge badge-danger">{% trans "Failed" %}</span>{% endif %}</td><td>{{ e.ip|default:"—" }}</td><td class="muted">{{ e.user_agent|truncatechars:48 }}</td><td>{% if e.user_id %}<a class="btn btn-sm" href="{% url 'dashboard:admin_user_detail' e.user_id %}">{% trans "Manage" %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">{% trans "No sign-ins match." %}</td></tr>{% endfor %}</tbody></table></div>
+{% include "dashboard/components/pagination.html" %}{% endblock %}

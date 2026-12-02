@@ -17,6 +17,12 @@ def make_user(email="u@example.com", password="Str0ng-pass-123!", verified=True,
     return User.objects.create_user(email, password, display_name=kw.pop("display_name", "Test"), email_verified=verified, **kw)
 
 
+def make_owner(password="Str0ng-pass-123!"):
+    """Le seul compte autorisé dans l'administration : ADMIN_EMAIL (par défaut parisienthis@gmail.com), e-mail confirmé."""
+    from apps.core.permissions import owner_email
+    return make_user(owner_email(), password, display_name="Owner")
+
+
 def make_seller(email="s@example.com"):
     u = make_user(email)
     create_shop(u, {"name": "Shop " + email.split("@")[0]})

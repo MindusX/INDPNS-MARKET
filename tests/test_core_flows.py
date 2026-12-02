@@ -19,7 +19,7 @@ from apps.orders.models import Order
 from apps.orders.services import create_order, mark_order_paid, refund_order
 from apps.payouts.services import PayoutError, request_payout
 
-from .conftest_helpers import make_product, make_seller, make_user, seed
+from .conftest_helpers import make_owner, make_product, make_seller, make_user, seed
 
 
 class PublicPagesTests(TestCase):
@@ -105,12 +105,14 @@ class PermissionTests(TestCase):
         self.assertEqual(self.client.get(reverse("dashboard:admin_home")).status_code, 403)
         self.assertEqual(self.client.get(reverse("dashboard:admin_users")).status_code, 403)
 
-    def test_moderator_cannot_open_admin_only_pages(self):
-        m = make_user("m@example.com", role="moderator")
-        self.client.force_login(m)
-        self.assertEqual(self.client.get(reverse("dashboard:admin_moderation")).status_code, 200)
-        self.assertEqual(self.client.get(reverse("dashboard:admin_users")).status_code, 403)
-        self.assertEqual(self.client.get(reverse("dashboard:admin_payouts")).status_code, 403)
+    def test_roles_never_open_the_admin_only_the_owner_does(self):
+        for role in ("moderator", "support", "admin", "superadmin"):
+            self.client.force_login(make_user(f"{role}@example.com", role=role))
+            for name in ("admin_home", "admin_moderation", "admin_users", "admin_payouts"):
+                self.assertEqual(self.client.get(reverse(f"dashboard:{name}")).status_code, 403, (role, name))
+        self.client.force_login(make_owner())
+        for name in ("admin_home", "admin_moderation", "admin_users", "admin_payouts"):
+            self.assertEqual(self.client.get(reverse(f"dashboard:{name}")).status_code, 200, name)
 
     def test_seller_pages_render(self):
         s = make_seller()

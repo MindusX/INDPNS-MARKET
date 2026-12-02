@@ -1,0 +1,20 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% if plan %}{{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> › <a href="{% url 'dashboard:admin_plans' %}">{% trans "Seller plans" %}</a> › {% if plan %}{{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if plan %}{% trans "Edit plan" %} · {{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}</h1></div>
+<form method="post" class="form-card ad-form" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="ad-form-grid">
+    {% for f in form %}{% if f.name != "features_text" and f.name != "is_featured" and f.name != "is_active" and f.name != "contact_only" %}
+    <div class="field">{{ f.label_tag }}{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="field">{{ form.features_text.label_tag }}{{ form.features_text }}{{ form.features_text.errors }}</div>
+  <div class="field field-check"><label>{{ form.is_active }} {{ form.is_active.label }}</label></div>
+  <div class="field field-check"><label>{{ form.is_featured }} {{ form.is_featured.label }}</label></div>
+  <div class="field field-check"><label>{{ form.contact_only }} {{ form.contact_only.label }}</label></div>
+  <div class="ad-actions"><button class="btn btn-primary" type="submit">{% trans "Save plan" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:admin_plans' %}">{% trans "Cancel" %}</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,179 @@
+/* INDPNS Market — couche « pro » (même structure que Mindus Forge).
+   Chargée EN DERNIER par les 3 gabarits de base (public, tableau de bord, connexion).
+   AUCUNE couleur ici : tout vient de tokens.css (bleu, jaune, gris). Mode clair et mode sombre inclus.
+
+   Principes repris de Mindus Forge :
+   - pages « à plat » : le contenu est affiché directement dans l'interface, séparé par des filets fins, pas dans des cartes ;
+   - aucune ombre, aucun dégradé, aucun effet de survol « flottant » ;
+   - rayons de 8 px (12 px pour les cartes de plans), onglets soulignés, tableaux à filets ;
+   - cartes de plans très sobres : prix, ligne clé (commission), liste de fonctions, un seul bouton. */
+
+/* ============================================================ 0. Base commune */
+body.pro { --pro-line: var(--color-border); --pro-r: 8px; }
+body.pro [hidden] { display: none !important; }
+body.pro h1, body.pro h2, body.pro h3 { letter-spacing: -.02em; }
+
+/* pas d'ombres ni de survol qui « flotte » */
+body.pro .card, body.pro .pcard, body.pro .doc-card, body.pro .shop-tile, body.pro .plan,
+body.pro .form-card, body.pro .auth-card, body.pro .topbar, body.pro .stat, body.pro .stats,
+body.pro .space-switch a.active, body.pro .kv { box-shadow: none; }
+body.pro .pcard:hover, body.pro .doc-card:hover, body.pro .shop-tile:hover, body.pro .card:hover,
+body.pro .btn:hover, body.pro .btn:active { transform: none; box-shadow: none; }
+body.pro .pcard:hover, body.pro .doc-card:hover, body.pro .shop-tile:hover { border-color: var(--color-border-strong); }
+
+/* contrôles : rayon 8 px, focus fin et net */
+body.pro .btn, body.pro .input, body.pro .field input, body.pro .field select, body.pro .field textarea { border-radius: var(--pro-r); }
+body.pro .btn { font-weight: 600; transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast); }
+body.pro .badge, body.pro .chip { border-radius: 6px; }
+body.pro .input:focus, body.pro .field input:focus, body.pro .field select:focus, body.pro .field textarea:focus { box-shadow: none; outline: 2px solid var(--color-accent-2); outline-offset: 1px; }
+
+/* tableaux : filets fins, en-têtes discrets */
+body.pro .table { border-collapse: collapse; width: 100%; }
+body.pro .table th { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); background: transparent; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--color-border-strong); }
+body.pro .table td { padding: 12px 14px; border-bottom: 1px solid var(--pro-line); vertical-align: middle; }
+body.pro .table tbody tr:last-child td { border-bottom: 0; }
+body.pro .table tbody tr:hover td { background: color-mix(in srgb, var(--color-surface-2) 55%, transparent); }
+body.pro .table th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 550; color: var(--color-text); width: 34%; border-bottom: 1px solid var(--pro-line); }
+body.pro .table code { font-family: var(--font-mono); font-size: .84em; background: var(--color-surface-2); padding: 1px 6px; border-radius: 5px; }
+
+/* ============================================================ 1. Tableau de bord : tout à plat */
+body.pro-dash .dash-content { max-width: 1180px; }
+body.pro-dash .topbar { backdrop-filter: none; background: var(--color-surface); }
+body.pro-dash .side-link { border-radius: var(--pro-r); }
+
+/* en-tête de page : titre + sous-titre + actions, filet dessous (plus de bannière illustrée) */
+body.pro-dash .page-head, body.pro-dash .welcome { background: none; color: var(--color-text); border-radius: 0; padding: 0 0 18px; margin: 0 0 22px; border-bottom: 1px solid var(--pro-line); overflow: visible; }
+body.pro-dash .welcome h1 { color: var(--color-text); }
+body.pro-dash .welcome p { color: var(--color-text-muted); }
+body.pro-dash .welcome .btn { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+body.pro-dash .welcome .btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-on-accent); }
+body.pro-dash .page-head h1 { font-size: 1.5rem; }
+body.pro-dash .page-head p { margin: 4px 0 0; font-size: .92rem; }
+body.pro-dash .page-head > div + .btn, body.pro-dash .page-head form { margin-left: auto; }
+
+/* « Pas dans des cartes » : le contenu est posé directement sur la page */
+body.pro-dash .dash-content .card:not(.pcard):not(.shop-tile),
+body.pro-dash .dash-content .form-card,
+body.pro-dash .dash-content .card-pad { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+body.pro-dash .dash-content .card.table-wrap { padding: 0; border-top: 1px solid var(--pro-line); border-bottom: 1px solid var(--pro-line); }
+body.pro-dash .dash-content .card.empty { border: 0; padding: 44px 0; }
+body.pro-dash .dash-content .form-card { max-width: 760px; padding-top: 4px; }
+body.pro-dash .dash-content .table-wrap { overflow-x: auto; }
+
+/* bandeau de chiffres : à plat, filets verticaux, aucun fond */
+body.pro-dash .stats { background: none; border: 0; border-top: 1px solid var(--pro-line); border-bottom: 1px solid var(--pro-line); border-radius: 0; margin: 0 0 28px; }
+body.pro-dash .stat { background: none; border: 0; margin: 0; padding: 16px 24px 16px 0; }
+body.pro-dash .stat .v { font-size: 1.45rem; }
+
+body.pro-dash .page-head + .stats, body.pro-dash .welcome + .stats { margin-top: -22px; border-top: 0; }
+
+/* titres de sections : étiquette discrète */
+body.pro-dash .sect-title, body.pro-dash .dash-content h2 { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); margin: 30px 0 12px; }
+body.pro-dash .dash-content .page-head h2 { margin: 0; }
+
+/* onglets / filtres soulignés (non collants) */
+body.pro .subtabs { display: flex; gap: 2px; border-bottom: 1px solid var(--pro-line); margin: 0 0 18px; overflow-x: auto; }
+body.pro .subtabs a { display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; color: var(--color-text-muted); font-weight: 550; font-size: .92rem; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+body.pro .subtabs a:hover { color: var(--color-text); }
+body.pro .subtabs a.active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+body.pro .subtabs a span { font-size: .74rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--color-surface-2); color: var(--color-text-muted); }
+body.pro .subtabs a.active span { background: var(--color-accent-soft); color: var(--color-link); }
+
+/* actions rapides : lignes à filets, sans boîtes ni survol qui monte */
+body.pro-dash .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 32px; margin: 0 0 8px; }
+body.pro-dash .qa { background: none; border: 0; border-top: 1px solid var(--pro-line); border-radius: 0; padding: 14px 2px; box-shadow: none; }
+body.pro-dash .qa:hover { transform: none; background: color-mix(in srgb, var(--color-surface-2) 55%, transparent); }
+
+/* ============================================================ 2. Console admin */
+body.pro .inline-search { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+body.pro .inline-search .input { min-width: 200px; }
+body.pro .row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+body.pro .ad-inline { display: inline-flex; gap: 8px; align-items: center; margin: 0; }
+body.pro .ad-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 4px; }
+body.pro .ad-actions .ad-inline .input { min-width: 260px; }
+body.pro .ad-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+body.pro .ad-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+body.pro .ad-form .field input[type=text], body.pro .ad-form .field input[type=email], body.pro .ad-form .field input[type=number],
+body.pro .ad-form .field select, body.pro .ad-form .field textarea { width: 100%; }
+body.pro .sys-state { text-align: right; width: 90px; }
+
+/* « À traiter » : liste à filets, pastille jaune quand il y a quelque chose à faire */
+body.pro .todo { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--pro-line); }
+body.pro .todo li { border-bottom: 1px solid var(--pro-line); }
+body.pro .todo a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 2px; color: var(--color-text); font-weight: 520; }
+body.pro .todo a:hover { background: color-mix(in srgb, var(--color-surface-2) 55%, transparent); }
+body.pro .todo b { font-family: var(--font-mono); min-width: 28px; text-align: center; padding: 1px 8px; border-radius: 6px; color: var(--color-text-muted); background: var(--color-surface-2); }
+body.pro .todo li.has b { background: var(--color-yellow); color: var(--color-on-yellow); }
+
+/* ventes sur 14 jours : barres fines */
+body.pro .bars { display: grid; }
+body.pro .bar-row { display: grid; grid-template-columns: 92px 1fr 110px 84px; gap: 14px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--pro-line); font-size: .9rem; }
+body.pro .bar-row:last-child { border-bottom: 0; }
+body.pro .bar-track { height: 8px; border-radius: 4px; background: var(--color-surface-2); overflow: hidden; }
+body.pro .bar-track i { display: block; height: 100%; background: var(--color-accent-2); border-radius: 4px; }
+body.pro .bar-val { font-family: var(--font-mono); text-align: right; }
+body.pro .bar-n { text-align: right; font-size: .82rem; }
+
+/* messages reçus */
+body.pro .msg-list { border-top: 1px solid var(--pro-line); }
+body.pro .msg { border-bottom: 1px solid var(--pro-line); border-left: 3px solid transparent; padding-left: 10px; }
+body.pro .msg summary { display: grid; grid-template-columns: minmax(160px, 1fr) 2fr auto; gap: 14px; padding: 13px 2px; cursor: pointer; list-style: none; align-items: baseline; }
+body.pro .msg summary::-webkit-details-marker { display: none; }
+body.pro .msg.unread .msg-subject, body.pro .msg.unread .msg-from { font-weight: 650; }
+body.pro .msg.unread { border-left-color: var(--color-yellow); }
+body.pro .msg-body { padding: 4px 2px 14px; max-width: 760px; color: var(--color-text); }
+body.pro .msg .ad-actions { padding: 0 2px 14px; margin: 0; }
+
+/* ============================================================ 3. Pages publiques : à plat */
+body.pro-public .card.card-pad, body.pro-public .contact-side .card, body.pro-public .pp-box,
+body.pro-public .card.empty { background: transparent; border: 0; border-top: 1px solid var(--pro-line); border-radius: 0; padding-left: 0; padding-right: 0; box-shadow: none; }
+body.pro-public .grid-3 > .card.card-pad { padding-top: 18px; }
+body.pro-public .kv { border-radius: 0; border-left: 0; border-right: 0; background: transparent; }
+body.pro-public .cta-panel { background: var(--color-surface-2); border: 1px solid var(--pro-line); border-radius: 12px; box-shadow: none; }
+body.pro-public .cta-panel h2, body.pro-public .cta-panel p { color: var(--color-text); }
+body.pro-public .cta-panel .btn { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+/* en-tête centré des pages d'offres */
+body.pro .pro-head { text-align: center; padding: 28px 0 30px; }
+body.pro .pro-head h1 { margin: 6px 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+body.pro .pro-head .lead { font-size: 1.05rem; margin: 0 auto 18px; max-width: 560px; }
+body.pro .billing-toggle { border-radius: var(--pro-r); padding: 3px; background: var(--color-surface-2); border: 1px solid var(--pro-line); }
+body.pro .billing-toggle button { border-radius: 6px; font-weight: 600; }
+body.pro .billing-toggle button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* ============================================================ 4. Cartes de plans « pro » */
+body.pro .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: stretch; margin: 0 0 56px; }
+body.pro .plan-card { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 28px 26px 26px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; }
+body.pro .plan-card:hover { border-color: var(--color-border-strong); }
+body.pro .plan-card.featured { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+body.pro .plan-flag { position: absolute; top: -11px; left: 24px; padding: 3px 10px; border-radius: 6px; background: var(--color-yellow); color: var(--color-on-yellow); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+body.pro .plan-top h2 { margin: 0; font-size: 1.25rem; }
+body.pro .plan-top p { margin: 4px 0 0; font-size: .9rem; }
+body.pro .plan-price .amount { font-size: 2.4rem; font-weight: 700; font-family: var(--font-mono); letter-spacing: -.04em; }
+body.pro .plan-price .save { margin-top: 6px; }
+body.pro .plan-key { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-top: 1px solid var(--pro-line); border-bottom: 1px solid var(--pro-line); }
+body.pro .plan-key-v { font-size: 1.6rem; font-weight: 700; font-family: var(--font-mono); letter-spacing: -.03em; color: var(--color-link); }
+body.pro .plan-key-l { color: var(--color-text-muted); font-size: .88rem; }
+body.pro .plan-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+body.pro .plan-feats li { display: flex; gap: 10px; font-size: .93rem; }
+body.pro .plan-feats .icon { color: var(--color-success); margin-top: 3px; flex: none; }
+body.pro .plan-cta { margin-top: auto; padding-top: 6px; }
+
+/* tableau de comparaison et FAQ : à plat */
+body.pro-public .table-wrap { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow-x: auto; }
+body.pro-public .table-wrap .table { border-top: 1px solid var(--pro-line); }
+
+/* ============================================================ 5. Connexion / inscription */
+body.pro-auth .auth-card { box-shadow: none; border-radius: 12px; }
+
+/* ============================================================ 6. Petits écrans */
+@media (max-width: 760px) {
+  body.pro .ad-cols, body.pro .ad-form-grid { grid-template-columns: 1fr; }
+  body.pro .bar-row { grid-template-columns: 70px 1fr 88px; }
+  body.pro .bar-n { display: none; }
+  body.pro .msg summary { grid-template-columns: 1fr; gap: 2px; }
+  body.pro .ad-actions .ad-inline .input { min-width: 0; width: 100%; }
+  body.pro .ad-actions .ad-inline { flex: 1 1 100%; }
+  body.pro .plans { gap: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { body.pro * { transition: none !important; } }

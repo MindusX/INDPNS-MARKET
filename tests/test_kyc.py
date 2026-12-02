@@ -14,7 +14,7 @@ from apps.notifications.models import Notification
 from apps.sellers import kyc
 from apps.sellers.models import IdentityVerification, KycDocument
 
-from .conftest_helpers import make_seller, make_user, seed
+from .conftest_helpers import make_owner, make_seller, make_user, seed
 
 
 def photo(size=(900, 600), color=(40, 90, 160), fmt="PNG", name="doc.png"):
@@ -147,7 +147,7 @@ class ReviewTests(Base):
     def setUp(self):
         super().setUp()
         self.v = self.pending()
-        self.admin = make_user("admin@example.com", role="admin")
+        self.admin = make_owner()
 
     def as_admin(self):
         c = self.client_class()
@@ -199,7 +199,9 @@ class ReviewTests(Base):
             kyc.approve(self.v.pk, self.admin)
 
     def test_admin_cannot_review_their_own_shop(self):
-        self.user.role = "admin"
+        from apps.core.permissions import owner_email
+        self.user.email = owner_email()      # le vendeur est le propriétaire du site : il passe le contrôle d accès, mais pas la règle « propre boutique »
+        self.user.email_verified = True
         self.user.save()
         self.assertEqual(self.client.get(reverse("dashboard:admin_kyc_detail", args=[self.v.pk])).status_code, 403)
 
@@ -215,7 +217,7 @@ class DocumentAccessTests(Base):
         self.v = self.pending()
         self.doc = self.v.documents.get(kind="front")
         self.url_doc = reverse("dashboard:admin_kyc_document", args=[self.v.pk, self.doc.pk])
-        self.admin = make_user("admin@example.com", role="admin")
+        self.admin = make_owner()
 
     def test_admin_gets_decrypted_image_with_no_cache_and_audit(self):
         c = self.client_class()

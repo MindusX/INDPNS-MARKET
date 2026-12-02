@@ -12,7 +12,7 @@ from apps.payouts.connect import ConnectError
 from apps.payouts.models import Payout, PayoutMethod
 from apps.payouts.services import PayoutError, request_payout
 
-from .conftest_helpers import make_seller, make_user, seed
+from .conftest_helpers import make_owner, make_seller, make_user, seed
 
 PAYPAL = dict(PAYPAL_CLIENT_ID="cid-123", PAYPAL_CLIENT_SECRET="secret-xyz", PAYPAL_SANDBOX=False, SITE_URL="https://market.test")
 PAYPAL_PROFILE = {"payer_id": "PAYER123", "name": "Jean Dupont", "emails": [{"value": "jean.dupont@example.com", "primary": True, "confirmed": True}]}
@@ -301,8 +301,7 @@ class PayoutRequiresMethodTests(Base):
 
     def test_admin_sees_destination(self):
         Payout.objects.create(shop=self.shop, amount=Decimal("50"), method_kind="paypal", destination="PayPal · je•••@example.com")
-        admin = make_user("admin@example.com", role="admin")
-        self.client.force_login(admin)
+        self.client.force_login(make_owner())
         self.assertContains(self.client.get(reverse("dashboard:admin_payouts")), "PayPal · je•••@example.com")
 
     def test_seller_payouts_page_prompts_to_connect(self):

@@ -132,8 +132,16 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.has_role_at_least("moderator")
 
     @property
+    def is_site_owner(self):
+        """Propriétaire du site : seul compte (ADMIN_EMAIL, e-mail confirmé) à accéder au tableau de bord administrateur."""
+        from apps.core.permissions import is_site_owner
+        return is_site_owner(self)
+
+    @property
     def is_internal(self):
-        return self.has_role_at_least("moderator")
+        """Accès à l'espace Administration. Réservé au propriétaire : les anciens rôles (moderator, support, admin) n'y
+        donnent plus accès. Utilisé par la navigation, la redirection du tableau de bord et les menus."""
+        return self.is_site_owner
 
 
 class LoginEvent(models.Model):

@@ -1,8 +1,10 @@
 {% extends "dashboard/base_dashboard.html" %}
 {% load i18n core_tags %}
 {% block title %}{% trans "Orders" %}{% endblock %}
-{% block content %}<div class="page-head"><h1>{% trans "Orders & refunds" %}</h1></div>
-<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Order" %}</th><th>{% trans "Buyer" %}</th><th>{% trans "Total" %}</th><th>{% trans "Status" %}</th><th>{% trans "Provider" %}</th><th></th></tr></thead><tbody>
-{% for o in page %}<tr><td><code>{{ o.number }}</code></td><td>{{ o.buyer.email }}</td><td>{{ o.total|money }}</td><td>{{ o.get_status_display }}</td><td>{{ o.provider|default:"—" }}</td>
-<td>{% if o.status == "paid" %}<form method="post" onsubmit="return confirm('{% trans "Refund this order?" %}')">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.pk }}"><button class="btn btn-sm btn-danger" type="submit">{% trans "Refund" %}</button></form>{% endif %}</td></tr>
-{% empty %}<tr><td colspan="6" class="muted">{% trans "No orders" %}</td></tr>{% endfor %}</tbody></table></div>{% include "dashboard/components/pagination.html" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Orders & refunds" %}</h1><p class="muted">{% trans "Search an order by number or buyer email, and refund a paid order." %}</p></div>
+  <form method="get" class="inline-search"><select class="input" name="status" aria-label="{% trans 'Status' %}"><option value="">{% trans "All statuses" %}</option>{% for key, label in statuses %}<option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Order number or email' %}"><button class="btn" type="submit">{% trans "Filter" %}</button></form></div>
+<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Order" %}</th><th>{% trans "Buyer" %}</th><th>{% trans "Total" %}</th><th>{% trans "Status" %}</th><th>{% trans "Provider" %}</th><th>{% trans "Date" %}</th><th></th></tr></thead><tbody>
+{% for o in page %}<tr><td><code>{{ o.number }}</code></td><td>{{ o.buyer.email }}</td><td>{{ o.total|money }}</td><td><span class="badge {% if o.status == 'paid' %}badge-success{% elif o.status == 'refunded' or o.status == 'failed' %}badge-danger{% else %}badge-muted{% endif %}">{{ o.get_status_display }}</span></td><td>{{ o.provider|default:"—" }}</td><td>{{ o.created_at|date:"DATE_FORMAT" }}</td>
+<td>{% if o.status == "paid" %}<form method="post" onsubmit="return confirm('{% trans "Refund this order?" %}')">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-danger" type="submit">{% trans "Refund" %}</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7" class="muted">{% trans "No orders" %}</td></tr>{% endfor %}</tbody></table></div>{% include "dashboard/components/pagination.html" %}{% endblock %}

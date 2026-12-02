@@ -91,14 +91,19 @@
           <h2 class="sb-label" id="sb-g-admin">{% trans "Administration" %}</h2>
           <ul class="sb-list">
             <li><a class="sb-link" href="{% url 'dashboard:admin_home' %}" {% if view == 'dashboard:admin_home' %}aria-current="page"{% endif %}>{% icon "dashboard" 20 %}<span>{% trans "Admin overview" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_users' %}" {% if view == 'dashboard:admin_users' or view == 'dashboard:admin_user_detail' %}aria-current="page"{% endif %}>{% icon "users" 20 %}<span>{% trans "Users" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_products' %}" {% if view == 'dashboard:admin_products' %}aria-current="page"{% endif %}>{% icon "box" 20 %}<span>{% trans "Products" %}</span></a></li>
             <li><a class="sb-link" href="{% url 'dashboard:admin_moderation' %}" {% if view == 'dashboard:admin_moderation' or view == 'dashboard:admin_moderation_detail' %}aria-current="page"{% endif %}>{% icon "shield" 20 %}<span>{% trans "Moderation queue" %}</span></a></li>
-            {% if user.role == "support" or user.role == "admin" or user.role == "superadmin" or user.is_superuser %}<li><a class="sb-link" href="{% url 'dashboard:admin_reports' %}" {% if view == 'dashboard:admin_reports' %}aria-current="page"{% endif %}>{% icon "flag" 20 %}<span>{% trans "Reports" %}</span></a></li>{% endif %}
-            {% if user.role == "admin" or user.role == "superadmin" or user.is_superuser %}
-            <li><a class="sb-link" href="{% url 'dashboard:admin_users' %}" {% if view == 'dashboard:admin_users' %}aria-current="page"{% endif %}>{% icon "users" 20 %}<span>{% trans "Users" %}</span></a></li>
             <li><a class="sb-link" href="{% url 'dashboard:admin_orders' %}" {% if view == 'dashboard:admin_orders' %}aria-current="page"{% endif %}>{% icon "receipt" 20 %}<span>{% trans "Orders & refunds" %}</span></a></li>
             <li><a class="sb-link" href="{% url 'dashboard:admin_payouts' %}" {% if view == 'dashboard:admin_payouts' %}aria-current="page"{% endif %}>{% icon "wallet" 20 %}<span>{% trans "Payouts" %}</span></a></li>
-            <li><a class="sb-link" href="{% url 'dashboard:admin_kyc' %}" {% if view == 'dashboard:admin_kyc' or view == 'dashboard:admin_kyc_detail' %}aria-current="page"{% endif %}>{% icon "shield" 20 %}<span>{% trans "Identity checks" %}</span></a></li>
-            {% endif %}
+            <li><a class="sb-link" href="{% url 'dashboard:admin_kyc' %}" {% if view == 'dashboard:admin_kyc' or view == 'dashboard:admin_kyc_detail' %}aria-current="page"{% endif %}>{% icon "key" 20 %}<span>{% trans "Identity checks" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_reports' %}" {% if view == 'dashboard:admin_reports' %}aria-current="page"{% endif %}>{% icon "flag" 20 %}<span>{% trans "Reports" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_plans' %}" {% if view == 'dashboard:admin_plans' or view == 'dashboard:admin_plan_new' or view == 'dashboard:admin_plan_edit' %}aria-current="page"{% endif %}>{% icon "tag" 20 %}<span>{% trans "Seller plans" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_messages' %}" {% if view == 'dashboard:admin_messages' %}aria-current="page"{% endif %}>{% icon "mail" 20 %}<span>{% trans "Messages" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_announce' %}" {% if view == 'dashboard:admin_announce' %}aria-current="page"{% endif %}>{% icon "megaphone" 20 %}<span>{% trans "Announcements" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_security' %}" {% if view == 'dashboard:admin_security' %}aria-current="page"{% endif %}>{% icon "lock" 20 %}<span>{% trans "Security" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_audit' %}" {% if view == 'dashboard:admin_audit' %}aria-current="page"{% endif %}>{% icon "file" 20 %}<span>{% trans "Audit log" %}</span></a></li>
+            <li><a class="sb-link" href="{% url 'dashboard:admin_system' %}" {% if view == 'dashboard:admin_system' %}aria-current="page"{% endif %}>{% icon "activity" 20 %}<span>{% trans "System" %}</span></a></li>
           </ul>
         </section>
         {% endif %}

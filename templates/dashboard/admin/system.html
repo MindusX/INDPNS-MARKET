@@ -1,0 +1,13 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "System" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "System" %}</h1><p class="muted">{% trans "Read-only status of the platform configuration. Secret values are never shown." %}</p></div></div>
+{% for title, rows in groups %}
+<h2 class="sect-title">{{ title }}</h2>
+<div class="card table-wrap"><table class="table"><tbody>
+  {% for r in rows %}<tr><th scope="row">{{ r.label }}</th><td>{{ r.value }}{% if r.hint %}<div class="muted">{{ r.hint }}</div>{% endif %}</td><td class="sys-state">{% if r.state == "ok" %}<span class="badge badge-success">{% trans "OK" %}</span>{% elif r.state == "warn" %}<span class="badge badge-warning">{% trans "Check" %}</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endfor %}
+<p class="muted">{% trans "To change these values, edit the environment variables of the service (Render → Environment) and redeploy." %}</p>
+{% endblock %}
