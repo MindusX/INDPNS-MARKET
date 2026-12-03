@@ -169,6 +169,67 @@ body.pro-public .table-wrap .table { border-top: 1px solid var(--pro-line); }
 /* ============================================================ 5. Connexion / inscription */
 body.pro-auth .auth-card { box-shadow: none; border-radius: 12px; }
 
+/* ============================================================ 5b. Jamais plus large que l'écran
+   Cause principale des pages « qui débordent » sur téléphone : une colonne de grille écrite « 1fr » prend la largeur
+   MINIMALE de son contenu (une grande image, des onglets sur une ligne, un long e-mail…) et dépasse l'écran.
+   Ici : colonnes « minmax(0, 1fr) », éléments de grille qui peuvent rétrécir, images et tableaux bornés, texte qui se coupe. */
+html { overflow-x: clip; }                              /* filet de sécurité : rien ne crée un défilement horizontal de la page */
+body.pro { overflow-x: clip; max-width: 100%; }
+
+body.pro :where(.product-layout, .explore, .contact-layout, .page-hero, .hero-grid, .dl-grid, .feature-row, .split2, .pp-grid,
+  .cx-review, .cx-decide, .cx-grid, .cx-grid2, .auth-split, .auth-panel, .psb-layout, .market-intro, .footer-top, .footer-cols,
+  .ad-cols, .ad-form-grid, .pf-grid2, .steps, .license-cols, .trust-strip, .bento, .dash, .dash-main) > * { min-width: 0; }
+
+@media (max-width: 1000px) { body.pro :where(.product-layout, .explore) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { body.pro :where(.hero-grid, .auth-split, .psb-layout, .market-intro, .pp-grid.has-side, .dash, .dash.collapsed, .footer-top, .footer-cols) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { body.pro :where(.cx-review, .cx-decide) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) { body.pro :where(.page-hero, .feature-row, .contact-layout, .dl-grid, .split2, .steps, .license-cols) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { body.pro :where(.pf-grid2, .cx-grid2) { grid-template-columns: minmax(0, 1fr); } }
+
+/* grilles automatiques : une colonne ne dépasse jamais la largeur disponible */
+body.pro .grid-products, body.pro .grid-3, body.pro .quick-actions, body.pro .plans, body.pro .market-shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+body.pro .grid-3, body.pro .plans { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+body.pro .market-product-grid { grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr)); }
+body.pro .cx-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+body.pro .cx-drops { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+body.pro .stats { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+body.pro .cat-grid, body.pro .doc-grid, body.pro .value-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+
+/* images et médias : jamais plus larges que leur conteneur ; la galerie du produit reste dans son cadre */
+body.pro :where(img, video, canvas, iframe, embed, object) { max-width: 100%; }
+body.pro .gallery-main img { max-width: 100%; }
+body.pro .thumbs img { flex: none; }
+body.pro .mod-cover { display: block; width: auto; max-width: min(360px, 100%); height: auto; border-radius: var(--pro-r); margin: 8px 0; }
+
+/* texte : un mot ou une adresse très longue se coupe au lieu d'élargir la page */
+body.pro :where(p, li, h1, h2, h3, h4, dd, dt, summary, label, blockquote, .notice, .message, .muted, .crumbs, .product-meta, .card, .license-opt, .review) { overflow-wrap: anywhere; }
+body.pro :where(td, th, .badge, code) { overflow-wrap: break-word; }
+body.pro pre { max-width: 100%; overflow-x: auto; }
+body.pro .license-opt .top > * { min-width: 0; }
+
+/* tableaux : défilement horizontal dans leur cadre, jamais sur toute la page */
+body.pro .kv, body.pro .legal-article, body.pro .prose { overflow-x: auto; }
+body.pro :where(.legal-article, .prose) table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 760px) { body.pro table.table:not(.table-wrap > table) { display: block; max-width: 100%; overflow-x: auto; } }
+
+/* boutons à libellé long et sélecteurs d'onglets : à la ligne ou défilants, jamais plus larges que l'écran */
+body.pro .space-switch { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 560px) { body.pro .btn { white-space: normal; text-align: center; max-width: 100%; } }
+
+/* barre du haut du tableau de bord (téléphone) : tout tient sur la ligne */
+@media (max-width: 900px) {
+  body.pro-dash .topbar { gap: 6px; padding: 0 8px; min-width: 0; }
+  body.pro-dash .topbar > * { flex-shrink: 0; }
+  body.pro-dash .topbar .space-switch { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  body.pro-dash .topbar .space-switch a { padding: 5px 9px; font-size: .8rem; white-space: nowrap; }
+}
+@media (max-width: 420px) { body.pro-dash #mobile-brand { display: none !important; } }
+
+/* connexion / inscription : l'en-tête passe à la ligne au lieu de pousser la page */
+body.pro-auth .auth-top { flex-wrap: wrap; gap: 8px 12px; padding: 16px; }
+body.pro-auth .auth-main { padding: 12px 16px 32px; }
+body.pro-auth .auth-card { min-width: 0; }
+
 /* ============================================================ 6. Petits écrans */
 @media (max-width: 760px) {
   body.pro .ad-cols, body.pro .ad-form-grid { grid-template-columns: 1fr; }
