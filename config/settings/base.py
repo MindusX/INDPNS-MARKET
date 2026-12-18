@@ -123,8 +123,18 @@ TEMPLATES = [{
     ]},
 }]
 
-# ---------- Base de données (Neon) ----------
+# ---------- Base de données (Neon -> Supabase) ----------
+# Si SUPABASE_DATABASE_URL est définie, la migration Neon -> Supabase est lancée UNE fois au démarrage par
+# `python neon_to_supabase.py` (docker-entrypoint.sh / scripts/predeploy.sh). Ici on se contente de LIRE le marqueur
+# « migration terminée » (migrate=False : jamais de copie depuis les réglages) et de choisir la base :
+# Supabase une fois migrée, sinon la base d'origine (DATABASE_URL / NEON_DATABASE_URL). Sans SUPABASE_DATABASE_URL : rien ne change.
 _db_url = env("DATABASE_URL") or env("NEON_DATABASE_URL")
+if env("SUPABASE_DATABASE_URL"):
+    try:
+        import neon_to_supabase
+        _db_url, _db_provider = neon_to_supabase.resolve_database_url(migrate=False)   # (ne pas utiliser « _ » : alias de gettext)
+    except Exception as _exc:  # noqa: BLE001 - ne jamais empêcher le démarrage
+        print(f"[neon→supabase] choix de la base impossible ({_exc}) : DATABASE_URL utilisée", flush=True)
 if _db_url:
     DATABASES = {"default": dj_database_url.parse(
         _db_url, conn_max_age=env_int("DB_CONN_MAX_AGE", 60),

@@ -40,3 +40,7 @@ Les valeurs d'exemple ci-dessous sont **fictives**.
 | `ADMIN_EMAIL` | Seul compte (e-mail confirmé) autorisé dans le tableau de bord administrateur `/dashboard/admin/` et dans l'admin Django | Non | — | `parisienthis@gmail.com` (défaut) |
 | `SENTRY_DSN` | Suivi d'erreurs | Non | sentry.io | |
 | `BOOTSTRAP_MIGRATIONS` | `1` = génère les migrations initiales au build si le dépôt n'en a pas | Non | — | `0` |
+| `SUPABASE_DATABASE_URL` | Base Supabase (session pooler, port 5432, mot de passe encodé). Active la migration automatique Neon → Supabase (voir `LISEZMOI-MIGRATION-SUPABASE.md`). À définir sur le service web **et** le worker | Non | Supabase → Connect → Session pooler | `postgresql://postgres.<ref>:<mdp>@aws-…pooler.supabase.com:5432/postgres` |
+| `NEON_TO_SUPABASE_DRY_RUN` | `1` = simulation : copie puis annule tout, Market reste sur Neon | Non | — | `1` |
+| `NEON_TO_SUPABASE_OVERWRITE` | `1` = autorise à écraser des tables Supabase déjà remplies (refusé par défaut) | Non | — | `0` |
+| `NEON_TO_SUPABASE_DISABLED` | `1` = ignore la migration et utilise `DATABASE_URL` (retour d'urgence) | Non | — | `0` |

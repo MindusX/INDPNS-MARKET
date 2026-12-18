@@ -1,4 +1,4 @@
-# Blueprint Render pour market.indpns.com (base de données : Neon, hors Render)
+# Blueprint Render pour market.indpns.com (base de données : Neon, migrée vers Supabase par neon_to_supabase.py)
 services:
   - type: web
     name: indpns-market-web
@@ -18,7 +18,8 @@ services:
       - { key: ALLOWED_HOSTS, value: market.indpns.com }
       - { key: CSRF_TRUSTED_ORIGINS, value: "https://market.indpns.com" }
       - { key: SITE_URL, value: "https://market.indpns.com" }
-      - { key: DATABASE_URL, sync: false }          # URL Neon (voir docs/API_KEYS_SETUP.md)
+      - { key: DATABASE_URL, sync: false }          # URL Neon (voir docs/API_KEYS_SETUP.md) : source de la migration, ne pas toucher
+      - { key: SUPABASE_DATABASE_URL, sync: false } # URL Supabase (session pooler, port 5432) : voir LISEZMOI-MIGRATION-SUPABASE.md
       - { key: DATABASE_SSL_REQUIRE, value: "true" }
       - { key: REDIS_URL, fromService: { type: redis, name: indpns-market-redis, property: connectionString } }
       - { key: WEB_CONCURRENCY, value: "2" }
@@ -39,11 +40,12 @@ services:
     runtime: python
     plan: starter
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "celery -A config worker -l info"
+    startCommand: "python neon_to_supabase.py --wait 180; celery -A config worker -l info"
     envVars:
       - { key: DJANGO_SETTINGS_MODULE, value: config.settings.production }
       - { key: SECRET_KEY, sync: false }
       - { key: DATABASE_URL, sync: false }
+      - { key: SUPABASE_DATABASE_URL, sync: false } # même valeur que le service web
       - { key: REDIS_URL, fromService: { type: redis, name: indpns-market-redis, property: connectionString } }
       - { key: SITE_URL, value: "https://market.indpns.com" }
       - { key: BREVO_API_KEY, sync: false }         # clé API Brevo (secret, à saisir dans Render)
