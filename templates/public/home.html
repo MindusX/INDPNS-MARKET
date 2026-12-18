@@ -2,116 +2,74 @@
 {% load i18n static core_tags %}
 {% block title %}{{ SITE_NAME }} — {% trans "Discover digital products" %}{% endblock %}
 {% block meta_description %}{% trans "Discover software, source code, templates, plugins, AI tools and digital products from independent creators around the world." %}{% endblock %}
-{% block main_class %}market-home{% endblock %}
-{% block extra_head %}
-<link rel="preload" as="image" type="image/webp" href="{% static 'images/hero/space-hero.webp' %}" imagesrcset="{% static 'images/hero/space-hero-sm.webp' %} 900w, {% static 'images/hero/space-hero.webp' %} 1672w" imagesizes="100vw" fetchpriority="high">
-{% endblock %}
+{% block main_class %}market-home today-page{% endblock %}
 {% block content %}
-<div class="market-home-page">
+<div class="today market-home-page">
 
-  {# ===== Hero ===== #}
-  <div class="market-hero">
-    <div class="market-hero-bg" aria-hidden="true">
-      <img src="{% static 'images/hero/space-hero.webp' %}" srcset="{% static 'images/hero/space-hero-sm.webp' %} 900w, {% static 'images/hero/space-hero.webp' %} 1672w" sizes="100vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
-    </div>
-    <section class="market-intro" aria-labelledby="market-title">
-      <div class="market-intro-copy">
-        <span class="market-eyebrow">{% trans "THE DIGITAL PRODUCT MARKETPLACE" %}</span>
-        <h1 id="market-title">{% trans "Find the tools to make your next big thing." %}</h1>
-        <p>{% trans "Discover software, templates, code, plugins and AI-powered tools from creators around the world." %}</p>
-        <form class="market-search" action="{% url 'products:search' %}" method="get" role="search">
-          {% icon "search" 20 %}
-          <label class="sr-only" for="market-home-q">{% trans "Search the marketplace" %}</label>
-          <input id="market-home-q" type="search" name="q" placeholder="{% trans 'What are you looking for today?' %}" maxlength="100" autocomplete="off">
-          <button class="btn btn-primary market-search-btn" type="submit" aria-label="{% trans 'Search' %}" title="{% trans 'Search' %}">{% icon "search" 20 %}</button>
-        </form>
-        {% if categories %}
-        <div class="market-trending">
-          <span>{% trans "Trending:" %}</span>
-          {% for c in categories|slice:":4" %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}
-        </div>
-        {% endif %}
-        <div class="market-hero-cta">
-          <a class="btn btn-lg market-cta-main" href="{% url 'products:explore' %}">{% trans "Explore the marketplace" %} →</a>
-          <a class="btn btn-lg market-cta-ghost" href="{% url 'products:free' %}">{% trans "Free products" %}</a>
-        </div>
-      </div>
+  {# ===== En-tête : date + « Today » ===== #}
+  <header class="today-head">
+    <p class="today-date">{{ today|date:"l, F j" }}</p>
+    <h1 class="today-title">{% trans "Today" %}</h1>
+  </header>
 
-      <aside class="market-intro-aside" aria-label="{% trans 'Marketplace at a glance' %}">
-        <span class="market-aside-label">{% trans "Marketplace at a glance" %}</span>
-        <dl class="market-stats">
-          <div><dt>{% trans "Products" %}</dt><dd>{{ stats.products }}</dd></div>
-          <div><dt>{% trans "Free to download" %}</dt><dd>{{ stats.free }}</dd></div>
-          <div><dt>{% trans "Creators" %}</dt><dd>{{ stats.shops }}</dd></div>
-          <div><dt>{% trans "Categories" %}</dt><dd>{{ stats.categories }}</dd></div>
-        </dl>
-        <a href="{% url 'products:explore' %}">{% trans "Browse all products" %} →</a>
-      </aside>
-    </section>
-  </div>
+  {# ===== Pastilles de catégories (défilement horizontal) ===== #}
+  {% if chips %}
+  <nav class="tchips" aria-label="{% trans 'Browse by category' %}">
+    {% for c in chips %}<a class="tchip" href="{{ c.get_absolute_url }}"><span class="tchip-emoji" aria-hidden="true">{{ c|cat_emoji }}</span>{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
 
-  {# ===== Bandeau de confiance ===== #}
-  <section class="market-trust" aria-label="{% trans 'Why INDPNS Market' %}">
-    <div><span class="market-trust-ico">{% icon "download" 20 %}</span><div><strong>{% trans "Instant downloads" %}</strong><small>{% trans "Get your files right after you pick them." %}</small></div></div>
-    <div><span class="market-trust-ico">{% icon "key" 20 %}</span><div><strong>{% trans "Clear licenses" %}</strong><small>{% trans "Know exactly how you can use each product." %}</small></div></div>
-    <div><span class="market-trust-ico">{% icon "shield" 20 %}</span><div><strong>{% trans "Reviewed listings" %}</strong><small>{% trans "Products are checked before they go live." %}</small></div></div>
-    <div><span class="market-trust-ico">{% icon "users" 20 %}</span><div><strong>{% trans "Independent creators" %}</strong><small>{% trans "Built by makers from around the world." %}</small></div></div>
-  </section>
-
-  {# ===== Catégories ===== #}
-  {% if categories %}
-  <section class="market-section" aria-labelledby="market-categories">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "BROWSE BY CATEGORY" %}</span><h2 id="market-categories">{% trans "Explore categories" %}</h2><p>{% trans "Everything you need, organized by what you want to build." %}</p></div><a class="market-view-all" href="{% url 'products:explore' %}">{% trans "All categories" %} →</a></div>
-    <div class="market-cat-grid">
-      {% for c in categories %}
-      <a class="market-cat-card" href="{{ c.get_absolute_url }}">
-        <span class="market-cat-art cat-art cat-{{ c.slug }}" aria-hidden="true"></span>
-        <span class="market-cat-info"><strong>{{ c.name }}</strong><span class="market-cat-go">{% trans "Browse" %} →</span></span>
-      </a>
-      {% endfor %}
+  {# ===== Carrousel des produits mis en avant ===== #}
+  {% if featured %}
+  <section class="tsection" aria-label="{% trans 'Featured' %}">
+    <div class="tcarousel" tabindex="0" role="region" aria-label="{% trans 'Featured products' %}">
+      {% for p in featured %}{% trans "Featured" as feat_label %}{% include "public/components/product_feature.html" with badge=feat_label %}{% endfor %}
     </div>
   </section>
   {% endif %}
 
-  {# ===== Recommandés (connecté) ===== #}
-  {% if recommended %}
-  <section class="market-section" aria-labelledby="market-recommended">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "HANDPICKED FOR YOU" %}</span><h2 id="market-recommended">{% trans "Featured products" %}</h2><p>{% trans "A selection of products worth discovering." %}</p></div><a class="market-view-all" href="{% url 'products:explore' %}">{% trans "View all" %} →</a></div>
-    <div class="grid grid-products market-product-grid">{% for p in recommended %}{% include "public/components/product_card.html" %}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  {# ===== Gratuits ===== #}
-  {% if free_products %}
-  <section class="market-section" aria-labelledby="market-free">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "FREE TO DOWNLOAD" %}</span><h2 id="market-free">{% trans "Start with free products" %}</h2><p>{% trans "Quality resources you can download today at no cost." %}</p></div><a class="market-view-all" href="{% url 'products:free' %}">{% trans "See all free" %} →</a></div>
-    <div class="grid grid-products market-product-grid">{% for p in free_products %}{% include "public/components/product_card.html" %}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  {# ===== Nouveautés ===== #}
-  <section class="market-section" aria-labelledby="market-new">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "JUST ADDED" %}</span><h2 id="market-new">{% trans "New and noteworthy" %}</h2><p>{% trans "Fresh products from independent creators." %}</p></div><a class="market-view-all" href="{% url 'products:new' %}">{% trans "See all new" %} →</a></div>
-    {% if newest %}
-    <div class="grid grid-products market-product-grid">{% for p in newest %}{% include "public/components/product_card.html" %}{% endfor %}</div>
+  {# ===== Nouveautés du jour ===== #}
+  <section class="tsection" aria-labelledby="t-new">
+    <div class="thead">
+      <div><h2 id="t-new">{% trans "New today" %}</h2><p>{% blocktrans count n=new_today|length %}{{ n }} product, newest first{% plural %}{{ n }} products, newest first{% endblocktrans %}</p></div>
+      <a class="tpill" href="{% url 'products:new' %}">{% trans "See all" %}</a>
+    </div>
+    {% if new_today %}
+    <div class="tcols">{% for p in new_today %}{% include "public/components/product_row.html" %}{% endfor %}</div>
     {% else %}
     <div class="market-empty"><span class="market-empty-icon">{% icon "box" 24 %}</span><div><strong>{% trans "The marketplace is getting ready." %}</strong><p>{% trans "New products will appear here as creators publish their listings." %}</p></div><a class="btn btn-primary" href="{% url 'accounts:become_seller' %}">{% trans "Become the first seller" %}</a></div>
     {% endif %}
   </section>
 
-  {# ===== Populaires ===== #}
+  {# ===== Recommandés (connecté) ===== #}
+  {% if recommended %}
+  <section class="tsection" aria-labelledby="t-reco">
+    <div class="thead"><div><h2 id="t-reco">{% trans "Picked for you" %}</h2><p>{% trans "Based on the products you saved." %}</p></div><a class="tpill" href="{% url 'products:explore' %}">{% trans "See all" %}</a></div>
+    <div class="tcols">{% for p in recommended %}{% include "public/components/product_row.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {# ===== Populaires : grandes cartes ===== #}
   {% if popular %}
-  <section class="market-section" aria-labelledby="market-popular">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "COMMUNITY FAVORITES" %}</span><h2 id="market-popular">{% trans "Popular right now" %}</h2><p>{% trans "Products getting attention from the community." %}</p></div><a class="market-view-all" href="{% url 'products:popular' %}">{% trans "View popular" %} →</a></div>
-    <div class="grid grid-products market-product-grid">{% for p in popular %}{% include "public/components/product_card.html" %}{% endfor %}</div>
+  <section class="tsection" aria-labelledby="t-popular">
+    <div class="thead"><div><h2 id="t-popular">{% trans "Popular" %}</h2><p>{% trans "What the community is downloading right now" %}</p></div><a class="tpill" href="{% url 'products:popular' %}">{% trans "See all" %}</a></div>
+    <div class="tfeat-grid">{% for p in popular|slice:":6" %}{% include "public/components/product_feature.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {# ===== Gratuits ===== #}
+  {% if free_products %}
+  <section class="tsection" aria-labelledby="t-free">
+    <div class="thead"><div><h2 id="t-free">{% trans "Free to download" %}</h2><p>{% trans "Quality resources at no cost" %}</p></div><a class="tpill" href="{% url 'products:free' %}">{% trans "See all" %}</a></div>
+    <div class="tcols">{% for p in free_products %}{% include "public/components/product_row.html" %}{% endfor %}</div>
   </section>
   {% endif %}
 
   {# ===== Mieux notés ===== #}
   {% if top_rated %}
-  <section class="market-section" aria-labelledby="market-rated">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "HIGHLY RATED" %}</span><h2 id="market-rated">{% trans "Loved by buyers" %}</h2><p>{% trans "Explore highly rated products from marketplace creators." %}</p></div><a class="market-view-all" href="{% url 'products:top_rated' %}">{% trans "See top rated" %} →</a></div>
-    <div class="grid grid-products market-product-grid">{% for p in top_rated %}{% include "public/components/product_card.html" %}{% endfor %}</div>
+  <section class="tsection" aria-labelledby="t-rated">
+    <div class="thead"><div><h2 id="t-rated">{% trans "Top rated" %}</h2><p>{% trans "Loved by buyers" %}</p></div><a class="tpill" href="{% url 'products:top_rated' %}">{% trans "See all" %}</a></div>
+    <div class="trank">{% for p in top_rated %}{% include "public/components/product_row.html" with rank=forloop.counter %}{% endfor %}</div>
   </section>
   {% endif %}
 

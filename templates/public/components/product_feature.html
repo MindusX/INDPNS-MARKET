@@ -1,0 +1,15 @@
+{% load i18n static core_tags %}
+{# Grande carte : visuel arrondi (badge optionnel), puis logo + nom + description sur 2 lignes #}
+<article class="tfeat">
+  <a class="tfeat-media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{% if p.cover %}{{ p.cover.url }}{% else %}{% static 'images/cats/placeholder-cover.svg' %}{% endif %}" alt="" loading="lazy" width="640" height="400">
+    {% if badge %}<span class="tfeat-badge">{{ badge }}</span>{% endif %}
+  </a>
+  <div class="tfeat-body">
+    <a class="tfeat-logo" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{% if p.cover %}{{ p.cover.url }}{% else %}{% static 'images/cats/placeholder-cover.svg' %}{% endif %}" alt="" loading="lazy" width="40" height="40"></a>
+    <a class="tfeat-text" href="{{ p.get_absolute_url }}">
+      <strong class="tfeat-title">{{ p.title }}</strong>
+      <span class="tfeat-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name }}{% else %}{{ p.shop.name }}{% endif %}</span>
+    </a>
+  </div>
+</article>

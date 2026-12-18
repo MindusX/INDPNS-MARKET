@@ -24,6 +24,8 @@
       <input id="nav-q" type="search" name="q" placeholder="{% trans 'Search products…' %}" maxlength="100" autocomplete="off"><kbd aria-hidden="true">/</kbd>
     </form>
     <div class="nav-actions">
+      <a class="icon-btn nav-quick" href="{% url 'products:search' %}" aria-label="{% trans 'Search' %}">{% icon "search" 20 %}</a>
+      <button class="icon-btn nav-quick" type="button" data-theme-toggle {% if user.is_authenticated %}data-save-url="{% url 'dashboard:set_theme' %}"{% endif %} aria-label="{% trans 'Toggle dark mode' %}">{% icon "moon" 20 %}</button>
       <div class="dropdown hide-mobile">
         <button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 20 %}</button>
         <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}
@@ -46,6 +48,7 @@
           </div>
         </div>
       {% else %}
+        <a class="icon-btn nav-quick" href="{% url 'accounts:login' %}" aria-label="{% trans 'Log in' %}">{% icon "user" 20 %}</a>
         <a class="btn btn-ghost btn-sm hide-mobile" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
         <a class="btn btn-sm hide-mobile" href="{% url 'accounts:register' %}">{% trans "Sign up" %}</a>
       {% endif %}

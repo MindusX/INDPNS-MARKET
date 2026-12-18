@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Page d'accueil « Today » : date, pastilles, carrousel, lignes de produits,
+   grandes cartes. Mobile d'abord ; clair/sombre via tokens.css.
+   ========================================================================== */
+.today { padding-bottom: 28px; }
+
+/* ---- En-tête ---- */
+.today-head { padding: 26px 0 14px; }
+.today-date { margin: 0 0 4px; font-size: .78rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--color-text-muted); }
+.today-title { margin: 0; font-size: clamp(2.3rem, 7vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; color: var(--color-text); }
+
+/* ---- Pastilles de catégories ---- */
+.hscroll, .tchips, .tcarousel, .tcols { scrollbar-width: none; -ms-overflow-style: none; }
+.tchips::-webkit-scrollbar, .tcarousel::-webkit-scrollbar, .tcols::-webkit-scrollbar { display: none; }
+.tchips { display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 4px 20px 6px; scroll-padding-left: 20px; -webkit-overflow-scrolling: touch; }
+.tchip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 13px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-weight: 600; font-size: .95rem; white-space: nowrap; transition: background var(--t-fast), border-color var(--t-fast); }
+.tchip:hover { background: var(--color-surface-2); color: var(--color-text); border-color: var(--color-border-strong); }
+.tchip-emoji { font-size: 1.1rem; line-height: 1; }
+
+/* ---- Sections ---- */
+.tsection { margin-top: 30px; }
+.thead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.thead h2 { margin: 0; font-size: clamp(1.4rem, 4.4vw, 1.75rem); line-height: 1.15; font-weight: 800; letter-spacing: -.035em; }
+.thead p { margin: 4px 0 0; color: var(--color-text-muted); font-size: .95rem; line-height: 1.4; }
+.tpill { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface-2); color: var(--color-text); font-weight: 650; font-size: .9rem; white-space: nowrap; margin-top: 2px; transition: background var(--t-fast), border-color var(--t-fast); }
+.tpill:hover { background: var(--color-surface); border-color: var(--color-border-strong); color: var(--color-text); }
+
+/* ---- Grandes cartes (carrousel + grille) ---- */
+.tfeat { min-width: 0; }
+.tfeat-media { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: var(--color-surface-2); border: 1px solid var(--color-border); }
+.tfeat-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.tfeat:hover .tfeat-media img { transform: scale(1.03); }
+.tfeat-badge { position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(17, 24, 39, .72); backdrop-filter: blur(6px); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.tfeat-body { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px 0; }
+.tfeat-logo { flex: none; width: 40px; height: 40px; border-radius: 11px; overflow: hidden; background: var(--color-surface-2); border: 1px solid var(--color-border); }
+.tfeat-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tfeat-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; color: var(--color-text); }
+.tfeat-text:hover { color: var(--color-text); }
+.tfeat-title { font-size: 1.02rem; font-weight: 750; line-height: 1.25; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tfeat-sum { font-size: .9rem; line-height: 1.4; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.tcarousel { display: flex; gap: 16px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.tcarousel:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: -2px; border-radius: 12px; }
+.tcarousel .tfeat { flex: 0 0 86%; max-width: 520px; scroll-snap-align: start; }
+.tfeat-grid { display: grid; gap: 26px 20px; grid-template-columns: 1fr; }
+
+/* ---- Lignes de produits (colonnes de 4, défilement horizontal) ---- */
+.tcols { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: calc(100% - 44px); column-gap: 22px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.trow { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--color-border); min-width: 0; scroll-snap-align: start; }
+.trow:nth-child(4n), .trow:last-child { border-bottom-color: transparent; }
+.trow-icon { flex: none; width: 64px; height: 64px; border-radius: 16px; overflow: hidden; background: var(--color-surface-2); border: 1px solid var(--color-border); }
+.trow-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.trow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: var(--color-text); }
+.trow-main:hover { color: var(--color-text); }
+.trow-title { font-size: 1.05rem; font-weight: 750; line-height: 1.25; letter-spacing: -.012em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trow-main:hover .trow-title { color: var(--color-link); }
+.trow-sum { font-size: .92rem; line-height: 1.4; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.trow .fav-btn.trow-fav { position: static; flex: none; width: 40px; height: 40px; background: none; border: 0; color: var(--color-text-muted); }
+.trow .fav-btn.trow-fav:hover { background: var(--color-surface-2); color: var(--color-danger); transform: none; }
+.trow .fav-btn.trow-fav.active { color: var(--color-danger); }
+
+/* ---- En-tête mobile : icônes rapides ---- */
+.nav-quick { display: none; }
+@media (max-width: 1000px) {
+  .nav-quick { display: inline-grid; }
+  .navbar-inner { gap: 8px; }
+  .nav-actions { gap: 2px; }
+}
+
+/* ---- Tablette / bureau ---- */
+@media (min-width: 700px) {
+  .tcarousel .tfeat { flex-basis: 420px; }
+  .tfeat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tcols { grid-auto-columns: calc((100% - 22px) / 2); }
+}
+@media (min-width: 1000px) {
+  .tcols { margin: 0; padding: 0 0 4px; grid-auto-columns: calc((100% - 44px) / 3); }
+  .tchips { margin: 0; padding-left: 0; padding-right: 0; flex-wrap: wrap; overflow: visible; }
+  .tcarousel { margin: 0; padding: 0 0 4px; scroll-padding-left: 0; }
+  .tfeat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .today-head { padding-top: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .tfeat-media img { transition: none; } .tfeat:hover .tfeat-media img { transform: none; } }
+
+/* ---- Liste classée (1, 2, 3…) ---- */
+.trank .trow { position: relative; border-bottom: 0; gap: 14px; }
+.trank .trow::after { content: ""; position: absolute; right: 0; bottom: 0; left: 52px; height: 1px; background: var(--color-border); }
+.trank .trow:last-child::after { display: none; }
+.trow-rank { flex: none; width: 24px; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--color-text-muted); opacity: .75; font-variant-numeric: tabular-nums; }
+@media (min-width: 1000px) { .trank { max-width: 720px; } }
+:root[data-theme="dark"] .tfeat-media, :root[data-theme="dark"] .trow-icon, :root[data-theme="dark"] .tfeat-logo { border-color: #1f1f1f; }
+:root[data-theme="dark"] .navbar { background: rgba(0, 0, 0, .92); }

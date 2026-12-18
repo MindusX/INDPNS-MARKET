@@ -1,5 +1,6 @@
 import io
 import json
+import random
 from pathlib import Path
 
 from django.conf import settings
@@ -10,6 +11,7 @@ from django.http import Http404, HttpResponse, HttpResponseNotModified, JsonResp
 from django.shortcuts import redirect, render
 from django.template import TemplateDoesNotExist
 from django.templatetags.static import static
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
@@ -30,7 +32,17 @@ LEGAL_PAGES = {
 
 def home(request):
     base = Product.objects.public().with_stats().select_related("shop", "category")
+    # « Mis en avant » : sélection mélangée à chaque visite (produits avec visuel d'abord)
+    featured_ids = list(base.exclude(cover="").values_list("pk", flat=True)[:60])
+    random.shuffle(featured_ids)
+    featured_map = {p.pk: p for p in base.filter(pk__in=featured_ids[:6])}
+    newest_12 = list(base.order_by("-published_at")[:12])
     ctx = {
+        "today": timezone.localdate(),
+        "featured": [featured_map[i] for i in featured_ids[:6] if i in featured_map],
+        "new_today": newest_12,
+        "chips": Category.objects.filter(parent__isnull=True, is_active=True).order_by("order", "name")[:12],
+        "fav_ids": set(),
         "popular": base.filter(sales_count__gt=0).order_by("-sales_count")[:8],
         "newest": base.order_by("-published_at")[:8],
         "top_rated": base.filter(review_count__gt=0).order_by("-avg_rating", "-review_count")[:8],
@@ -50,6 +62,9 @@ def home(request):
         if cat_ids:
             owned = request.user.licenses.values_list("product_id", flat=True)
             ctx["recommended"] = base.filter(category_id__in=cat_ids).exclude(pk__in=owned).order_by("-published_at")[:4]
+    if request.user.is_authenticated:
+        shown = {p.pk for p in newest_12} | {p.pk for p in ctx["featured"]} | {p.pk for p in ctx["popular"]} | {p.pk for p in ctx["top_rated"]}
+        ctx["fav_ids"] = set(Favorite.objects.filter(user=request.user, product_id__in=shown).values_list("product_id", flat=True))
     ctx["top_shops"] = [s for s in Shop.objects.filter(is_active=True).order_by("-created_at")[:50] if s.products.filter(status="approved").exists()][:6]
     return render(request, "public/home.html", ctx)
 

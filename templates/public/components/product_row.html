@@ -1,0 +1,14 @@
+{% load i18n static core_tags %}
+{# Ligne compacte : icône arrondie, titre, 2 lignes de description, cœur favori (style « liste du jour ») #}
+<article class="trow">{% if rank %}<span class="trow-rank" aria-hidden="true">{{ rank }}</span>{% endif %}
+  <a class="trow-icon" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{% if p.cover %}{{ p.cover.url }}{% else %}{% static 'images/cats/placeholder-cover.svg' %}{% endif %}" alt="" loading="lazy" width="64" height="64">
+  </a>
+  <a class="trow-main" href="{{ p.get_absolute_url }}">
+    <strong class="trow-title">{{ p.title }}</strong>
+    <span class="trow-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name }}{% else %}{{ p.shop.name }}{% endif %}</span>
+  </a>
+  <button type="button" class="fav-btn trow-fav {% if p.pk in fav_ids %}active{% endif %}" data-fav-url="{% url 'products:favorite' p.slug %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}"
+          data-login-url="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" data-error="{% trans 'Something went wrong' %}" data-added="{% trans 'Added to favorites' %}" data-removed="{% trans 'Removed from favorites' %}"
+          aria-label="{% trans 'Add to favorites' %}" aria-pressed="{% if p.pk in fav_ids %}true{% else %}false{% endif %}">{% icon "heart" 20 %}</button>
+</article>

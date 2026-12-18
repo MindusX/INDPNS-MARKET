@@ -87,3 +87,22 @@ def qs_replace(context, **kwargs):
         else:
             q[k] = v
     return q.urlencode()
+
+
+_CAT_EMOJI = (
+    ("template", "🎨"), ("theme", "🎨"), ("ui", "🧩"), ("component", "🧩"), ("plugin", "🔌"), ("extension", "🔌"),
+    ("sdk", "📚"), ("librar", "📚"), ("source", "💻"), ("code", "💻"), ("ai", "🤖"), ("agent", "🤖"),
+    ("tool", "🛠️"), ("develop", "🛠️"), ("design", "🎨"), ("game", "🎮"), ("mobile", "📱"), ("app", "📱"),
+    ("web", "🌐"), ("data", "📊"), ("security", "🔒"), ("market", "📣"), ("product", "⚡"), ("saas", "☁️"),
+    ("course", "🎓"), ("book", "📘"), ("font", "🔤"), ("icon", "✨"), ("audio", "🎧"), ("video", "🎬"),
+)
+
+
+@register.filter
+def cat_emoji(category):
+    """Petit emoji pour les pastilles de catégories (d'après le slug)."""
+    slug = (getattr(category, "slug", None) or str(category or "")).lower()
+    for key, emoji in _CAT_EMOJI:
+        if key in slug:
+            return emoji
+    return "📦"
