@@ -25,7 +25,6 @@
     </form>
     <div class="nav-actions">
       <a class="icon-btn nav-quick" href="{% url 'products:search' %}" aria-label="{% trans 'Search' %}">{% icon "search" 20 %}</a>
-      <button class="icon-btn nav-quick" type="button" data-theme-toggle {% if user.is_authenticated %}data-save-url="{% url 'dashboard:set_theme' %}"{% endif %} aria-label="{% trans 'Toggle dark mode' %}">{% icon "moon" 20 %}</button>
       <div class="dropdown hide-mobile">
         <button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 20 %}</button>
         <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}
