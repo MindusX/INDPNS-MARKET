@@ -27,7 +27,8 @@ from apps.payouts.services import PayoutError, request_payout
 from apps.products.forms import (DescriptionForm, GalleryForm, InfoForm, MediaForm, PricingForm,
                                  TechForm, VersionForm)
 from apps.products.models import Favorite, Product, ProductImage
-from apps.products.services import add_version, submission_problems, submit_for_moderation
+from apps.products.services import (ProductHasSales, add_version, delete_product, publish_product,
+                                    submission_problems)
 from apps.reviews.models import Review
 from apps.sellers.forms import ShopForm, ShopLogoForm
 
@@ -180,16 +181,13 @@ def seller_products(request):
 
 
 STEPS = [("info", _("Basics")), ("description", _("Description")), ("tech", _("Tech & compatibility")),
-         ("media", _("Media")), ("files", _("Files")), ("pricing", _("Pricing & licenses")), ("review", _("Review & submit"))]
+         ("media", _("Media")), ("files", _("Files")), ("pricing", _("Pricing & licenses")), ("review", _("Review & publish"))]
 STEP_FORMS = {"info": InfoForm, "description": DescriptionForm, "tech": TechForm, "media": MediaForm}
 
 
 def _editable_steps(product):
-    if product.status in ("draft", "rejected"):
-        return {s for s, _l in STEPS}
-    if product.status == "approved":
-        return {"files", "pricing", "review"}
-    return {"review"}
+    """Le vendeur peut modifier toutes les étapes de son projet, quel que soit son statut."""
+    return {s for s, _l in STEPS}
 
 
 @seller_required
@@ -247,13 +245,14 @@ def product_edit(request, pk, step="info"):
     elif step == "review":
         extra["problems"] = submission_problems(product)
         if request.method == "POST":
-            if product.status not in ("draft", "rejected"):
+            if product.status not in ("draft", "rejected", "pending", "archived"):
                 raise PermissionDenied
-            problems = submit_for_moderation(product)
+            problems = publish_product(product)
             if problems:
-                messages.error(request, _("Please fix the issues below before submitting."))
+                messages.error(request, _("Please fix the issues below before publishing."))
             else:
-                messages.success(request, _("Submitted. Our moderators will review it; it is not public until approved."))
+                audit(request.user, "product.published", product, request)
+                messages.success(request, _("Your product is live. Buyers can purchase it now."))
                 return redirect("dashboard:seller_products")
             extra["problems"] = problems
     return render(request, "dashboard/seller/product_edit.html", context(request, "seller", product=product, step=step, steps=STEPS,
@@ -264,8 +263,7 @@ def product_edit(request, pk, step="info"):
 @require_POST
 def product_image_delete(request, pk, image_id):
     product = get_object_or_404(Product, pk=pk, shop=request.user.shop)
-    if product.status in ("draft", "rejected"):
-        ProductImage.objects.filter(pk=image_id, product=product).delete()
+    ProductImage.objects.filter(pk=image_id, product=product).delete()
     return redirect("dashboard:product_edit", pk=pk, step="media")
 
 
@@ -273,10 +271,48 @@ def product_image_delete(request, pk, image_id):
 @require_POST
 def product_archive(request, pk):
     product = get_object_or_404(Product, pk=pk, shop=request.user.shop)
+    if product.status == "suspended":
+        raise PermissionDenied      # une suspension décidée par l'équipe ne se contourne pas
     product.status = "archived"
     product.save(update_fields=["status", "updated_at"])
     audit(request.user, "product.archived", product, request)
     messages.success(request, _("Product archived. Existing buyers keep their access."))
+    return redirect("dashboard:seller_products")
+
+
+@seller_required
+@require_POST
+def product_delete(request, pk):
+    """Suppression par le propriétaire. Un produit déjà vendu est archivé (les acheteurs gardent leur accès)."""
+    product = get_object_or_404(Product, pk=pk, shop=request.user.shop)
+    title = product.title
+    try:
+        delete_product(product)
+    except ProductHasSales:
+        if product.status not in ("archived", "suspended"):
+            product.status = "archived"
+            product.save(update_fields=["status", "updated_at"])
+        audit(request.user, "product.archived", product, request, reason="has sales")
+        messages.warning(request, _("“%(t)s” has already been purchased, so it cannot be erased. It was removed from the store (archived) and existing buyers keep their access.") % {"t": title})
+    else:
+        audit(request.user, "product.deleted", None, request, title=title[:100])
+        messages.success(request, _("“%(t)s” was deleted.") % {"t": title})
+    return redirect("dashboard:seller_products")
+
+
+@seller_required
+@require_POST
+def product_restore(request, pk):
+    """Remet en vente un produit archivé (mêmes contrôles automatiques que pour une publication)."""
+    product = get_object_or_404(Product, pk=pk, shop=request.user.shop)
+    if product.status != "archived":
+        raise PermissionDenied
+    problems = publish_product(product)
+    if problems:
+        messages.error(request, " ".join(str(p) for p in problems))
+        return redirect("dashboard:product_edit", pk=product.pk, step="review")
+    audit(request.user, "product.published", product, request)
+    messages.success(request, _("Your product is live again."))
     return redirect("dashboard:seller_products")
 
 

@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.db import transaction
+from django.db.models import ProtectedError
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -80,17 +81,64 @@ def submission_problems(product):
     return p
 
 
+class ProductHasSales(Exception):
+    """Le produit a déjà été vendu : il ne peut qu'être archivé (les acheteurs gardent leur accès)."""
+
+
+PUBLISHABLE = ("draft", "rejected", "pending", "archived")
+
+
 @transaction.atomic
-def submit_for_moderation(product):
-    if product.status not in ("draft", "rejected"):
-        raise ValueError("Only draft or rejected products can be submitted.")
+def publish_product(product):
+    """Mise en vente immédiate : aucune validation par un modérateur, aucune vérification d'identité.
+    Les contrôles automatiques (fiche complète, fichier analysé) restent obligatoires.
+    Retourne la liste des problèmes (vide = publié)."""
+    if product.status not in PUBLISHABLE:
+        raise ValueError("This product cannot be published from its current status.")
     problems = submission_problems(product)
     if problems:
         return problems
-    product.status = "pending"
     product.rejection_reason = ""
-    product.save(update_fields=["status", "rejection_reason", "updated_at"])
+    product.status = "approved"
+    if not product.published_at:
+        product.published_at = timezone.now()
+    product.save(update_fields=["status", "rejection_reason", "published_at", "updated_at"])
     return []
+
+
+submit_for_moderation = publish_product      # ancien nom conservé pour compatibilité
+
+
+def has_sales(product):
+    from apps.licenses.models import License
+    from apps.orders.models import OrderItem
+    return (License.objects.filter(product=product).exists()
+            or OrderItem.objects.filter(product=product, order__status__in=("paid", "refunded")).exists())
+
+
+def delete_product(product):
+    """Suppression définitive d'un produit jamais vendu (fichiers compris). Sinon ProductHasSales."""
+    from apps.orders.models import Order, OrderItem
+    if has_sales(product):
+        raise ProductHasSales()
+    files = [v.file for v in product.versions.all()] + [i.image for i in product.images.all()]
+    if product.cover:
+        files.append(product.cover)
+    names = [(f.storage, f.name) for f in files if f and f.name]
+    try:
+        with transaction.atomic():
+            # commandes jamais payées (panier abandonné, échec, annulation) : elles bloquent la suppression, on les retire
+            order_ids = list(OrderItem.objects.filter(product=product).values_list("order_id", flat=True))
+            OrderItem.objects.filter(product=product).delete()
+            Order.objects.filter(pk__in=order_ids, items__isnull=True, status__in=("pending", "failed", "cancelled")).delete()
+            product.delete()
+    except ProtectedError:      # une trace comptable (transaction de paiement…) existe : on archive au lieu de supprimer
+        raise ProductHasSales()
+    for storage, name in names:
+        try:
+            storage.delete(name)
+        except Exception:
+            logger.warning("could not delete stored file %s", name)
 
 
 def mark_published(product):

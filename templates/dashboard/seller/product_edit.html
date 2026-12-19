@@ -5,14 +5,16 @@
 <div class="page-head"><h1>{% if product %}{{ product.title }}{% else %}{% trans "New product" %}{% endif %}</h1>{% if product %}<span class="badge">{{ product.get_status_display }}</span>{% endif %}</div>
 {% if product %}<nav class="stepper" aria-label="{% trans 'Steps' %}">{% for key, label in steps %}<a class="{% if key == step %}active{% endif %}" href="{% url 'dashboard:product_edit' product.pk key %}">{{ forloop.counter }}. {{ label }}</a>{% endfor %}</nav>{% endif %}
 {% if product.status == "rejected" %}<div class="message error"><strong>{% trans "Rejected" %}:</strong> {{ product.rejection_reason }}</div>{% endif %}
-{% if product.status == "pending" %}<div class="notice notice-info">{% trans "Under review. You cannot edit this product until the decision." %}</div>{% endif %}
-{% if not editable and step != "review" %}<div class="notice">{% trans "This step is read-only in the current status." %}</div>{% endif %}
+{% if product.status == "approved" %}<div class="notice notice-info">{% trans "This product is live. Your changes are visible to buyers as soon as you save." %}</div>{% endif %}
+{% if product.status == "suspended" %}<div class="message error"><strong>{% trans "Suspended" %}:</strong> {{ product.rejection_reason }}</div>{% endif %}
 
 {% if step == "review" %}
   <div class="card form-card"><h2>{% trans "Pre-submission checks" %}</h2>
   {% if problems %}<ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% else %}<p><span class="badge badge-success">{% icon "check" 12 %} {% trans "Everything looks good" %}</span></p>{% endif %}
-  {% if product.status == "draft" or product.status == "rejected" %}<form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit" {% if problems %}disabled{% endif %}>{% trans "Submit for moderation" %}</button></form>{% endif %}
-  <p class="muted">{% trans "A submitted product is never visible until a moderator approves it." %}</p>
+  {% if product.status == "draft" or product.status == "rejected" or product.status == "pending" or product.status == "archived" %}<form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit" {% if problems %}disabled{% endif %}>{% if product.status == "archived" %}{% trans "Republish" %}{% else %}{% trans "Publish now" %}{% endif %}</button></form>
+  <p class="muted">{% trans "Your product goes on sale immediately. No review and no identity check are needed to start selling." %}</p>
+  {% elif product.status == "approved" %}<p><span class="badge badge-success">{% icon "check" 12 %} {% trans "Live" %}</span></p>{% endif %}
+  <p class="muted">{% trans "Identity verification is only required later, to withdraw your earnings." %}</p>
   {% if product.status != "draft" %}<a href="{{ product.get_absolute_url }}">{% trans "Preview page" %}</a>{% endif %}</div>
 {% elif step == "files" %}
   <div class="card form-card"><h2>{% trans "Files" %}</h2>
