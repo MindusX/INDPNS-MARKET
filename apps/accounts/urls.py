@@ -2,6 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
 from . import views
+from . import views_oauth
 
 app_name = "accounts"
 
@@ -9,6 +10,8 @@ urlpatterns = [
     path("login/", views.SignInView.as_view(), name="login"),
     path("logout/", views.SignOutView.as_view(), name="logout"),
     path("register/", views.register, name="register"),
+    path("oauth/<str:provider>/", views_oauth.oauth_start, name="oauth_start"),
+    path("oauth/<str:provider>/callback/", views_oauth.oauth_callback, name="oauth_callback"),
     path("verify/sent/", views.verify_sent, name="verify_sent"),
     path("verify/resend/", views.resend_verification, name="resend_verification"),
     path("verify/<str:token>/", views.verify, name="verify"),

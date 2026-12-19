@@ -1,0 +1,23 @@
+{% extends "auth/base_auth.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Security check" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>{% trans "Security check" %}</h1>
+{% if not configured %}
+<p class="sub">{% trans "The administration is closed: no administrator password is configured on the server." %}</p>
+<div class="message error">{% trans "Set ADMIN_PANEL_PASSWORD_HASH (recommended) or ADMIN_PANEL_PASSWORD in the environment variables, then redeploy." %}</div>
+{% elif locked %}
+<p class="sub">{% trans "Too many failed attempts." %}</p>
+<div class="message error">{% trans "Access is blocked for 15 minutes. Try again later." %}</div>
+{% else %}
+<p class="sub">{% trans "Enter the administrator password to open the admin panel." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="field"><label for="admin-pw">{% trans "Administrator password" %}</label>
+    <input id="admin-pw" type="password" name="password" autocomplete="current-password" autofocus required></div>
+  {% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+  <button class="btn btn-primary btn-block btn-lg" type="submit">{% icon "lock" 18 %} {% trans "Unlock admin panel" %}</button>
+</form>
+{% endif %}
+<p class="auth-foot"><a href="{% url 'dashboard:home' %}">{% trans "Back to my dashboard" %}</a></p>
+{% endblock %}

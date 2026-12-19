@@ -33,7 +33,11 @@ Les valeurs d'exemple ci-dessous sont **fictives**.
 | `PAYPAL_*` | Réservées : l'adaptateur PayPal n'est **pas implémenté** | Non | | |
 | `PAYOUT_HOLD_DAYS` / `MIN_PAYOUT_AMOUNT` | Délai de rétention avant retrait / minimum | Non | — | `14` / `20.00` |
 | `SUBSCRIPTIONS_ENABLED` | Réservée : facturation d'abonnements non implémentée | Non | | `false` |
-| `GOOGLE_CLIENT_ID` `GITHUB_CLIENT_ID` | Réservées : OAuth non implémenté (boutons désactivés) | Non | | |
+| `GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET` | Connexion Google (actif seulement si les DEUX sont définis). Rappel à déclarer : `<SITE_URL>/accounts/oauth/google/callback/` | Non | console.cloud.google.com | |
+| `GITHUB_CLIENT_ID` `GITHUB_CLIENT_SECRET` | Connexion GitHub (idem). Rappel : `<SITE_URL>/accounts/oauth/github/callback/` | Non | github.com/settings/developers | |
+| `ADMIN_PANEL_PASSWORD_HASH` | Empreinte du mot de passe à ressaisir pour ouvrir l'administration (`python manage.py admin_password_hash`). Sans elle ni `ADMIN_PANEL_PASSWORD` : administration fermée | **Oui** | commande ci-contre | `pbkdf2_sha256$…` |
+| `ADMIN_PANEL_PASSWORD` | Variante en clair (moins sûre ; l'empreinte prime si les deux existent) | Non | — | |
+| `ADMIN_GATE_TTL_MINUTES` `ADMIN_GATE_MAX_HOURS` | Reverrouillage après inactivité (30) / durée maximale (8) | Non | — | `30` `8` |
 | `ANTIVIRUS_ENABLED` `ANTIVIRUS_REQUIRED` `ANTIVIRUS_CLAMD_HOST` `ANTIVIRUS_CLAMD_PORT` | ClamAV (clamd) | Non | serveur clamd à héberger | |
 | `MAX_PRODUCT_FILE_MB` `MAX_IMAGE_MB` `BLOCKED_ARCHIVE_EXTENSIONS` … | Limites d'upload | Non | — | `200` |
 | `ADMIN_URL` | Chemin de l'admin Django (changez-le) | Non | — | `gestion-7f3k/` |

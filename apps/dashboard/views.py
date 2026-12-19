@@ -41,8 +41,7 @@ def paginate(request, qs, n=20):
 @login_required
 def home(request):
     u = request.user
-    if u.is_internal:
-        return redirect("dashboard:admin_home")
+    # Le propriétaire arrive comme tout le monde : l'administration s'ouvre via le bouton « Admin panel » (barrière mot de passe).
     if u.is_seller:
         return redirect("dashboard:seller_home")
     return redirect("dashboard:buyer_home")

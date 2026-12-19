@@ -83,9 +83,9 @@ class OwnerAccessTests(TestCase):
         self.assertEqual(self.client.get(url("admin_user_detail", owner.pk)).status_code, 200)
         self.assertEqual(self.client.get(url("admin_plan_edit", SellerPlan.objects.first().pk)).status_code, 200)
 
-    def test_dashboard_home_sends_the_owner_to_the_admin_and_nobody_else(self):
+    def test_dashboard_home_does_not_send_the_owner_to_the_admin(self):
         self.client.force_login(make_owner())
-        self.assertRedirects(self.client.get(url("home")), url("admin_home"))
+        self.assertRedirects(self.client.get(url("home")), url("buyer_home"), fetch_redirect_response=False)   # plus de redirection vers l'admin : bouton « Admin panel » + barrière
         self.client.force_login(make_user("buyer@example.com"))
         self.assertNotEqual(self.client.get(url("home")).status_code, 403)
         self.assertNotIn(url("admin_home"), self.client.get(url("buyer_home")).content.decode())

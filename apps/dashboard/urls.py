@@ -5,6 +5,7 @@ from . import views as v
 from . import views_connect as vc
 from . import views_admin as va
 from . import views_kyc as vk
+from . import views_gate as vg
 
 app_name = "dashboard"
 
@@ -42,6 +43,8 @@ urlpatterns = [
     path("seller/payout-methods/stripe/return/", vc.seller_stripe_return, name="seller_stripe_return"),
     path("seller/payout-methods/stripe/refresh/", vc.seller_stripe_refresh, name="seller_stripe_refresh"),
     # administration : réservée au propriétaire (ADMIN_EMAIL) — voir views_admin.py
+    path("admin/unlock/", vg.admin_gate, name="admin_gate"),
+    path("admin/lock/", vg.admin_gate_lock, name="admin_gate_lock"),
     path("admin/", va.admin_home, name="admin_home"),
     path("admin/users/", va.admin_users, name="admin_users"),
     path("admin/users/<int:pk>/", va.admin_user_detail, name="admin_user_detail"),

@@ -34,3 +34,6 @@
 @media (max-width: 900px) { .auth-top .brand { margin-left: 0; } }
 .auth-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
 .auth-footer a { margin: 0; }
+
+.oauth-list { display: grid; gap: 8px; }
+.oauth-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 0; font-weight: 600; }

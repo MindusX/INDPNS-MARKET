@@ -1,5 +1,6 @@
 """Réglages communs. Aucun secret en dur : tout vient de l'environnement."""
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -101,6 +102,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.core.admin_gate.AdminGateMiddleware",   # ferme l'admin Django tant que le mot de passe administrateur n'est pas saisi
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -256,8 +258,11 @@ MIN_PAYOUT_AMOUNT = env("MIN_PAYOUT_AMOUNT", "20.00")
 SUBSCRIPTIONS_ENABLED = env_bool("SUBSCRIPTIONS_ENABLED", False)   # facturation d'abonnements vendeurs : non implémentée
 
 # ---------- OAuth (architecture prête, inactif sans clés) ----------
+# Connexion Google / GitHub (apps/accounts/oauth.py). Un fournisseur n'est actif que si son ID ET son secret sont définis.
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET")
 GITHUB_CLIENT_ID = env("GITHUB_CLIENT_ID")
+GITHUB_CLIENT_SECRET = env("GITHUB_CLIENT_SECRET")
 
 # ---------- DRF ----------
 REST_FRAMEWORK = {
@@ -280,6 +285,17 @@ X_FRAME_OPTIONS = "DENY"
 ADMIN_URL = env("ADMIN_URL", "admin/").strip("/") + "/"
 # Seul ce compte (e-mail CONFIRMÉ) accède au tableau de bord administrateur (/dashboard/admin/) et à l'admin Django.
 ADMIN_EMAIL = env("ADMIN_EMAIL", "parisienthis@gmail.com").strip().lower()
+
+# ---------- Barrière « mot de passe administrateur » (apps/core/admin_gate.py) ----------
+# Même connecté en propriétaire, il faut ressaisir ce mot de passe pour ouvrir l'administration (tableau de bord admin ET admin Django).
+# ADMIN_PANEL_PASSWORD_HASH (recommandé) : empreinte produite par `python manage.py admin_password_hash`.
+# ADMIN_PANEL_PASSWORD : mot de passe en clair (accepté, moins sûr). Aucun des deux défini = administration FERMÉE.
+ADMIN_PANEL_PASSWORD_HASH = env("ADMIN_PANEL_PASSWORD_HASH").strip()
+ADMIN_PANEL_PASSWORD = env("ADMIN_PANEL_PASSWORD").strip("\r\n")
+ADMIN_GATE_TTL = max(1, env_int("ADMIN_GATE_TTL_MINUTES", 30)) * 60          # inactivité maximale avant reverrouillage
+ADMIN_GATE_MAX_AGE = max(1, env_int("ADMIN_GATE_MAX_HOURS", 8)) * 3600       # durée absolue d'un déverrouillage
+# Désactivée seulement pendant les tests automatiques (les tests de la barrière la réactivent) : aucune variable ne permet de la couper en production.
+ADMIN_GATE_ENABLED = not ("test" in sys.argv or "pytest" in sys.modules)
 
 LOGGING = {
     "version": 1, "disable_existing_loggers": False,

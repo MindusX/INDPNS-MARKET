@@ -16,6 +16,6 @@ def site(request):
         "PAYMENTS_ENABLED": payments_enabled(),
         "NAV_CATEGORIES": cats,
         "DEFAULT_CURRENCY": settings.DEFAULT_CURRENCY,
-        "GOOGLE_OAUTH_ENABLED": bool(settings.GOOGLE_CLIENT_ID),
-        "GITHUB_OAUTH_ENABLED": bool(settings.GITHUB_CLIENT_ID),
+        "GOOGLE_OAUTH_ENABLED": bool(settings.GOOGLE_CLIENT_ID and settings.GOOGLE_CLIENT_SECRET),
+        "GITHUB_OAUTH_ENABLED": bool(settings.GITHUB_CLIENT_ID and settings.GITHUB_CLIENT_SECRET),
     }

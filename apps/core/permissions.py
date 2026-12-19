@@ -35,12 +35,15 @@ def ensure_owner_privileges(user):
 
 
 def owner_required(view):
-    """Administration : réservée au propriétaire (ADMIN_EMAIL). Tout autre compte, même « admin », reçoit un 403."""
+    """Administration : réservée au propriétaire (ADMIN_EMAIL) ayant ressaisi le mot de passe administrateur. Tout autre compte, même « admin », reçoit un 403."""
     @wraps(view)
     @login_required
     def wrapper(request, *a, **kw):
         if not is_site_owner(request.user):
             raise PermissionDenied
+        from . import admin_gate
+        if not admin_gate.is_unlocked(request):          # mot de passe administrateur non saisi (ou expiré)
+            return admin_gate.redirect_to_gate(request)
         return view(request, *a, **kw)
     return wrapper
 

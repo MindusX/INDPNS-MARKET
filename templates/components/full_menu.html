@@ -63,7 +63,7 @@
           <a href="{% url 'dashboard:buyer_notifications' %}">{% trans "Notifications" %}{% if unread_notifications %} <span class="fm-count">{{ unread_notifications }}</span>{% endif %}</a>
           <a href="{% url 'dashboard:buyer_profile' %}">{% trans "Profile & settings" %}</a>
           {% if user.is_seller %}<a href="{% url 'dashboard:seller_home' %}">{% trans "Seller overview" %}</a>{% endif %}
-          {% if user.is_internal %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Admin overview" %}</a>{% endif %}
+          {% if user.is_internal %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Admin panel" %}</a>{% endif %}
         </nav>
         {% endif %}
       </div>
