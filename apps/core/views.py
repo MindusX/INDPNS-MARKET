@@ -15,6 +15,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
+from django.views.i18n import set_language
 
 from apps.affiliates.services import share as affiliate_share
 from apps.catalog.models import Category
@@ -194,3 +195,13 @@ def stored_media(request, name):
     resp["X-Content-Type-Options"] = "nosniff"
     resp["Content-Security-Policy"] = "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"
     return resp
+
+
+def set_language_sync(request):
+    """set_language de Django + mémorisation du choix sur le compte connecté."""
+    response = set_language(request)
+    code = request.POST.get("language", "")
+    if request.method == "POST" and request.user.is_authenticated and code in dict(settings.LANGUAGES):
+        request.user.preferred_language = code
+        request.user.save(update_fields=["preferred_language"])
+    return response

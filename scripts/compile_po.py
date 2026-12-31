@@ -3,20 +3,32 @@ import ast, struct, sys
 from pathlib import Path
 
 def parse(path):
-    msgs, mid, mstr, cur = {}, None, None, None
+    """msgid / msgstr, et les pluriels (msgid_plural + msgstr[n]) au format attendu par gettext."""
+    msgs, entry, cur = {}, {}, None
+
     def flush():
-        if mid is not None and mstr:
-            msgs[mid] = mstr
+        if "id" not in entry:
+            return
+        key, value = entry["id"], entry.get("str", "")
+        if "plural" in entry:
+            key = key + "\0" + entry["plural"]
+            forms = [entry[k] for k in sorted(k for k in entry if isinstance(k, int))]
+            value = "\0".join(forms) if all(forms) else ""
+        if value:
+            msgs[key] = value
+
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line.startswith("msgid "):
-            flush(); mid, mstr, cur = ast.literal_eval(line[6:]), "", "id"
+            flush(); entry.clear(); cur = "id"; entry[cur] = ast.literal_eval(line[6:])
+        elif line.startswith("msgid_plural "):
+            cur = "plural"; entry[cur] = ast.literal_eval(line[13:])
+        elif line.startswith("msgstr["):
+            cur = int(line[7:line.index("]")]); entry[cur] = ast.literal_eval(line.split(" ", 1)[1])
         elif line.startswith("msgstr "):
-            mstr, cur = ast.literal_eval(line[7:]), "str"
-        elif line.startswith('"'):
-            v = ast.literal_eval(line)
-            if cur == "id": mid += v
-            elif cur == "str": mstr += v
+            cur = "str"; entry[cur] = ast.literal_eval(line[7:])
+        elif line.startswith('"') and cur is not None:
+            entry[cur] += ast.literal_eval(line)
     flush()
     return msgs
 

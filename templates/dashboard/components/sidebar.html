@@ -9,8 +9,20 @@ Ce composant ne fait qu'afficher des liens : le contrôle d'accès reste côté 
   </div>
 
   <div class="sb-card">
-    <span class="avatar" data-avatar-slot style="overflow:hidden;position:relative">{{ user.avatar_initial }}{% if user.avatar_url %}<img data-avatar-img src="{{ user.avatar_url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">{% endif %}</span>
-    <span class="sb-who"><strong>{{ user.get_short_name }}</strong><small>{{ user.email }}</small></span>
+    <details class="acct">
+      <summary aria-label="{% trans 'Account menu' %}">
+        <span class="avatar" data-avatar-slot style="overflow:hidden;position:relative">{{ user.avatar_initial }}{% if user.avatar_url %}<img data-avatar-img src="{{ user.avatar_url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">{% endif %}</span>
+        <span class="sb-who"><strong>{{ user.get_short_name }}</strong><small>{{ user.email }}</small></span>
+        {% icon "chevron" 14 "acct-caret" %}
+      </summary>
+      <div class="acct-menu">
+        <button type="button" class="acct-item" data-theme-toggle data-save-url="{% url 'dashboard:set_theme' %}" role="switch" aria-checked="false">{% icon "moon" 18 %}<span class="only-dark">{% trans "Dark mode" %}</span><span class="only-light">{% trans "Light mode" %}</span><i class="acct-switch" aria-hidden="true"></i></button>
+        <hr>
+        <a class="acct-item" href="{% url 'dashboard:buyer_profile' %}">{% icon "user" 18 %}<span>{% trans "View profile" %}</span></a>
+        <a class="acct-item" href="{% url 'dashboard:settings' %}">{% icon "settings" 18 %}<span>{% trans "Settings" %}</span></a>
+        <a class="acct-item" href="{% url 'core:download' %}">{% icon "download" 18 %}<span>{% trans "Download the app" %}</span></a>
+      </div>
+    </details>
     <div class="dropdown"><button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 18 %}</button>
       <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}<form action="{% url 'set_language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% for code, name in LANGUAGES %}<button type="submit" name="language" value="{{ code }}">{{ name }}</button>{% endfor %}</form></div></div>
   </div>
@@ -29,7 +41,6 @@ Ce composant ne fait qu'afficher des liens : le contrôle d'accès reste côté 
   </nav>
 
   <div class="side-foot">
-    <button class="side-link" type="button" data-theme-toggle data-save-url="{% url 'dashboard:set_theme' %}">{% icon "moon" 20 %}<span class="side-label">{% trans "Toggle dark mode" %}</span></button>
     {% if user.is_internal and space == "admin" %}<form action="{% url 'dashboard:admin_gate_lock' %}" method="post">{% csrf_token %}<button class="side-link" type="submit">{% icon "lock" 20 %}<span class="side-label">{% trans "Lock admin panel" %}</span></button></form>{% endif %}
     {% if user.is_staff %}<a class="side-link" href="{% url 'admin:index' %}">{% icon "settings" 20 %}<span class="side-label">Django admin</span></a>{% endif %}
     <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="side-link side-logout" type="submit">{% icon "logout" 20 %}<span class="side-label">{% trans "Log out" %}</span></button></form>

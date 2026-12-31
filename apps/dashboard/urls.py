@@ -21,6 +21,7 @@ urlpatterns = [
     path("buyer/favorites/", v.buyer_favorites, name="buyer_favorites"),
     path("buyer/reviews/", v.buyer_reviews, name="buyer_reviews"),
     path("buyer/notifications/", v.buyer_notifications, name="buyer_notifications"),
+    path("settings/", v.user_settings, name="settings"),
     path("buyer/security/", v.buyer_security, name="buyer_security"),
     path("buyer/profile/", v.buyer_profile, name="buyer_profile"),
     path("buyer/password/", auth_views.PasswordChangeView.as_view(template_name="dashboard/buyer/password_change.html",

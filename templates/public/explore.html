@@ -2,7 +2,7 @@
 {% load i18n core_tags %}
 {% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="crumbs"><a href="{% url 'core:home' %}">{% trans "Home" %}</a> {% lu "chevron-right" 14 %} {% if category %}<a href="{% url 'products:explore' %}">{% trans "Discover" %}</a> {% lu "chevron-right" 14 %} {{ category.name }}{% else %}{% trans "Discover" %}{% endif %}</div>
+<div class="crumbs"><a href="{% url 'core:home' %}">{% trans "Home" %}</a> {% lu "chevron-right" 14 %} {% if category %}<a href="{% url 'products:explore' %}">{% trans "Discover" %}</a> {% lu "chevron-right" 14 %} {{ category.name|tr }}{% else %}{% trans "Discover" %}{% endif %}</div>
 <div class="explore-head"><div><h1>{% if q %}{% blocktrans %}Results for “{{ q }}”{% endblocktrans %}{% else %}{{ title }}{% endif %}</h1><p class="muted" style="margin:6px 0 0">{% blocktrans count n=total %}{{ n }} product{% plural %}{{ n }} products{% endblocktrans %}</p></div>
   <button class="btn filters-toggle" type="button" data-filters-toggle>{% icon "settings" 16 %} {% trans "Filters" %}</button></div>
 <div class="explore">
@@ -11,7 +11,7 @@
       {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
       <fieldset><legend>{% trans "Category" %}</legend>
         <label class="opt"><input type="radio" name="category" value="" {% if not category %}checked{% endif %}> {% trans "All" %}</label>
-        {% for c in categories %}<label class="opt"><input type="radio" name="category" value="{{ c.slug }}" {% if category.slug == c.slug %}checked{% endif %}> {{ c.name }}</label>{% endfor %}</fieldset>
+        {% for c in categories %}<label class="opt"><input type="radio" name="category" value="{{ c.slug }}" {% if category.slug == c.slug %}checked{% endif %}> {{ c.name|tr }}</label>{% endfor %}</fieldset>
       <fieldset><legend>{% trans "Price" %}</legend>
         <label class="opt"><input type="radio" name="price" value="" {% if not params.price %}checked{% endif %}> {% trans "All" %}</label>
         <label class="opt"><input type="radio" name="price" value="free" {% if params.price == "free" %}checked{% endif %}> {% trans "Free" %}</label>
@@ -19,7 +19,7 @@
         <div style="display:flex;gap:6px;margin-top:8px"><input class="input" type="number" name="min" min="0" step="1" placeholder="{% trans 'Min' %}" value="{{ params.min }}"><input class="input" type="number" name="max" min="0" step="1" placeholder="{% trans 'Max' %}" value="{{ params.max }}"></div></fieldset>
       <fieldset><legend>{% trans "License" %}</legend>
         <label class="opt"><input type="radio" name="license" value="" {% if not params.license %}checked{% endif %}> {% trans "Any" %}</label>
-        {% for l in license_types %}<label class="opt"><input type="radio" name="license" value="{{ l.code }}" {% if params.license == l.code %}checked{% endif %}> {{ l.name }}</label>{% endfor %}</fieldset>
+        {% for l in license_types %}<label class="opt"><input type="radio" name="license" value="{{ l.code }}" {% if params.license == l.code %}checked{% endif %}> {{ l.name|tr }}</label>{% endfor %}</fieldset>
       <fieldset><legend>{% trans "Technology" %}</legend>{% for t in technologies %}<label class="opt"><input type="checkbox" name="tech" value="{{ t.slug }}" {% if t.slug in selected_techs %}checked{% endif %}> {{ t.name }}</label>{% endfor %}</fieldset>
       <fieldset><legend>{% trans "Minimum rating" %}</legend><select class="input" name="rating"><option value="">{% trans "Any" %}</option>{% for r in "4321" %}<option value="{{ r }}" {% if params.rating == r %}selected{% endif %}>{{ r }}+ / 5</option>{% endfor %}</select></fieldset>
       <fieldset><legend>{% trans "Published" %}</legend><select class="input" name="since"><option value="">{% trans "Any time" %}</option><option value="7" {% if params.since == "7" %}selected{% endif %}>{% trans "Last 7 days" %}</option><option value="30" {% if params.since == "30" %}selected{% endif %}>{% trans "Last 30 days" %}</option><option value="365" {% if params.since == "365" %}selected{% endif %}>{% trans "Last year" %}</option></select></fieldset>

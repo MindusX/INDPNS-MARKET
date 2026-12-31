@@ -10,13 +10,13 @@
   {% for plan in plans %}
   <section class="plan-card{% if plan.is_featured %} featured{% endif %}" aria-labelledby="plan-{{ plan.code }}">
     {% if plan.is_featured %}<span class="plan-flag">{% trans "Popular" %}</span>{% endif %}
-    <header class="plan-top"><h2 id="plan-{{ plan.code }}">{{ plan.name }}</h2><p class="muted">{{ plan.tagline }}</p></header>
+    <header class="plan-top"><h2 id="plan-{{ plan.code }}">{{ plan.name|tr }}</h2><p class="muted">{{ plan.tagline|tr }}</p></header>
     <div class="plan-price">
       <div data-price-monthly><span class="amount">{{ plan.price_monthly|money }}</span> <span class="muted">/ {% trans "month" %}</span></div>
       <div data-price-yearly hidden><span class="amount">{{ plan.price_yearly|money }}</span> <span class="muted">/ {% trans "year" %}</span>{% if plan.yearly_saving > 0 %}<div class="save"><span class="badge badge-success">{% blocktrans with s=plan.yearly_saving|money %}You save {{ s }} per year{% endblocktrans %}</span></div>{% endif %}</div>
     </div>
     <div class="plan-key"><span class="plan-key-v">{{ plan.commission_percent }}%</span><span class="plan-key-l">{% trans "commission per sale" %}</span></div>
-    <ul class="plan-feats">{% for f in plan.features %}<li>{% icon "check" 16 %}<span>{{ f }}</span></li>{% endfor %}</ul>
+    <ul class="plan-feats">{% for f in plan.features %}<li>{% icon "check" 16 %}<span>{{ f|tr }}</span></li>{% endfor %}</ul>
     <div class="plan-cta">
       {% if plan.is_free %}<a class="btn btn-primary btn-block" href="{% url 'accounts:become_seller' %}">{% trans "Start for free" %}</a>
       {% elif subscriptions_enabled and not plan.contact_only %}<a class="btn btn-primary btn-block" href="{% url 'accounts:become_seller' %}">{% trans "Choose plan" %}</a>
@@ -25,11 +25,11 @@
   {% empty %}<div class="card empty" style="grid-column:1/-1"><h3>{% trans "Plans are not configured yet." %}</h3></div>{% endfor %}
 </div>
 {% if plans %}<section class="section reveal"><h2>{% trans "Compare plans" %}</h2>
-  <div class="table-wrap"><table class="table"><thead><tr><th>{% trans "Feature" %}</th>{% for p in plans %}<th>{{ p.name }}</th>{% endfor %}</tr></thead><tbody>
+  <div class="table-wrap"><table class="table"><thead><tr><th>{% trans "Feature" %}</th>{% for p in plans %}<th>{{ p.name|tr }}</th>{% endfor %}</tr></thead><tbody>
     <tr><td>{% trans "Monthly price" %}</td>{% for p in plans %}<td>{{ p.price_monthly|money }}</td>{% endfor %}</tr>
     <tr><td>{% trans "Yearly price" %}</td>{% for p in plans %}<td>{{ p.price_yearly|money }}</td>{% endfor %}</tr>
     <tr><td>{% trans "Commission" %}</td>{% for p in plans %}<td>{{ p.commission_percent }}%</td>{% endfor %}</tr>
-    <tr><td>{% trans "Included" %}</td>{% for p in plans %}<td>{% for f in p.features %}{{ f }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>{% endfor %}</tr></tbody></table></div></section>{% endif %}
+    <tr><td>{% trans "Included" %}</td>{% for p in plans %}<td>{% for f in p.features %}{{ f|tr }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>{% endfor %}</tr></tbody></table></div></section>{% endif %}
 <section class="feature-row reveal"><div class="feature-art"><img src="{% static 'images/illustrations/seller.svg' %}" alt="" loading="lazy" width="520" height="380"></div>
   <div class="feature-copy"><h2>{% trans "Everything you need to sell" %}</h2><ul class="check-list"><li>{% icon "check" 18 %}<span>{% trans "Guided publishing workflow with moderation" %}</span></li><li>{% icon "check" 18 %}<span>{% trans "Transparent ledger of sales and commissions" %}</span></li><li>{% icon "check" 18 %}<span>{% trans "Verified-buyer reviews" %}</span></li><li>{% icon "check" 18 %}<span>{% trans "Secure file delivery with license keys" %}</span></li></ul></div></section>
 <section class="section faq page-narrow reveal"><h2>{% trans "Frequently asked questions" %}</h2>

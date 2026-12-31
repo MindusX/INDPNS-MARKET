@@ -1,0 +1,40 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block content %}
+<div class="st-page">
+<header class="st-head"><h1>{% trans "Settings" %}</h1><p class="muted">{% trans "Manage your account, security and preferences in one place." %}</p></header>
+<nav class="st-nav" aria-label="{% trans 'Settings' %}">
+  <a href="#email">{% trans "Email address" %}</a><a href="#identity">{% trans "Personal information" %}</a><a href="#preferences">{% trans "Preferences" %}</a><a href="#security">{% trans "Security" %}</a><a href="#sessions">{% trans "Active sessions" %}</a><a href="#notifications">{% trans "Notifications" %}</a>{% if user.is_seller %}<a href="#payments">{% trans "Payments" %}</a>{% endif %}<a href="#danger">{% trans "Danger zone" %}</a>
+</nav>
+<section class="st-card" id="email"><h2>{% trans "Email address" %}</h2>
+  <p><strong>{{ user.email }}</strong> {% if user.email_verified %}<span class="badge badge-success">{% trans "Verified" %}</span>{% else %}<span class="badge badge-warning">{% trans "Not verified" %}</span>{% endif %}</p></section>
+<section class="st-card" id="identity"><h2>{% trans "Personal information" %}</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="identity">
+    <div class="field"><label for="st-name">{% trans "Display name" %}</label><input class="input" id="st-name" name="display_name" value="{{ user.display_name }}" minlength="2" maxlength="80" required></div>
+    <button class="btn btn-primary" type="submit">{% trans "Save" %}</button> <a class="btn" href="{% url 'dashboard:buyer_profile' %}">{% trans "Edit public profile and photo" %}</a></form></section>
+<section class="st-card" id="preferences"><h2>{% trans "Preferences" %}</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="preferences">
+    <div class="st-grid">
+      <div class="field"><label for="st-theme">{% trans "Theme" %}</label><select class="input" id="st-theme" name="theme" data-theme-select data-save-url="{% url 'dashboard:set_theme' %}">
+        <option value="light" {% if user.theme == "light" %}selected{% endif %}>{% trans "Light" %}</option><option value="dark" {% if user.theme == "dark" %}selected{% endif %}>{% trans "Dark" %}</option><option value="system" {% if user.theme == "system" %}selected{% endif %}>{% trans "System" %}</option></select></div>
+      <div class="field"><label for="st-lang">{% trans "Language" %}</label>{% get_current_language as CUR %}{% get_available_languages as LANGUAGES %}<select class="input" id="st-lang" name="language">{% for code, name in LANGUAGES %}<option value="{{ code }}" {% if code == CUR %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    </div>
+    <button class="btn btn-primary" type="submit">{% trans "Save preferences" %}</button></form></section>
+<section class="st-card" id="security"><h2>{% trans "Security" %}</h2>
+  <p class="muted">{% trans "Keep your account safe with a strong, unique password." %}</p>
+  <a class="btn" href="{% url 'dashboard:password_change' %}">{% trans "Change password" %}</a> <a class="btn" href="{% url 'dashboard:buyer_security' %}">{% trans "Sign-in history" %}</a></section>
+<section class="st-card" id="sessions"><h2>{% trans "Active sessions" %}</h2>
+  <div class="table-wrap"><table class="table"><tbody>{% for s in sessions %}<tr><td>{{ s.user_agent|truncatechars:50 }}</td><td>{{ s.created_at|date:"SHORT_DATETIME_FORMAT" }}</td><td>{% if s.session_key == current_key %}<span class="badge badge-success">{% trans "This device" %}</span>{% endif %}</td></tr>{% empty %}<tr><td class="muted">{% trans "No tracked session" %}</td></tr>{% endfor %}</tbody></table></div>
+  <form method="post" action="{% url 'accounts:close_other_sessions' %}">{% csrf_token %}<button class="btn" type="submit">{% trans "Close all other sessions" %}</button></form></section>
+<section class="st-card" id="notifications"><h2>{% trans "Notifications" %}</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="notifications">
+    <p><label><input type="checkbox" name="marketing_consent" {% if user.marketing_consent %}checked{% endif %}> {% trans "I agree to receive product news (optional)" %}</label></p>
+    <button class="btn btn-primary" type="submit">{% trans "Save" %}</button> <a class="btn" href="{% url 'dashboard:buyer_notifications' %}">{% trans "View notifications" %}</a></form></section>
+{% if user.is_seller %}<section class="st-card" id="payments"><h2>{% trans "Payments" %}</h2>
+  <a class="btn" href="{% url 'dashboard:seller_payout_methods' %}">{% trans "Payout methods" %}</a> <a class="btn" href="{% url 'dashboard:seller_verification' %}">{% trans "Identity verification" %}</a></section>{% endif %}
+<section class="st-card st-danger" id="danger"><h2>{% trans "Danger zone" %}</h2>
+  <p class="muted">{% trans "To delete your account and personal data, send us a request from the contact page. Invoices we are legally required to keep are retained." %}</p>
+  <a class="btn btn-danger" href="{% url 'core:contact' %}">{% trans "Request account deletion" %}</a></section>
+</div>
+{% endblock %}

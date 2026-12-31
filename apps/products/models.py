@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.db.models import Avg, Count, Q
 from django.urls import reverse
 
@@ -23,6 +24,10 @@ def gallery_upload_to(instance, filename):
     return f"gallery/{instance.product_id}/{uuid.uuid4().hex}{os.path.splitext(filename)[1].lower()}"
 
 
+def logo_upload_to(instance, filename):
+    return f"logos/{instance.shop_id}/{uuid.uuid4().hex}{os.path.splitext(filename)[1].lower()}"
+
+
 class ProductQuerySet(models.QuerySet):
     def public(self):
         return self.filter(status="approved", shop__is_active=True)
@@ -36,8 +41,12 @@ class ProductQuerySet(models.QuerySet):
 
 
 class Product(models.Model):
-    STATUS = [("draft", "Draft"), ("pending", "Pending"), ("approved", "Approved"),
-              ("rejected", "Rejected"), ("suspended", "Suspended"), ("archived", "Archived")]
+    STATUS = [("draft", _("Draft")), ("pending", _("Pending")), ("approved", _("Approved")),
+              ("rejected", _("Rejected")), ("suspended", _("Suspended")), ("archived", _("Archived"))]
+
+    DISTRIBUTIONS = [("sale", _("For sale")), ("opensource", _("Open source"))]
+    OSS_LICENSES = [("MIT", "MIT"), ("Apache-2.0", "Apache 2.0"), ("GPL-3.0", "GNU GPL v3"), ("AGPL-3.0", "GNU AGPL v3"),
+                    ("LGPL-3.0", "GNU LGPL v3"), ("BSD-3-Clause", "BSD 3-Clause"), ("MPL-2.0", "Mozilla Public License 2.0")]
 
     shop = models.ForeignKey("sellers.Shop", on_delete=models.CASCADE, related_name="products")
     title = models.CharField(max_length=120)
@@ -48,6 +57,11 @@ class Product(models.Model):
     category = models.ForeignKey("catalog.Category", null=True, blank=True, on_delete=models.SET_NULL, related_name="products")
     technologies = models.ManyToManyField("catalog.Technology", blank=True, related_name="products")
     compatibility = models.CharField(max_length=200, blank=True)
+    distribution = models.CharField(max_length=10, choices=DISTRIBUTIONS, default="sale")
+    oss_license = models.CharField(max_length=20, choices=OSS_LICENSES, blank=True)
+    repository_url = models.URLField(blank=True)
+    website_url = models.URLField(blank=True)
+    logo = models.ImageField(upload_to=logo_upload_to, blank=True)
     demo_url = models.URLField(blank=True)
     video_url = models.URLField(blank=True)
     cover = models.ImageField(upload_to=cover_upload_to, blank=True)
@@ -71,6 +85,10 @@ class Product(models.Model):
         return reverse("products:detail", args=[self.slug])
 
     @property
+    def is_open_source(self):
+        return self.distribution == "opensource"
+
+    @property
     def is_free(self):
         return self.base_price == 0
 
@@ -89,8 +107,8 @@ class ProductImage(models.Model):
 
 
 class ProductVersion(models.Model):
-    SCAN = [("pending", "Pending"), ("clean", "Clean"), ("infected", "Infected"),
-            ("skipped", "Skipped (no antivirus configured)"), ("error", "Scan error")]
+    SCAN = [("pending", _("Pending")), ("clean", _("Clean")), ("infected", _("Infected")),
+            ("skipped", _("Skipped (no antivirus configured)")), ("error", _("Scan error"))]
 
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="versions")
     version = models.CharField(max_length=30)
@@ -126,13 +144,13 @@ class Favorite(models.Model):
 
 
 class ProductReport(models.Model):
-    REASONS = [("copyright", "Copyright / IP"), ("malware", "Malware or unsafe content"),
-               ("misleading", "Misleading description"), ("illegal", "Illegal content"), ("other", "Other")]
+    REASONS = [("copyright", _("Copyright / IP")), ("malware", _("Malware or unsafe content")),
+               ("misleading", _("Misleading description")), ("illegal", _("Illegal content")), ("other", _("Other"))]
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="reports")
     reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     reason = models.CharField(max_length=20, choices=REASONS)
     details = models.TextField(max_length=2000, blank=True)
-    status = models.CharField(max_length=10, default="open", choices=[("open", "Open"), ("closed", "Closed")])
+    status = models.CharField(max_length=10, default="open", choices=[("open", _("Open")), ("closed", _("Closed"))])
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

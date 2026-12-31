@@ -5,10 +5,10 @@
 {% block og_title %}{{ product.title }}{% endblock %}
 {% block content %}
 {% if product.status != "approved" %}<div class="notice">{% blocktrans with s=product.get_status_display %}Preview — this product is {{ s }} and not visible to the public.{% endblocktrans %}</div>{% endif %}
-<div class="crumbs"><a href="{% url 'products:explore' %}">{% trans "Marketplace" %}</a>{% if product.category %} {% lu "chevron-right" 14 %} <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>{% endif %} {% lu "chevron-right" 14 %} {{ product.title }}</div>
+<div class="crumbs"><a href="{% url 'products:explore' %}">{% trans "Marketplace" %}</a>{% if product.category %} {% lu "chevron-right" 14 %} <a href="{{ product.category.get_absolute_url }}">{{ product.category.name|tr }}</a>{% endif %} {% lu "chevron-right" 14 %} {{ product.title }}</div>
 <div class="product-layout">
   <div>
-    <h1 style="margin-bottom:10px">{{ product.title }}</h1>
+    <div class="pd-head">{% if product.logo %}<img class="pd-logo" src="{{ product.logo.url }}" alt="" width="56" height="56">{% endif %}<h1>{{ product.title }}</h1>{% if product.is_open_source %} <span class="badge badge-success">{% trans "Open source" %}</span>{% endif %}</div>
     <div class="product-meta">
       <span>{% trans "by" %} <a href="{{ product.shop.get_absolute_url }}">{{ product.shop.name }}</a>{% if product.shop.verification_status == "verified" %} <span class="badge badge-success">{% icon "check" 12 %} {% trans "Verified seller" %}</span>{% endif %}</span>
       {% if stats.review_count %}<span><span class="stars">{% for on in stats.avg_rating|stars %}<span class="{% if on %}on{% endif %}">{% icon "star" 14 %}</span>{% endfor %}</span> {{ stats.avg_rating|floatformat:1 }} ({{ stats.review_count }})</span>{% endif %}
@@ -19,7 +19,7 @@
     {% if product.images.all %}<div class="thumbs">{% if product.cover %}<img data-gallery-thumb src="{{ product.cover.url }}" alt="">{% endif %}{% for i in product.images.all %}<img data-gallery-thumb src="{{ i.image.url }}" alt="{{ i.caption }}" loading="lazy">{% endfor %}</div>{% endif %}
     <nav class="tabs" aria-label="{% trans 'Product sections' %}"><a class="active" href="#description">{% trans "Description" %}</a><a href="#details">{% trans "Details" %}</a>{% if product.documentation %}<a href="#docs">{% trans "Documentation" %}</a>{% endif %}<a href="#changelog">{% trans "Updates" %}</a><a href="#reviews">{% trans "Reviews" %}</a></nav>
     <section id="description" class="pd-section prose"><h2>{% trans "Description" %}</h2>{{ product.description|linebreaks }}
-      <p>{% if product.demo_url %}<a class="btn" href="{{ product.demo_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Live demo" %} {% lu "external-link" %}</a> {% endif %}{% if product.video_url %}<a class="btn" href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Watch the video" %} {% lu "external-link" %}</a>{% endif %}</p></section>
+      <p>{% if product.website_url %}<a class="btn" href="{{ product.website_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Product website" %} {% lu "external-link" %}</a> {% endif %}{% if product.repository_url and product.is_open_source %}<a class="btn" href="{{ product.repository_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Source repository" %} {% lu "external-link" %}</a> {% endif %}{% if product.demo_url %}<a class="btn" href="{{ product.demo_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Live demo" %} {% lu "external-link" %}</a> {% endif %}{% if product.video_url %}<a class="btn" href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Watch the video" %} {% lu "external-link" %}</a>{% endif %}</p></section>
     <section id="details" class="pd-section"><h2>{% trans "Details" %}</h2>
       <div class="kv"><table><tbody>
         {% if product.compatibility %}<tr><th>{% trans "Compatibility" %}</th><td>{{ product.compatibility }}</td></tr>{% endif %}
@@ -45,12 +45,16 @@
     {% if owned %}
       <p><span class="badge badge-success">{% icon "check" 12 %} {% trans "You own this product" %}</span></p>
       <a class="btn btn-primary btn-block btn-lg" href="{% url 'dashboard:buyer_library' %}">{% trans "Go to my library" %}</a>
+    {% elif product.status == "approved" and product.is_open_source %}
+      <p><span class="badge badge-success">{% trans "Open source" %}</span> <strong>{{ product.get_oss_license_display }}</strong></p>
+      {% if product.repository_url %}<a class="btn btn-primary btn-block btn-lg" href="{{ product.repository_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Source repository" %} {% lu "external-link" %}</a>{% endif %}
+      {% if versions %}<form method="post" action="{% url 'orders:checkout' product.slug %}" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="license" value="personal"><button class="btn btn-block" type="submit">{% trans "Add to my library" %}</button></form>{% endif %}
     {% elif product.status == "approved" %}
       <form method="post" action="{% url 'orders:checkout' product.slug %}">{% csrf_token %}
         {% for lp in prices %}
-        <label class="license-opt"><div class="top"><span><input type="radio" name="license" value="{{ lp.license_type.code }}" {% if forloop.first %}checked{% endif %}> {{ lp.license_type.name }}</span><span class="price">{% if lp.price == 0 %}{% trans "Free" %}{% else %}{{ lp.price|money }}{% endif %}</span></div>
-          <div class="muted" style="font-size:.84rem;margin-top:4px">{{ lp.license_type.summary }}</div>
-          <ul>{% for r in lp.license_type.rights %}<li>{{ r }}</li>{% endfor %}{% for r in lp.license_type.restrictions %}<li>{% lu "x" 14 %} {{ r }}</li>{% endfor %}</ul></label>
+        <label class="license-opt"><div class="top"><span><input type="radio" name="license" value="{{ lp.license_type.code }}" {% if forloop.first %}checked{% endif %}> {{ lp.license_type.name|tr }}</span><span class="price">{% if lp.price == 0 %}{% trans "Free" %}{% else %}{{ lp.price|money }}{% endif %}</span></div>
+          <div class="muted" style="font-size:.84rem;margin-top:4px">{{ lp.license_type.summary|tr }}</div>
+          <ul>{% for r in lp.license_type.rights %}<li>{{ r|tr }}</li>{% endfor %}{% for r in lp.license_type.restrictions %}<li>{% lu "x" 14 %} {{ r|tr }}</li>{% endfor %}</ul></label>
         {% empty %}<p class="muted">{% trans "No license available." %}</p>{% endfor %}
         {% if prices %}{% if product.is_free or PAYMENTS_ENABLED %}<button class="btn btn-primary btn-block btn-lg" type="submit">{% if product.is_free %}{% trans "Get for free" %}{% else %}{% trans "Buy now" %}{% endif %}</button>
         {% else %}<button class="btn btn-primary btn-block btn-lg" type="button" disabled>{% trans "Checkout unavailable" %}</button><p class="muted" style="font-size:.84rem;margin:8px 0 0">{% trans "Paid checkout is not enabled yet on this marketplace." %}</p>{% endif %}{% endif %}
@@ -59,7 +63,7 @@
     {% if product.status == "approved" %}
     <button type="button" class="btn btn-block" style="margin-top:10px" data-fav-url="{% url 'products:favorite' product.slug %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-login-url="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" data-added="{% trans 'Added to favorites' %}" data-removed="{% trans 'Removed from favorites' %}" aria-pressed="{% if is_fav %}true{% else %}false{% endif %}">{% icon "heart" 16 %} {% trans "Favorite" %}</button>
     <p class="buy-legal">{% trans "By purchasing you accept the" %} <a href="{% url 'core:legal' 'terms' %}#terms-of-sale">{% trans "Terms of Sale" %}</a>, {% trans "the product license and the" %} <a href="{% url 'core:legal' 'refund' %}">{% trans "Refunds & cancellation" %}</a>.</p>
-    <ul class="trust-list"><li>{% icon "shield" 16 %} {% trans "Reviewed by our moderators" %}</li><li>{% icon "key" 16 %} {% trans "License key included" %}</li><li>{% icon "download" 16 %} {% trans "Instant, secure download" %}</li><li>{% icon "check" 16 %} {% trans "Free updates while your license is active" %}</li></ul>
+    <ul class="trust-list"><li>{% icon "shield" 16 %} {% trans "Files checked before publication" %}</li><li>{% icon "key" 16 %} {% trans "License key included" %}</li><li>{% icon "download" 16 %} {% trans "Instant, secure download" %}</li><li>{% icon "check" 16 %} {% trans "Free updates while your license is active" %}</li></ul>
     <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">{% icon "flag" 14 %} {% trans "Report this product" %}</summary>
       {% if user.is_authenticated %}<form method="post" action="{% url 'products:report' product.slug %}" style="margin-top:10px">{% csrf_token %}
         <div class="field"><label for="id_reason">{{ report_form.reason.label }}</label>{{ report_form.reason }}</div><div class="field"><label for="id_details">{{ report_form.details.label }}</label>{{ report_form.details }}</div>

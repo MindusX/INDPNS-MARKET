@@ -88,4 +88,4 @@ class ThemeToggleTests(TestCase):
     def test_no_theme_toggle_in_auth_top_bar(self):
         html = self.client.get(reverse("accounts:login")).content.decode()
         self.assertNotIn("data-theme-toggle", segment(html, '<header class="auth-top">', "</header>"))
-        self.assertIn("data-theme-toggle", html)                                    # toujours dans le menu et le pied de page
+        self.assertIn("data-theme-select", html)                                    # sélecteur de thème dans le menu

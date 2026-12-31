@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class ImmutableQuerySet(models.QuerySet):
@@ -14,9 +15,9 @@ class ImmutableQuerySet(models.QuerySet):
 
 class LedgerEntry(models.Model):
     """Journal comptable append-only. Le solde = somme des écritures (aucun champ balance mutable)."""
-    TYPES = [("sale_earning", "Sale earning"), ("platform_commission", "Platform commission"),
-             ("refund_earning", "Refund (seller)"), ("refund_commission", "Refund (platform)"),
-             ("payout", "Payout")]
+    TYPES = [("sale_earning", _("Sale earning")), ("platform_commission", _("Platform commission")),
+             ("refund_earning", _("Refund (seller)")), ("refund_commission", _("Refund (platform)")),
+             ("payout", _("Payout"))]
     shop = models.ForeignKey("sellers.Shop", null=True, blank=True, on_delete=models.PROTECT, related_name="ledger")  # null = plateforme
     entry_type = models.CharField(max_length=24, choices=TYPES, db_index=True)
     amount = models.DecimalField(max_digits=12, decimal_places=2)   # signé : crédit > 0, débit < 0

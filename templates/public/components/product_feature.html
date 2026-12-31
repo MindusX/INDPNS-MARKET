@@ -9,7 +9,7 @@
     <a class="tfeat-logo" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{% if p.cover %}{{ p.cover.url }}{% else %}{% static 'images/cats/placeholder-cover.svg' %}{% endif %}" alt="" loading="lazy" width="40" height="40"></a>
     <a class="tfeat-text" href="{{ p.get_absolute_url }}">
       <strong class="tfeat-title">{{ p.title }}</strong>
-      <span class="tfeat-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name }}{% else %}{{ p.shop.name }}{% endif %}</span>
+      <span class="tfeat-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name|tr }}{% else %}{{ p.shop.name }}{% endif %}</span>
     </a>
   </div>
 </article>

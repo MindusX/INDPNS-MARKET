@@ -2,5 +2,5 @@
 (function () {
   var d = document.documentElement;
   d.classList.remove("no-js");
-  try { var t = localStorage.getItem("indpns-theme"); if (t === "dark" || t === "light") d.setAttribute("data-theme", t); } catch (e) {}
+  try { var p = d.getAttribute("data-theme-pref"); if (p) localStorage.setItem("indpns-theme", p); var t = p || localStorage.getItem("indpns-theme"); if (t === "system") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; if (t === "dark" || t === "light") d.setAttribute("data-theme", t); } catch (e) {}
 })();

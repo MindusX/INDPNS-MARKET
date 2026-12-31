@@ -2,32 +2,61 @@
 {% load i18n core_tags %}
 {% block title %}{% trans "Product" %}{% endblock %}
 {% block content %}
+<div class="wz">
 <div class="page-head"><h1>{% if product %}{{ product.title }}{% else %}{% trans "New product" %}{% endif %}</h1>{% if product %}<span class="badge">{{ product.get_status_display }}</span>{% endif %}</div>
-{% if product %}<nav class="stepper" aria-label="{% trans 'Steps' %}">{% for key, label in steps %}<a class="{% if key == step %}active{% endif %}" href="{% url 'dashboard:product_edit' product.pk key %}">{{ forloop.counter }}. {{ label }}</a>{% endfor %}</nav>{% endif %}
+<div class="wz-progress" role="progressbar" aria-valuemin="1" aria-valuemax="{{ step_total }}" aria-valuenow="{{ step_number }}"><span style="width:{{ progress }}%"></span></div>
+<p class="muted wz-count">{% blocktrans %}Step {{ step_number }} of {{ step_total }}{% endblocktrans %}</p>
+<nav class="wz-steps" aria-label="{% trans 'Steps' %}">{% for s in wizard %}
+  {% if s.locked or not product %}<span class="wz-step{% if s.current %} is-current{% else %} is-locked{% endif %}"><b>{{ forloop.counter }}</b><span>{{ s.label }}</span></span>
+  {% else %}<a class="wz-step{% if s.current %} is-current{% endif %}{% if s.done %} is-done{% endif %}" href="{% url 'dashboard:product_edit' product.pk s.key %}"><b>{% if s.done %}{% icon "check" 14 %}{% else %}{{ forloop.counter }}{% endif %}</b><span>{{ s.label }}</span></a>{% endif %}
+{% endfor %}</nav>
 {% if product.status == "rejected" %}<div class="message error"><strong>{% trans "Rejected" %}:</strong> {{ product.rejection_reason }}</div>{% endif %}
 {% if product.status == "approved" %}<div class="notice notice-info">{% trans "This product is live. Your changes are visible to buyers as soon as you save." %}</div>{% endif %}
 {% if product.status == "suspended" %}<div class="message error"><strong>{% trans "Suspended" %}:</strong> {{ product.rejection_reason }}</div>{% endif %}
 
 {% if step == "review" %}
-  <div class="card form-card"><h2>{% trans "Pre-submission checks" %}</h2>
+  <div class="card form-card"><h2>{% trans "Summary" %}</h2>
+  <div class="wz-summary">{% if product.logo %}<img src="{{ product.logo.url }}" alt="" width="64" height="64">{% endif %}<div><strong>{{ product.title }}</strong><p class="muted">{{ product.summary }}</p></div></div>
+  <table class="table"><tbody>
+    <tr><th>{% trans "Category" %}</th><td>{{ product.category.name|tr }}</td></tr>
+    <tr><th>{% trans "Distribution" %}</th><td>{{ product.get_distribution_display }}{% if product.oss_license %} · {{ product.get_oss_license_display }}{% endif %}</td></tr>
+    {% if not product.is_open_source %}<tr><th>{% trans "Price" %}</th><td>{% for p in prices %}{{ p.license_type.name|tr }}: {{ p.price|money }}{% if not forloop.last %} · {% endif %}{% endfor %}</td></tr>{% endif %}
+    {% if product.website_url %}<tr><th>{% trans "Website" %}</th><td>{{ product.website_url }}</td></tr>{% endif %}
+    {% if product.repository_url %}<tr><th>{% trans "Repository" %}</th><td>{{ product.repository_url }}</td></tr>{% endif %}
+  </tbody></table>
+  <h2>{% trans "Pre-submission checks" %}</h2>
   {% if problems %}<ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% else %}<p><span class="badge badge-success">{% icon "check" 12 %} {% trans "Everything looks good" %}</span></p>{% endif %}
   {% if product.status == "draft" or product.status == "rejected" or product.status == "pending" or product.status == "archived" %}<form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit" {% if problems %}disabled{% endif %}>{% if product.status == "archived" %}{% trans "Republish" %}{% else %}{% trans "Publish now" %}{% endif %}</button></form>
   <p class="muted">{% trans "Your product goes on sale immediately. No review and no identity check are needed to start selling." %}</p>
   {% elif product.status == "approved" %}<p><span class="badge badge-success">{% icon "check" 12 %} {% trans "Live" %}</span></p>{% endif %}
   <p class="muted">{% trans "Identity verification is only required later, to withdraw your earnings." %}</p>
   {% if product.status != "draft" %}<a href="{{ product.get_absolute_url }}">{% trans "Preview page" %}</a>{% endif %}</div>
-{% elif step == "files" %}
-  <div class="card form-card"><h2>{% trans "Files" %}</h2>
-  <table class="table"><tbody>{% for v in product.versions.all %}<tr><td>v{{ v.version }}</td><td>{{ v.file_size|filesizeformat }}</td><td><span class="badge {% if v.is_safe %}badge-success{% else %}badge-warning{% endif %}">{{ v.get_scan_status_display }}</span></td></tr>{% empty %}<tr><td class="muted">{% trans "No file uploaded yet" %}</td></tr>{% endfor %}</tbody></table>
-  {% if editable %}<form method="post" enctype="multipart/form-data" novalidate style="margin-top:16px">{% csrf_token %}{% include "auth/_form.html" %}<button class="btn btn-primary" type="submit">{% trans "Upload" %}</button></form>{% endif %}
-  <p class="muted">{% trans "Files are never executed. They are validated, hashed and scanned before they can be published." %}</p></div>
 {% elif step == "media" %}
   {% if product.cover and product.cover.name in missing_media %}<div class="notice notice-warning">{% trans "The cover image file is missing from storage (it was probably uploaded before permanent storage was enabled). Upload the cover again below." %}</div>{% endif %}
-  <form class="card form-card" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "auth/_form.html" %}{% if editable %}<button class="btn btn-primary" type="submit">{% trans "Save and continue" %}</button>{% endif %}</form>
-  {% if product %}<div class="card form-card" style="margin-top:16px"><h3>{% trans "Gallery" %}</h3>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">{% for i in product.images.all %}<form method="post" action="{% url 'dashboard:product_image_delete' product.pk i.pk %}">{% csrf_token %}<img src="{{ i.image.url }}" alt="" width="110" style="border-radius:6px">{% if i.image.name in missing_media %}<small class="muted" style="display:block">{% trans "File missing: remove it and upload it again." %}</small>{% endif %}<button class="btn btn-sm btn-block" type="submit">{% trans "Remove" %}</button></form>{% endfor %}</div>
-  {% if editable %}<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<input type="hidden" name="action" value="gallery">{% with form=gform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Add image" %}</button></form>{% endif %}</div>{% endif %}
+  <form class="card form-card" method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="cover">
+    <h2>{% trans "Cover image" %}</h2>{% if product.cover %}<img class="wz-cover" src="{{ product.cover.url }}" alt="">{% endif %}
+    {% with form=cover_form %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Save cover" %}</button></form>
+  <div class="card form-card"><h2>{% trans "Gallery" %}</h2>
+    <div class="wz-gallery">{% for i in product.images.all %}<form method="post" action="{% url 'dashboard:product_image_delete' product.pk i.pk %}">{% csrf_token %}<img src="{{ i.image.url }}" alt="" width="110">{% if i.image.name in missing_media %}<small class="muted" style="display:block">{% trans "File missing: remove it and upload it again." %}</small>{% endif %}<button class="btn btn-sm btn-block" type="submit">{% trans "Remove" %}</button></form>{% endfor %}</div>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="gallery">{% with form=gform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Add image" %}</button></form></div>
+  {% if product.is_open_source %}
+  <form class="card form-card" method="post">{% csrf_token %}<input type="hidden" name="action" value="repository"><h2>{% trans "Source code" %}</h2>
+    <p class="muted">{% trans "Give a public repository URL, upload a file below, or both." %}</p>{% with form=rform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Save repository" %}</button></form>
+  {% endif %}
+  <div class="card form-card"><h2>{% trans "Files" %}</h2>
+    <table class="table"><tbody>{% for v in product.versions.all %}<tr><td>v{{ v.version }}</td><td>{{ v.file_size|filesizeformat }}</td><td><span class="badge {% if v.is_safe %}badge-success{% else %}badge-warning{% endif %}">{{ v.get_scan_status_display }}</span></td></tr>{% empty %}<tr><td class="muted">{% trans "No file uploaded yet" %}</td></tr>{% endfor %}</tbody></table>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="file">{% with form=vform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Upload" %}</button></form>
+    <p class="muted">{% trans "Files are never executed. They are validated, hashed and scanned before they can be published." %}</p></div>
+  <div class="wz-nav"><a class="btn" href="{% url 'dashboard:product_edit' product.pk prev_step %}">{% trans "Back" %}</a>
+    {% if step_done or product.status == "approved" %}<a class="btn btn-primary" href="{% url 'dashboard:product_edit' product.pk next_step %}">{% trans "Continue" %}</a>
+    {% else %}<span class="muted">{% trans "Add a cover image and the product file to continue." %}</span><button class="btn btn-primary" type="button" disabled>{% trans "Continue" %}</button>{% endif %}</div>
 {% else %}
-  <form class="card form-card" method="post" novalidate>{% csrf_token %}{% include "auth/_form.html" %}{% if editable %}<button class="btn btn-primary" type="submit">{% trans "Save and continue" %}</button>{% endif %}</form>
+  <form class="card form-card" method="post" enctype="multipart/form-data" data-wizard-form>{% csrf_token %}
+    {% if step == "pricing" and product.is_open_source %}<p class="muted">{% trans "Open source products are free. Choose the license that applies to your code." %}</p>{% endif %}
+    {% if step == "project" and product.logo %}<img class="wz-logo" src="{{ product.logo.url }}" alt="" width="72" height="72">{% endif %}
+    {% include "auth/_form.html" %}
+    <div class="wz-nav">{% if prev_step and product %}<a class="btn" href="{% url 'dashboard:product_edit' product.pk prev_step %}">{% trans "Back" %}</a>{% else %}<span></span>{% endif %}
+    <button class="btn btn-primary" type="submit">{% trans "Save and continue" %}</button></div></form>
 {% endif %}
+</div>
 {% endblock %}

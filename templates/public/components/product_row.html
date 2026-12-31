@@ -6,7 +6,7 @@
   </a>
   <a class="trow-main" href="{{ p.get_absolute_url }}">
     <strong class="trow-title">{{ p.title }}</strong>
-    <span class="trow-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name }}{% else %}{{ p.shop.name }}{% endif %}</span>
+    <span class="trow-sum">{% if p.summary %}{{ p.summary }}{% elif p.category %}{{ p.category.name|tr }}{% else %}{{ p.shop.name }}{% endif %}</span>
   </a>
   <button type="button" class="fav-btn trow-fav {% if p.pk in fav_ids %}active{% endif %}" data-fav-url="{% url 'products:favorite' p.slug %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}"
           data-login-url="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" data-error="{% trans 'Something went wrong' %}" data-added="{% trans 'Added to favorites' %}" data-removed="{% trans 'Removed from favorites' %}"

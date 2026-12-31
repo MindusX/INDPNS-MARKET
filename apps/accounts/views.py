@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
@@ -9,6 +10,7 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.core.utils import set_language_cookie
 from apps.core.ratelimit import ratelimit
 from apps.core.services import audit
 
@@ -68,8 +70,8 @@ class SignInView(LoginView):
     def form_valid(self, form):
         resp = super().form_valid(form)
         lang = self.request.user.preferred_language
-        if lang:
-            self.request.session["_language"] = lang
+        if settings.LANGUAGE_COOKIE_NAME not in self.request.COOKIES and lang in dict(settings.LANGUAGES):
+            set_language_cookie(resp, lang)
         return resp
 
 

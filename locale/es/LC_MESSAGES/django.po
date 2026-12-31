@@ -2,6 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Discover"
 msgstr "Descubrir"
@@ -851,3 +852,18 @@ msgstr "Soporte"
 
 msgid "This page was translated automatically. The English version prevails."
 msgstr "Esta página se tradujo automáticamente. Prevalece la versión en inglés."
+
+msgid "%(n)s product, newest first"
+msgid_plural "%(n)s products, newest first"
+msgstr[0] "%(n)s producto, los más recientes primero"
+msgstr[1] "%(n)s productos, los más recientes primero"
+
+msgid "%(n)s sale"
+msgid_plural "%(n)s sales"
+msgstr[0] "%(n)s venta"
+msgstr[1] "%(n)s ventas"
+
+msgid "%(n)s product"
+msgid_plural "%(n)s products"
+msgstr[0] "%(n)s producto"
+msgstr[1] "%(n)s productos"

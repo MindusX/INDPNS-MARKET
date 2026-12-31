@@ -29,6 +29,7 @@ class PublishNowTests(TestCase):
     def _ready_draft(self):
         p = make_product(self.seller, status="draft")
         p.cover = "covers/x.png"
+        p.logo = "logos/x.png"
         p.save()
         return p
 
@@ -144,6 +145,7 @@ class DeleteTests(TestCase):
     def test_restore_archived_product(self):
         p = make_product(self.seller, status="archived")
         p.cover = "covers/x.png"
+        p.logo = "logos/x.png"
         p.save()
         self.client.post(reverse("dashboard:product_restore", args=[p.pk]))
         p.refresh_from_db()

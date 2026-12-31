@@ -11,6 +11,6 @@
   {% if not user.is_seller %}<a class="qa" href="{% url 'accounts:become_seller' %}"><span class="ico">{% icon "store" 20 %}</span><span><strong>{% trans "Become a seller" %}</strong><small>{% trans "Open a free shop" %}</small></span></a>{% endif %}
 </div>
 <h2>{% trans "Recent purchases" %}</h2>
-{% if recent %}<div class="card table-wrap"><table class="table"><tbody>{% for l in recent %}<tr><td><a href="{{ l.product.get_absolute_url }}">{{ l.product.title }}</a></td><td>{{ l.license_type.name }}</td><td>{{ l.issued_at|date:"DATE_FORMAT" }}</td></tr>{% endfor %}</tbody></table></div>
+{% if recent %}<div class="card table-wrap"><table class="table"><tbody>{% for l in recent %}<tr><td><a href="{{ l.product.get_absolute_url }}">{{ l.product.title }}</a></td><td>{{ l.license_type.name|tr }}</td><td>{{ l.issued_at|date:"DATE_FORMAT" }}</td></tr>{% endfor %}</tbody></table></div>
 {% else %}<div class="card empty"><h3>{% trans "Nothing here yet" %}</h3><p>{% trans "Your purchases and free downloads will appear here." %}</p><a class="btn btn-primary" href="{% url 'products:free' %}">{% trans "Browse free products" %}</a></div>{% endif %}
 {% endblock %}

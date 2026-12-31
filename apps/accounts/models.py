@@ -3,6 +3,7 @@ import uuid
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.urls import reverse
 from django.utils import timezone
 
@@ -43,7 +44,7 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     ROLE_CHOICES = [(r, r.capitalize()) for r in ROLE_ORDER]
-    THEME_CHOICES = [("light", "Light"), ("dark", "Dark")]
+    THEME_CHOICES = [("light", _("Light")), ("dark", _("Dark")), ("system", _("System"))]
 
     email = models.EmailField(unique=True)
     display_name = models.CharField(max_length=80)

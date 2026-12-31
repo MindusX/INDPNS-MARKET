@@ -148,3 +148,9 @@ def autotranslate(parser, token):
     nodelist = parser.parse(("endautotranslate",))
     parser.delete_first_token()
     return AutoTranslateNode(nodelist)
+
+
+@register.filter
+def tr(value):
+    """Traduit un texte venant de la base (catégories, forfaits, licences) ; inchangé s'il n'est pas au catalogue."""
+    return _(str(value)) if value else value

@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.core.files import sha256_of
-from apps.licenses.models import ProductLicensePrice
+from apps.licenses.models import LicenseType, ProductLicensePrice
 
 from .models import Product, ProductVersion
 
@@ -62,6 +62,37 @@ def _scan(pk):
     scan_version(v)
 
 
+def set_open_source_price(product):
+    """Un projet open source est gratuit : une seule entrée « personal » à 0 (le parcours « obtenir gratuitement » reste le même)."""
+    lt = LicenseType.objects.get(code="personal")
+    ProductLicensePrice.objects.filter(product=product).exclude(license_type=lt).delete()
+    ProductLicensePrice.objects.update_or_create(product=product, license_type=lt, defaults={"price": Decimal("0.00")})
+    refresh_base_price(product)
+
+
+# Parcours de création : une étape n'est ouverte que si toutes les précédentes sont complètes.
+WIZARD = ["project", "description", "media", "pricing", "review"]
+
+
+def step_complete(product, step):
+    if step == "project":
+        return bool(product.title and product.summary and product.category_id and product.logo)
+    if step == "description":
+        return len((product.description or "").strip()) >= 50
+    if step == "media":
+        has_file = product.versions.exclude(scan_status="infected").exists()
+        return bool(product.cover) and (has_file or bool(product.is_open_source and product.repository_url))
+    if step == "pricing":
+        if product.is_open_source:
+            return bool(product.oss_license)
+        return ProductLicensePrice.objects.filter(product=product, license_type__code="personal").exists()
+    return False
+
+
+def first_incomplete_step(product):
+    return next((s for s in WIZARD[:-1] if not step_complete(product, s)), "review")
+
+
 def submission_problems(product):
     p = []
     if not product.title:
@@ -72,9 +103,12 @@ def submission_problems(product):
         p.append(_("Write a description of at least 50 characters."))
     if not product.cover:
         p.append(_("Upload a cover image."))
-    if not any(v.is_safe for v in product.versions.all()):
+    if not any(v.is_safe for v in product.versions.all()) and not (product.is_open_source and product.repository_url):
         p.append(_("Upload a file that passed the security checks."))
-    if not ProductLicensePrice.objects.filter(product=product, license_type__code="personal").exists():
+    if product.is_open_source:
+        if not product.oss_license:
+            p.append(_("Choose an open source license."))
+    elif not ProductLicensePrice.objects.filter(product=product, license_type__code="personal").exists():
         p.append(_("Set a price for the personal license."))
     if not product.shop.is_active:
         p.append(_("Your shop is not active."))
@@ -95,6 +129,8 @@ def publish_product(product):
     Retourne la liste des problèmes (vide = publié)."""
     if product.status not in PUBLISHABLE:
         raise ValueError("This product cannot be published from its current status.")
+    if product.is_open_source:
+        set_open_source_price(product)
     problems = submission_problems(product)
     if problems:
         return problems
@@ -124,6 +160,8 @@ def delete_product(product):
     files = [v.file for v in product.versions.all()] + [i.image for i in product.images.all()]
     if product.cover:
         files.append(product.cover)
+    if product.logo:
+        files.append(product.logo)
     names = [(f.storage, f.name) for f in files if f and f.name]
     try:
         with transaction.atomic():

@@ -3,10 +3,11 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Order(models.Model):
-    STATUS = [("pending", "Pending"), ("paid", "Paid"), ("failed", "Failed"), ("cancelled", "Cancelled"), ("refunded", "Refunded")]
+    STATUS = [("pending", _("Pending")), ("paid", _("Paid")), ("failed", _("Failed")), ("cancelled", _("Cancelled")), ("refunded", _("Refunded"))]
     buyer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="orders")
     number = models.CharField(max_length=20, unique=True)
     status = models.CharField(max_length=10, choices=STATUS, default="pending", db_index=True)

@@ -8,7 +8,7 @@
         <li class="dropdown">
           <button class="nav-link" type="button" data-dropdown aria-expanded="false" aria-haspopup="true">{% trans "Categories" %} {% icon "chevron" 16 %}</button>
           <div class="dropdown-menu mega">
-            {% for c in NAV_CATEGORIES %}<a href="{{ c.get_absolute_url }}"><span class="mega-ico"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i></span><span>{{ c.name }}<small>{{ c.description|default:"" }}</small></span></a>
+            {% for c in NAV_CATEGORIES %}<a href="{{ c.get_absolute_url }}"><span class="mega-ico"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i></span><span>{{ c.name|tr }}<small>{{ c.description|default:"" }}</small></span></a>
             {% empty %}<span class="muted" style="padding:8px 10px">{% trans "No categories yet" %}</span>{% endfor %}
           </div>
         </li>

@@ -2,13 +2,13 @@
 <article class="card pcard">
   <a class="pcard-cover" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
     <img src="{% if p.cover %}{{ p.cover.url }}{% else %}{% static 'images/cats/placeholder-cover.svg' %}{% endif %}" alt="" loading="lazy" width="640" height="400">
-    <span class="pcard-tags">{% if p.is_free %}<span class="badge">{% trans "Free" %}</span>{% else %}<span class="badge badge-premium">{% trans "Premium" %}</span>{% endif %}{% if p.category %}<span class="badge">{{ p.category.name }}</span>{% endif %}</span>
+    <span class="pcard-tags">{% if p.is_free %}<span class="badge">{% trans "Free" %}</span>{% else %}<span class="badge badge-premium">{% trans "Premium" %}</span>{% endif %}{% if p.category %}<span class="badge">{{ p.category.name|tr }}</span>{% endif %}</span>
   </a>
   <button type="button" class="fav-btn {% if p.pk in fav_ids %}active{% endif %}" data-fav-url="{% url 'products:favorite' p.slug %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}"
           data-login-url="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" data-error="{% trans 'Something went wrong' %}" data-added="{% trans 'Added to favorites' %}" data-removed="{% trans 'Removed from favorites' %}"
           aria-label="{% trans 'Add to favorites' %}" aria-pressed="{% if p.pk in fav_ids %}true{% else %}false{% endif %}">{% icon "heart" 16 %}</button>
   <div class="pcard-body">
-    <a class="pcard-title" href="{{ p.get_absolute_url }}">{{ p.title }}</a>
+    <a class="pcard-title" href="{{ p.get_absolute_url }}">{% if p.logo %}<img class="pcard-logo" src="{{ p.logo.url }}" alt="" width="24" height="24" loading="lazy">{% endif %}{{ p.title }}</a>{% if p.is_open_source %}<span class="badge badge-success" style="align-self:flex-start">{% trans "Open source" %}</span>{% endif %}
     <span class="pcard-by">{% trans "by" %} <a href="{{ p.shop.get_absolute_url }}">{{ p.shop.name }}</a></span>
     {% if p.summary %}<span class="pcard-sum">{{ p.summary|truncatechars:90 }}</span>{% endif %}
     <div class="pcard-meta">

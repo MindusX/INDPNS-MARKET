@@ -15,7 +15,8 @@ MENUS = {
         _i("dashboard:affiliate", _("Affiliate program"), "users"),
         _i("dashboard:buyer_notifications", _("Notifications"), "bell"),
         _i("dashboard:buyer_security", _("Security"), "shield"),
-        _i("dashboard:buyer_profile", _("Profile & settings"), "user"),
+        _i("dashboard:buyer_profile", _("Public profile"), "user"),
+        _i("dashboard:settings", _("Settings"), "settings"),
     ],
     "seller": [
         _i("dashboard:seller_home", _("Overview"), "dashboard"),

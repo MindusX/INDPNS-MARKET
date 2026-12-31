@@ -11,33 +11,53 @@ from apps.licenses.models import LicenseType, ProductLicensePrice
 from .models import Product, ProductImage, ProductReport
 
 
-class InfoForm(forms.ModelForm):
+class ProjectForm(forms.ModelForm):
+    """Étape 1 : identité du projet et mode de diffusion (vente ou open source)."""
     class Meta:
         model = Product
-        fields = ["title", "summary", "category"]
-        labels = {"title": _("Product name"), "summary": _("One-line summary"), "category": _("Category")}
+        fields = ["distribution", "title", "summary", "category", "logo", "website_url"]
+        labels = {"distribution": _("How do you want to distribute it?"), "title": _("Product name"), "summary": _("One-line summary"),
+                  "category": _("Category"), "logo": _("Product logo (square JPG, PNG or WebP)"), "website_url": _("Product website (optional)")}
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
+        inst = self.instance
+        draft = not inst.pk or inst.status in ("draft", "rejected")
         self.fields["category"].queryset = Category.objects.filter(is_active=True)
         self.fields["category"].required = True
+        self.fields["summary"].required = draft
+        self.fields["logo"].required = draft and not inst.logo
+        self.fields["distribution"].required = False
+        self.fields["distribution"].widget = forms.RadioSelect(choices=Product.DISTRIBUTIONS)
+        if inst.pk and inst.published_at:     # un produit déjà publié ne change plus de mode : les acheteurs ont des droits
+            self.fields["distribution"].disabled = True
+
+    def clean_distribution(self):
+        return self.cleaned_data.get("distribution") or self.instance.distribution or "sale"
+
+    def clean_logo(self):
+        f = self.cleaned_data.get("logo")
+        if isinstance(f, UploadedFile):
+            validate_image_file(f)
+        return f
 
 
 class DescriptionForm(forms.ModelForm):
-    class Meta:
-        model = Product
-        fields = ["description", "documentation"]
-        labels = {"description": _("Description"), "documentation": _("Documentation / installation notes")}
-        widgets = {"description": forms.Textarea(attrs={"rows": 10}), "documentation": forms.Textarea(attrs={"rows": 8})}
-
-
-class TechForm(forms.ModelForm):
+    """Étape 2 : présentation et informations techniques."""
     technologies = forms.ModelMultipleChoiceField(queryset=Technology.objects.all(), required=False, widget=forms.CheckboxSelectMultiple, label=_("Technologies"))
 
     class Meta:
         model = Product
-        fields = ["technologies", "compatibility", "demo_url", "video_url"]
-        labels = {"compatibility": _("Compatibility (e.g. Django 5, Python 3.12)"), "demo_url": _("Live demo URL"), "video_url": _("Video URL")}
+        fields = ["description", "documentation", "technologies", "compatibility", "demo_url", "video_url"]
+        labels = {"description": _("Description"), "documentation": _("Documentation / installation notes"),
+                  "compatibility": _("Compatibility (e.g. Django 5, Python 3.12)"), "demo_url": _("Live demo URL"), "video_url": _("Video URL")}
+        widgets = {"description": forms.Textarea(attrs={"rows": 10, "minlength": 50}), "documentation": forms.Textarea(attrs={"rows": 6})}
+
+    def clean_description(self):
+        v = (self.cleaned_data.get("description") or "").strip()
+        if self.instance.status in ("draft", "rejected") and len(v) < 50:
+            raise forms.ValidationError(_("Write a description of at least 50 characters."))
+        return v
 
 
 class MediaForm(forms.ModelForm):
@@ -51,6 +71,24 @@ class MediaForm(forms.ModelForm):
         if isinstance(f, UploadedFile):
             validate_image_file(f)
         return f
+
+
+class RepositoryForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = ["repository_url"]
+        labels = {"repository_url": _("Source repository URL (GitHub, GitLab…)")}
+
+
+class OpenSourceForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = ["oss_license"]
+        labels = {"oss_license": _("Open source license")}
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.fields["oss_license"].required = True
 
 
 class GalleryForm(forms.ModelForm):

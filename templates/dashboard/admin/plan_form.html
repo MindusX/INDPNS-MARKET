@@ -1,9 +1,9 @@
 {% extends "dashboard/base_dashboard.html" %}
 {% load i18n core_tags %}
-{% block title %}{% if plan %}{{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
-{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> {% lu "chevron-right" 14 %} <a href="{% url 'dashboard:admin_plans' %}">{% trans "Seller plans" %}</a> {% lu "chevron-right" 14 %} {% if plan %}{{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
+{% block title %}{% if plan %}{{ plan.name|tr }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> {% lu "chevron-right" 14 %} <a href="{% url 'dashboard:admin_plans' %}">{% trans "Seller plans" %}</a> {% lu "chevron-right" 14 %} {% if plan %}{{ plan.name|tr }}{% else %}{% trans "New plan" %}{% endif %}{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{% if plan %}{% trans "Edit plan" %} · {{ plan.name }}{% else %}{% trans "New plan" %}{% endif %}</h1></div>
+<div class="page-head"><h1>{% if plan %}{% trans "Edit plan" %} · {{ plan.name|tr }}{% else %}{% trans "New plan" %}{% endif %}</h1></div>
 <form method="post" class="form-card ad-form" novalidate>{% csrf_token %}
   {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
   <div class="ad-form-grid">

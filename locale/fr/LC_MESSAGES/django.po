@@ -2,6 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Discover"
 msgstr "Découvrir"
@@ -1811,3 +1812,2124 @@ msgstr "Panneau d’administration"
 
 msgid "This page was translated automatically. The English version prevails."
 msgstr "Cette page a été traduite automatiquement. La version anglaise fait foi."
+
+msgid "%(n)s product"
+msgstr "%(n)s produit"
+
+msgid "%(n)s product, newest first"
+msgstr "%(n)s produit, les plus récents d’abord"
+
+msgid "%(n)s products"
+msgstr "%(n)s produits"
+
+msgid "%(n)s products, newest first"
+msgstr "%(n)s produits, les plus récents d’abord"
+
+msgid "%(n)s sale"
+msgstr "%(n)s vente"
+
+msgid "%(n)s sales"
+msgstr "%(n)s ventes"
+
+msgid "%(ok)s found · %(lost)s missing"
+msgstr "%(ok)s trouvés · %(lost)s manquants"
+
+msgid "A code is required."
+msgstr "Un code est requis."
+
+msgid "A guided workflow: basics, description, technologies, media, files, pricing and licenses."
+msgstr "Un parcours guidé : bases, description, technologies, médias, fichiers, prix et licences."
+
+msgid "A page of this site, e.g. /pricing/"
+msgstr "Une page de ce site, par ex. /pricing/"
+
+msgid "AI agents"
+msgstr "Agents IA"
+
+msgid "AI tools & agents"
+msgstr "Outils et agents IA"
+
+msgid "APIs & SDKs"
+msgstr "API et SDK"
+
+msgid "About INDPNS Market"
+msgstr "À propos d’INDPNS Market"
+
+msgid "About your shop"
+msgstr "À propos de votre boutique"
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Access is blocked for 15 minutes. Try again later."
+msgstr "L’accès est bloqué pendant 15 minutes. Réessayez plus tard."
+
+msgid "Account menu"
+msgstr "Menu du compte"
+
+msgid "Account reactivated."
+msgstr "Compte réactivé."
+
+msgid "Account suspended. Its sessions were closed."
+msgstr "Compte suspendu. Ses sessions ont été fermées."
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Action, email or target id"
+msgstr "Action, e-mail ou identifiant cible"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active licenses"
+msgstr "Licences actives"
+
+msgid "Active sessions"
+msgstr "Sessions actives"
+
+msgid "Actor"
+msgstr "Auteur"
+
+msgid "Add a cover image and the product file to continue."
+msgstr "Ajoutez une image de couverture et le fichier du produit pour continuer."
+
+msgid "Add a title."
+msgstr "Ajoutez un titre."
+
+msgid "Add image"
+msgstr "Ajouter l’image"
+
+msgid "Add to my library"
+msgstr "Ajouter à ma bibliothèque"
+
+msgid "Add your product"
+msgstr "Ajoutez votre produit"
+
+msgid "Added to favorites"
+msgstr "Ajouté aux favoris"
+
+msgid "Addresses with the most failures (24 h)"
+msgstr "Adresses avec le plus d’échecs (24 h)"
+
+msgid "Admin dashboards"
+msgstr "Tableaux de bord d’administration"
+
+msgid "Admin history for this account"
+msgstr "Historique administratif de ce compte"
+
+msgid "Administration locked."
+msgstr "Administration verrouillée."
+
+msgid "Administrator account"
+msgstr "Compte administrateur"
+
+msgid "Administrator password"
+msgstr "Mot de passe administrateur"
+
+msgid "Advanced analytics"
+msgstr "Statistiques avancées"
+
+msgid "Advanced product management"
+msgstr "Gestion avancée des produits"
+
+msgid "Advanced statistics"
+msgstr "Statistiques avancées"
+
+msgid "After the refund window and identity verification (KYC)."
+msgstr "Après le délai de remboursement et la vérification d’identité (KYC)."
+
+msgid "After the refund window and once your identity has been verified by our payment provider (KYC). Payouts are never sent before that."
+msgstr "Après le délai de remboursement et une fois votre identité vérifiée par notre prestataire de paiement (KYC). Aucun retrait n’est envoyé avant."
+
+msgid "All active users"
+msgstr "Tous les utilisateurs actifs"
+
+msgid "All creators"
+msgstr "Tous les créateurs"
+
+msgid "All other sessions were closed."
+msgstr "Toutes les autres sessions ont été fermées."
+
+msgid "All sessions were closed."
+msgstr "Toutes les sessions ont été fermées."
+
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+msgid "An append-only ledger for every sale, refund and payout."
+msgstr "Un registre en ajout seul pour chaque vente, remboursement et retrait."
+
+msgid "An international marketplace for professional digital products, built for creators and the teams that rely on them."
+msgstr "Une place de marché internationale de produits numériques professionnels, conçue pour les créateurs et les équipes qui comptent sur eux."
+
+msgid "Announcement sent to %(n)s user(s)."
+msgstr "Annonce envoyée à %(n)s utilisateur(s)."
+
+msgid "Answers about buying, selling, licenses, downloads and refunds."
+msgstr "Réponses sur l’achat, la vente, les licences, les téléchargements et les remboursements."
+
+msgid "Any"
+msgstr "Tous"
+
+msgid "Any time"
+msgstr "N’importe quand"
+
+msgid "Archive"
+msgstr "Archiver"
+
+msgid "Archived"
+msgstr "Archivé"
+
+msgid "At most %(n)s features."
+msgstr "%(n)s fonctionnalités au maximum."
+
+msgid "Audience"
+msgstr "Destinataires"
+
+msgid "Audit entries"
+msgstr "Entrées d’audit"
+
+msgid "Automations"
+msgstr "Automatisations"
+
+msgid "Available in English, French and Spanish."
+msgstr "Disponible en anglais, français et espagnol."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Back to my dashboard"
+msgstr "Retour à mon tableau de bord"
+
+msgid "Based on the products you saved."
+msgstr "D’après les produits que vous avez enregistrés."
+
+msgid "Basic sales statistics"
+msgstr "Statistiques de vente de base"
+
+msgid "Become the first seller"
+msgstr "Devenez le premier vendeur"
+
+msgid "Before you write"
+msgstr "Avant d’écrire"
+
+msgid "Billing period"
+msgstr "Période de facturation"
+
+msgid "Breadcrumb"
+msgstr "Fil d’Ariane"
+
+msgid "Browse categories or search by keyword to find the right product."
+msgstr "Parcourez les catégories ou cherchez par mot-clé pour trouver le bon produit."
+
+msgid "Browse free products"
+msgstr "Parcourir les produits gratuits"
+
+msgid "Browse marketplace"
+msgstr "Parcourir la place de marché"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "Browser extensions"
+msgstr "Extensions de navigateur"
+
+msgid "Business"
+msgstr "Business"
+
+msgid "Buy, sell and manage everything from one account."
+msgstr "Achetez, vendez et gérez tout depuis un seul compte."
+
+msgid "Buyer guide"
+msgstr "Guide de l’acheteur"
+
+msgid "Buyers"
+msgstr "Acheteurs"
+
+msgid "CMS plugins"
+msgstr "Extensions CMS"
+
+msgid "CSS & design kits"
+msgstr "Kits CSS et design"
+
+msgid "Can I cancel or change plan?"
+msgstr "Puis-je annuler ou changer de forfait ?"
+
+msgid "Can I download updates?"
+msgstr "Puis-je télécharger les mises à jour ?"
+
+msgid "Can I use a product for a client?"
+msgstr "Puis-je utiliser un produit pour un client ?"
+
+msgid "Catalog mode (payments off)"
+msgstr "Mode catalogue (paiements désactivés)"
+
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+msgid "Check"
+msgstr "Vérification"
+
+msgid "Check the license"
+msgstr "Vérifiez la licence"
+
+msgid "Choose a category."
+msgstr "Choisissez une catégorie."
+
+msgid "Choose an open source license."
+msgstr "Choisissez une licence open source."
+
+msgid "Choose license"
+msgstr "Choisir une licence"
+
+msgid "Clarity"
+msgstr "Clarté"
+
+msgid "Clean"
+msgstr "Sain"
+
+msgid "Clear commissions, visible before you sell."
+msgstr "Des commissions claires, visibles avant de vendre."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close all other sessions"
+msgstr "Fermer toutes les autres sessions"
+
+msgid "Close all sessions"
+msgstr "Fermer toutes les sessions"
+
+msgid "Closed"
+msgstr "Fermé"
+
+msgid "Commercial"
+msgstr "Commerciale"
+
+msgid "Commercial license (USD, optional)"
+msgstr "Licence commerciale (USD, facultatif)"
+
+msgid "Commercial tools"
+msgstr "Outils commerciaux"
+
+msgid "Commission per sale (%)"
+msgstr "Commission par vente (%)"
+
+msgid "Community"
+msgstr "Communauté"
+
+msgid "Compare rights and restrictions on the product page."
+msgstr "Comparez les droits et les restrictions sur la page du produit."
+
+msgid "Compatibility (e.g. Django 5, Python 3.12)"
+msgstr "Compatibilité (ex. Django 5, Python 3.12)"
+
+msgid "Complete this step before moving on."
+msgstr "Terminez cette étape avant de passer à la suite."
+
+msgid "Configured"
+msgstr "Configuré"
+
+msgid "Confirm my email"
+msgstr "Confirmer mon e-mail"
+
+msgid "Confirm your email"
+msgstr "Confirmez votre e-mail"
+
+msgid "Contact support"
+msgstr "Contacter le support"
+
+msgid "Contact us instead of buying"
+msgstr "Nous contacter au lieu d’acheter"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Continue with GitHub"
+msgstr "Continuer avec GitHub"
+
+msgid "Continue with Google"
+msgstr "Continuer avec Google"
+
+msgid "Copyright / IP"
+msgstr "Droits d’auteur / propriété intellectuelle"
+
+msgid "Could not send the report. Please check the form."
+msgstr "Impossible d’envoyer le signalement. Vérifiez le formulaire."
+
+msgid "Country (ISO code, e.g. FR)"
+msgstr "Pays (code ISO, ex. FR)"
+
+msgid "Cover image (JPG, PNG or WebP)"
+msgstr "Image de couverture (JPG, PNG ou WebP)"
+
+msgid "Create a free Starter shop with your buyer account."
+msgstr "Créez une boutique Starter gratuite avec votre compte acheteur."
+
+msgid "Create an account, open a free shop, publish a product and start selling right away."
+msgstr "Créez un compte, ouvrez une boutique gratuite, publiez un produit et commencez à vendre aussitôt."
+
+msgid "Create my shop"
+msgstr "Créer ma boutique"
+
+msgid "Create your first product"
+msgstr "Créez votre premier produit"
+
+msgid "Created"
+msgstr "Créé le"
+
+msgid "Current commission"
+msgstr "Commission actuelle"
+
+msgid "Danger zone"
+msgstr "Zone de danger"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Dark mode"
+msgstr "Mode sombre"
+
+msgid "Data"
+msgstr "Données"
+
+msgid "Database"
+msgstr "Base de données"
+
+msgid "Database (permanent)"
+msgstr "Base de données (permanent)"
+
+msgid "Database storage"
+msgstr "Stockage en base de données"
+
+msgid "Debug mode"
+msgstr "Mode débogage"
+
+msgid "Decision history"
+msgstr "Historique des décisions"
+
+msgid "Decision recorded."
+msgstr "Décision enregistrée."
+
+msgid "Dedicated support (per contract)"
+msgstr "Support dédié (selon contrat)"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete this message?"
+msgstr "Supprimer ce message ?"
+
+msgid "Delete this product? This cannot be undone. (A product that was already purchased is only removed from the store.)"
+msgstr "Supprimer ce produit ? Cette action est irréversible. (Un produit déjà acheté est seulement retiré de la boutique.)"
+
+msgid "Discover digital products"
+msgstr "Découvrez des produits numériques"
+
+msgid "Discover products"
+msgstr "Découvrir les produits"
+
+msgid "Discover software, source code, templates, plugins, AI tools and digital products from independent creators around the world."
+msgstr "Découvrez des logiciels, du code source, des modèles, des extensions, des outils IA et des produits numériques de créateurs indépendants du monde entier."
+
+msgid "Display order"
+msgstr "Ordre d’affichage"
+
+msgid "Distribution"
+msgstr "Diffusion"
+
+msgid "Documentation / installation notes"
+msgstr "Documentation / notes d’installation"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Download from your library"
+msgstr "Téléchargez depuis votre bibliothèque"
+
+msgid "Download the app"
+msgstr "Télécharger l’application"
+
+msgid "Download your products"
+msgstr "Téléchargez vos produits"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Each feature must be 120 characters or fewer."
+msgstr "Chaque fonctionnalité doit compter 120 caractères au maximum."
+
+msgid "Earn and withdraw"
+msgstr "Gagnez et retirez"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit plan"
+msgstr "Modifier le forfait"
+
+msgid "Edit public profile and photo"
+msgstr "Modifier le profil public et la photo"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Email confirmation"
+msgstr "Confirmation par e-mail"
+
+msgid "Email confirmation required"
+msgstr "Confirmation de l’e-mail requise"
+
+msgid "Email marked as verified."
+msgstr "E-mail marqué comme vérifié."
+
+msgid "Email not confirmed"
+msgstr "E-mail non confirmé"
+
+msgid "Email or IP address"
+msgstr "E-mail ou adresse IP"
+
+msgid "Email provider (Brevo)"
+msgstr "Service d’e-mail (Brevo)"
+
+msgid "Email templates"
+msgstr "Modèles d’e-mail"
+
+msgid "End product must not be sold as a template or theme"
+msgstr "Le produit final ne doit pas être vendu comme modèle ou thème"
+
+msgid "English, French and Spanish."
+msgstr "Anglais, français et espagnol."
+
+msgid "Enter the administrator password to open the admin panel."
+msgstr "Saisissez le mot de passe administrateur pour ouvrir le panneau d’administration."
+
+msgid "Enter the user's email."
+msgstr "Saisissez l’e-mail de l’utilisateur."
+
+msgid "Enter your email and we will send you a reset link."
+msgstr "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation."
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "Erased at every deploy on Render. Use S3 or the database storage."
+msgstr "Effacé à chaque déploiement sur Render. Utilisez S3 ou le stockage en base de données."
+
+msgid "Error monitoring (Sentry)"
+msgstr "Suivi des erreurs (Sentry)"
+
+msgid "Every listing explains what you are allowed to do with it."
+msgstr "Chaque fiche explique ce que vous avez le droit d’en faire."
+
+msgid "Every product goes through moderation and file security checks, and is delivered with a clear license. Creators keep a transparent ledger of sales and commissions."
+msgstr "Chaque produit passe par une modération et des contrôles de sécurité des fichiers, et est livré avec une licence claire. Les créateurs disposent d’un registre transparent des ventes et des commissions."
+
+msgid "Every product on the marketplace, whatever its status."
+msgstr "Tous les produits de la place de marché, quel que soit leur statut."
+
+msgid "Every sensitive action taken on the marketplace."
+msgstr "Chaque action sensible effectuée sur la place de marché."
+
+msgid "Everything looks good"
+msgstr "Tout est en ordre"
+
+msgid "Everything you need to sell"
+msgstr "Tout ce qu’il faut pour vendre"
+
+msgid "Extended"
+msgstr "Étendue"
+
+msgid "Extended license (USD, optional)"
+msgstr "Licence étendue (USD, facultatif)"
+
+msgid "FOR INDEPENDENT CREATORS"
+msgstr "POUR LES CRÉATEURS INDÉPENDANTS"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "Failed sign-ins, last 24 h"
+msgstr "Connexions échouées, dernières 24 h"
+
+msgid "Fair for creators"
+msgstr "Équitable pour les créateurs"
+
+msgid "Feature"
+msgstr "Fonctionnalité"
+
+msgid "Featured"
+msgstr "À la une"
+
+msgid "Featured creators"
+msgstr "Créateurs à la une"
+
+msgid "Featured products"
+msgstr "Produits à la une"
+
+msgid "File (ZIP or PDF)"
+msgstr "Fichier (ZIP ou PDF)"
+
+msgid "File missing: remove it and upload it again."
+msgstr "Fichier manquant : retirez-le et envoyez-le de nouveau."
+
+msgid "File storage (S3)"
+msgstr "Stockage de fichiers (S3)"
+
+msgid "File uploaded. It is checked before it can be published."
+msgstr "Fichier envoyé. Il est contrôlé avant de pouvoir être publié."
+
+msgid "Files are delivered through temporary signed links."
+msgstr "Les fichiers sont livrés par des liens signés temporaires."
+
+msgid "Files are never executed. They are validated, hashed and scanned before they can be published."
+msgstr "Les fichiers ne sont jamais exécutés. Ils sont validés, hachés et analysés avant de pouvoir être publiés."
+
+msgid "Files checked before publication"
+msgstr "Fichiers contrôlés avant publication"
+
+msgid "Filter messages"
+msgstr "Filtrer les messages"
+
+msgid "Filter products"
+msgstr "Filtrer les produits"
+
+msgid "Filter sign-ins"
+msgstr "Filtrer les connexions"
+
+msgid "Filter users"
+msgstr "Filtrer les utilisateurs"
+
+msgid "For creators who sell regularly."
+msgstr "Pour les créateurs qui vendent régulièrement."
+
+msgid "For one commercial end product."
+msgstr "Pour un seul produit final commercial."
+
+msgid "For one person, non-commercial projects."
+msgstr "Pour une personne, projets non commerciaux."
+
+msgid "For order issues, include your order number. For product problems, use the Report button on the product page."
+msgstr "Pour un problème de commande, indiquez son numéro. Pour un problème de produit, utilisez le bouton Signaler sur la page du produit."
+
+msgid "For products sold to many end users."
+msgstr "Pour les produits vendus à de nombreux utilisateurs finaux."
+
+msgid "For sale"
+msgstr "En vente"
+
+msgid "For teams and studios."
+msgstr "Pour les équipes et les studios."
+
+msgid "Free to download"
+msgstr "Téléchargement gratuit"
+
+msgid "Free updates while your license is active"
+msgstr "Mises à jour gratuites tant que votre licence est active"
+
+msgid "From discovery to download in a few clicks."
+msgstr "De la découverte au téléchargement en quelques clics."
+
+msgid "From search to download in three steps"
+msgstr "De la recherche au téléchargement en trois étapes"
+
+msgid "From search to download."
+msgstr "De la recherche au téléchargement."
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "Get your files and start building right away."
+msgstr "Récupérez vos fichiers et commencez à créer aussitôt."
+
+msgid "Give a public repository URL, upload a file below, or both."
+msgstr "Indiquez l’adresse d’un dépôt public, envoyez un fichier ci-dessous, ou les deux."
+
+msgid "Global by design"
+msgstr "Mondial par conception"
+
+msgid "Good to know"
+msgstr "Bon à savoir"
+
+msgid "Grid view"
+msgstr "Vue en grille"
+
+msgid "Gross sales"
+msgstr "Ventes brutes"
+
+msgid "Guided 7-step workflow"
+msgstr "Parcours guidé en 7 étapes"
+
+msgid "Guided publishing workflow with moderation"
+msgstr "Parcours de publication guidé avec modération"
+
+msgid "Guides and API."
+msgstr "Guides et API."
+
+msgid "Guides for buyers, sellers and developers."
+msgstr "Guides pour les acheteurs, les vendeurs et les développeurs."
+
+msgid "HOW IT WORKS"
+msgstr "COMMENT ÇA MARCHE"
+
+msgid "Handled"
+msgstr "Traité"
+
+msgid "Have something great to share?"
+msgstr "Vous avez quelque chose de bien à partager ?"
+
+msgid "Hello, %(n)s"
+msgstr "Bonjour, %(n)s"
+
+msgid "Hi %(name)s, confirm your address to activate your account. The link is valid for 48 hours."
+msgstr "Bonjour %(name)s, confirmez votre adresse pour activer votre compte. Le lien est valable 48 heures."
+
+msgid "Hidden"
+msgstr "Masqué"
+
+msgid "Highlight as popular"
+msgstr "Mettre en avant comme populaire"
+
+msgid "How do I become a seller?"
+msgstr "Comment devenir vendeur ?"
+
+msgid "How do I get a refund?"
+msgstr "Comment obtenir un remboursement ?"
+
+msgid "How do commissions work?"
+msgstr "Comment fonctionnent les commissions ?"
+
+msgid "How do you want to distribute it?"
+msgstr "Comment voulez-vous le diffuser ?"
+
+msgid "IDE extensions"
+msgstr "Extensions d’IDE"
+
+msgid "INDPNS Market connects independent creators with developers and teams: source code, apps, templates, themes, plugins, UI components, SDKs and AI tools."
+msgstr "INDPNS Market relie des créateurs indépendants aux développeurs et aux équipes : code source, applications, modèles, thèmes, extensions, composants d’interface, SDK et outils IA."
+
+msgid "INDPNS Market is a progressive web app: install it from your browser for quick access. There is no native Android or iOS app (APK / App Store) at this time."
+msgstr "INDPNS Market est une application web progressive : installez-la depuis votre navigateur pour y accéder rapidement. Il n’existe pas pour l’instant d’application native Android ou iOS (APK / App Store)."
+
+msgid "Identifier used in URLs. Cannot be changed later."
+msgstr "Identifiant utilisé dans les URL. Il ne pourra plus être modifié."
+
+msgid "Identity checks to review"
+msgstr "Contrôles d’identité à examiner"
+
+msgid "Identity documents encryption"
+msgstr "Chiffrement des documents d’identité"
+
+msgid "Identity verification is only required later, to withdraw your earnings."
+msgstr "La vérification d’identité n’est demandée que plus tard, pour retirer vos gains."
+
+msgid "If an account exists for this address, a reset link has been sent."
+msgstr "Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé."
+
+msgid "If the button does not work, copy this link:"
+msgstr "Si le bouton ne fonctionne pas, copiez ce lien :"
+
+msgid "If this address needs confirmation, a new email has been sent."
+msgstr "Si cette adresse doit être confirmée, un nouvel e-mail a été envoyé."
+
+msgid "Illegal content"
+msgstr "Contenu illégal"
+
+msgid "Images are served from the bucket address: it must allow public reads."
+msgstr "Les images sont servies depuis l’adresse du bucket : il doit autoriser la lecture publique."
+
+msgid "In Chrome or Edge, click the install icon in the address bar."
+msgstr "Dans Chrome ou Edge, cliquez sur l’icône d’installation dans la barre d’adresse."
+
+msgid "In Dashboard › Library & downloads."
+msgstr "Dans Tableau de bord › Bibliothèque et téléchargements."
+
+msgid "In Safari, tap Share, then “Add to Home Screen”."
+msgstr "Dans Safari, touchez Partager puis « Sur l’écran d’accueil »."
+
+msgid "Included"
+msgstr "Inclus"
+
+msgid "Included features (one per line)"
+msgstr "Fonctionnalités incluses (une par ligne)"
+
+msgid "Incorrect password. %(n)s attempt(s) left."
+msgstr "Mot de passe incorrect. Il reste %(n)s essai(s)."
+
+msgid "Independent creators selling on INDPNS Market."
+msgstr "Créateurs indépendants qui vendent sur INDPNS Market."
+
+msgid "Infected"
+msgstr "Infecté"
+
+msgid "Instant, secure download"
+msgstr "Téléchargement immédiat et sécurisé"
+
+msgid "Invalid amount."
+msgstr "Montant non valide."
+
+msgid "Invoice"
+msgstr "Facture"
+
+msgid "Invoices"
+msgstr "Factures"
+
+msgid "Is my payment information stored?"
+msgstr "Mes informations de paiement sont-elles enregistrées ?"
+
+msgid "Is there a contract?"
+msgstr "Y a-t-il un engagement ?"
+
+msgid "Item"
+msgstr "Élément"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "Joined"
+msgstr "Inscrit le"
+
+msgid "Keep your account safe with a strong, unique password."
+msgstr "Protégez votre compte avec un mot de passe fort et unique."
+
+msgid "Know what you can do with every product."
+msgstr "Sachez ce que vous pouvez faire avec chaque produit."
+
+msgid "Last"
+msgstr "Dernier"
+
+msgid "Last 30 days"
+msgstr "30 derniers jours"
+
+msgid "Last 7 days"
+msgstr "7 derniers jours"
+
+msgid "Last login"
+msgstr "Dernière connexion"
+
+msgid "Last update"
+msgstr "Dernière mise à jour"
+
+msgid "Last year"
+msgstr "L’année écoulée"
+
+msgid "Learn more"
+msgstr "En savoir plus"
+
+msgid "Ledger and commissions"
+msgstr "Registre et commissions"
+
+msgid "Ledger balance"
+msgstr "Solde du registre"
+
+msgid "Library"
+msgstr "Bibliothèque"
+
+msgid "Library, downloads, invoices."
+msgstr "Bibliothèque, téléchargements, factures."
+
+msgid "License key"
+msgstr "Clé de licence"
+
+msgid "License key included"
+msgstr "Clé de licence incluse"
+
+msgid "Licenses"
+msgstr "Licences"
+
+msgid "Licenses, prices and rights you can understand before you buy."
+msgstr "Des licences, des prix et des droits compréhensibles avant l’achat."
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Light mode"
+msgstr "Mode clair"
+
+msgid "Link (optional)"
+msgstr "Lien (facultatif)"
+
+msgid "List view"
+msgstr "Vue en liste"
+
+msgid "Listings are reviewed before they go public."
+msgstr "Les fiches sont examinées avant d’être publiques."
+
+msgid "Live"
+msgstr "En ligne"
+
+msgid "Live demo URL"
+msgstr "Adresse de la démo en direct"
+
+msgid "Lock admin panel"
+msgstr "Verrouiller le panneau d’administration"
+
+msgid "Log in to report"
+msgstr "Connectez-vous pour signaler"
+
+msgid "Log in to your account to continue."
+msgstr "Connectez-vous à votre compte pour continuer."
+
+msgid "Loved by buyers"
+msgstr "Apprécié des acheteurs"
+
+msgid "Lowest commission"
+msgstr "Commission la plus basse"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Make it simple and safe to buy and sell professional digital products anywhere in the world."
+msgstr "Rendre simples et sûrs l’achat et la vente de produits numériques professionnels partout dans le monde."
+
+msgid "Malware or unsafe content"
+msgstr "Logiciel malveillant ou contenu dangereux"
+
+msgid "Manage"
+msgstr "Gérer"
+
+msgid "Manage your account, security and preferences in one place."
+msgstr "Gérez votre compte, votre sécurité et vos préférences au même endroit."
+
+msgid "Mark as handled"
+msgstr "Marquer comme traité"
+
+msgid "Mark as to handle"
+msgstr "Marquer comme à traiter"
+
+msgid "Mark email as confirmed"
+msgstr "Marquer l’e-mail comme confirmé"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Media and files"
+msgstr "Médias et fichiers"
+
+msgid "Meet the independent makers behind the products."
+msgstr "Rencontrez les créateurs indépendants derrière les produits."
+
+msgid "Member since %(d)s"
+msgstr "Membre depuis %(d)s"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message deleted."
+msgstr "Message supprimé."
+
+msgid "Messages sent through the contact form."
+msgstr "Messages envoyés depuis le formulaire de contact."
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Misleading description"
+msgstr "Description trompeuse"
+
+msgid "Mobile apps"
+msgstr "Applications mobiles"
+
+msgid "Moderated listings"
+msgstr "Fiches modérées"
+
+msgid "Moderation"
+msgstr "Modération"
+
+msgid "Moderation, file checks and protected downloads."
+msgstr "Modération, contrôle des fichiers et téléchargements protégés."
+
+msgid "Monthly price"
+msgstr "Prix mensuel"
+
+msgid "Must be off in production."
+msgstr "Doit être désactivé en production."
+
+msgid "Needs your attention"
+msgstr "Requiert votre attention"
+
+msgid "Net earnings"
+msgstr "Gains nets"
+
+msgid "New plan"
+msgstr "Nouveau forfait"
+
+msgid "New product"
+msgstr "Nouveau produit"
+
+msgid "New products will appear here as creators publish their listings."
+msgstr "Les nouveaux produits apparaîtront ici à mesure que les créateurs les publient."
+
+msgid "New sale: %(t)s"
+msgstr "Nouvelle vente : %(t)s"
+
+msgid "New today"
+msgstr "Nouveaux aujourd’hui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "No decisions yet"
+msgstr "Aucune décision pour l’instant"
+
+msgid "No downloadable version yet."
+msgstr "Aucune version téléchargeable pour l’instant."
+
+msgid "No entries yet"
+msgstr "Aucune entrée pour l’instant"
+
+msgid "No entries."
+msgstr "Aucune entrée."
+
+msgid "No favorites yet"
+msgstr "Aucun favori pour l’instant"
+
+msgid "No file has passed security checks."
+msgstr "Aucun fichier n’a passé les contrôles de sécurité."
+
+msgid "No file uploaded yet"
+msgstr "Aucun fichier envoyé pour l’instant"
+
+msgid "No invoice yet"
+msgstr "Aucune facture pour l’instant"
+
+msgid "No license available."
+msgstr "Aucune licence disponible."
+
+msgid "No messages here"
+msgstr "Aucun message ici"
+
+msgid "No notifications"
+msgstr "Aucune notification"
+
+msgid "No open session."
+msgstr "Aucune session ouverte."
+
+msgid "No orders"
+msgstr "Aucune commande"
+
+msgid "No orders yet"
+msgstr "Aucune commande pour l’instant"
+
+msgid "No plans yet."
+msgstr "Aucun forfait pour l’instant."
+
+msgid "No products match."
+msgstr "Aucun produit ne correspond."
+
+msgid "No products yet"
+msgstr "Aucun produit pour l’instant"
+
+msgid "No published products yet"
+msgstr "Aucun produit publié pour l’instant"
+
+msgid "No recipient matches this audience."
+msgstr "Aucun destinataire ne correspond à cette audience."
+
+msgid "No reports"
+msgstr "Aucun signalement"
+
+msgid "No resale of the item itself on any marketplace"
+msgstr "Aucune revente de l’élément lui-même sur une place de marché"
+
+msgid "No resale or redistribution"
+msgstr "Aucune revente ni redistribution"
+
+msgid "No resale or redistribution of the source"
+msgstr "Aucune revente ni redistribution du code source"
+
+msgid "No reviews yet"
+msgstr "Aucun avis pour l’instant"
+
+msgid "No sales yet"
+msgstr "Aucune vente pour l’instant"
+
+msgid "No sellers with published products yet"
+msgstr "Aucun vendeur avec des produits publiés pour l’instant"
+
+msgid "No sign-ins match."
+msgstr "Aucune connexion ne correspond."
+
+msgid "No sign-ins recorded."
+msgstr "Aucune connexion enregistrée."
+
+msgid "No tracked session"
+msgstr "Aucune session suivie"
+
+msgid "No use in projects that generate revenue"
+msgstr "Aucune utilisation dans des projets générant des revenus"
+
+msgid "No users match."
+msgstr "Aucun utilisateur ne correspond."
+
+msgid "No version published yet."
+msgstr "Aucune version publiée pour l’instant."
+
+msgid "No. Payments are processed by a certified payment provider."
+msgstr "Non. Les paiements sont traités par un prestataire de paiement certifié."
+
+msgid "Not configured"
+msgstr "Non configuré"
+
+msgid "Not started"
+msgstr "Non commencé"
+
+msgid "Not verified"
+msgstr "Non vérifié"
+
+msgid "Nothing here yet"
+msgstr "Rien ici pour l’instant"
+
+msgid "Nothing to review"
+msgstr "Rien à examiner"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "Offline mode works for static pages only."
+msgstr "Le mode hors ligne ne fonctionne que pour les pages statiques."
+
+msgid "On"
+msgstr "Activé"
+
+msgid "One commercial or client project."
+msgstr "Un projet commercial ou client."
+
+msgid "One person, non-commercial projects."
+msgstr "Une personne, projets non commerciaux."
+
+msgid "One user (by email)"
+msgstr "Un utilisateur (par e-mail)"
+
+msgid "One-line summary"
+msgstr "Résumé en une ligne"
+
+msgid "Only paid orders can be refunded."
+msgstr "Seules les commandes payées peuvent être remboursées."
+
+msgid "Only pending products can be approved."
+msgstr "Seuls les produits en attente peuvent être approuvés."
+
+msgid "Only pending products can be rejected."
+msgstr "Seuls les produits en attente peuvent être refusés."
+
+msgid "Only published products can be suspended."
+msgstr "Seuls les produits publiés peuvent être suspendus."
+
+msgid "Only suspended products can be reinstated."
+msgstr "Seuls les produits suspendus peuvent être rétablis."
+
+msgid "Only this account (with a confirmed email) can open this console."
+msgstr "Seul ce compte (avec un e-mail confirmé) peut ouvrir cette console."
+
+msgid "Only verified buyers can review."
+msgstr "Seuls les acheteurs vérifiés peuvent donner leur avis."
+
+msgid "Open a free shop"
+msgstr "Ouvrir une boutique gratuite"
+
+msgid "Open a free shop in under two minutes."
+msgstr "Ouvrez une boutique gratuite en moins de deux minutes."
+
+msgid "Open a shop and publish your first product."
+msgstr "Ouvrez une boutique et publiez votre premier produit."
+
+msgid "Open a shop and publish."
+msgstr "Ouvrez une boutique et publiez."
+
+msgid "Open moderation queue"
+msgstr "Ouvrir la file de modération"
+
+msgid "Open my library"
+msgstr "Ouvrir ma bibliothèque"
+
+msgid "Open public preview"
+msgstr "Ouvrir l’aperçu public"
+
+msgid "Open reports"
+msgstr "Signalements ouverts"
+
+msgid "Open sessions"
+msgstr "Sessions ouvertes"
+
+msgid "Open source"
+msgstr "Open source"
+
+msgid "Open source license"
+msgstr "Licence open source"
+
+msgid "Open source products are free. Choose the license that applies to your code."
+msgstr "Les produits open source sont gratuits. Choisissez la licence qui s’applique à votre code."
+
+msgid "Open the browser menu and choose “Install app” or “Add to Home screen”."
+msgstr "Ouvrez le menu du navigateur et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil »."
+
+msgid "Open the full audit log"
+msgstr "Ouvrir le journal d’audit complet"
+
+msgid "Open your shop and put your digital products in front of a worldwide audience."
+msgstr "Ouvrez votre boutique et présentez vos produits numériques à un public mondial."
+
+msgid "Open your shop and start selling."
+msgstr "Ouvrez votre boutique et commencez à vendre."
+
+msgid "Order %(n)s confirmed"
+msgstr "Commande %(n)s confirmée"
+
+msgid "Order %(n)s refunded"
+msgstr "Commande %(n)s remboursée"
+
+msgid "Order number or email"
+msgstr "Numéro de commande ou e-mail"
+
+msgid "Order refunded."
+msgstr "Commande remboursée."
+
+msgid "Orders"
+msgstr "Commandes"
+
+msgid "Orders and receipts"
+msgstr "Commandes et reçus"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Paid checkout runs through a certified payment provider."
+msgstr "Le paiement passe par un prestataire certifié."
+
+msgid "Paid orders"
+msgstr "Commandes payées"
+
+msgid "Paid products start at $1.00."
+msgstr "Les produits payants commencent à 1,00 $."
+
+msgid "Paid subscription billing is not available yet. The Starter plan is active; paid plans can be requested by contacting us."
+msgstr "La facturation des abonnements payants n’est pas encore disponible. Le forfait Starter est actif ; les forfaits payants peuvent être demandés en nous contactant."
+
+msgid "Pay securely or get it free"
+msgstr "Payez en sécurité ou obtenez-le gratuitement"
+
+msgid "Payment not confirmed yet. If you just paid, this page updates once the payment provider confirms it."
+msgstr "Paiement pas encore confirmé. Si vous venez de payer, cette page se met à jour dès que le prestataire le confirme."
+
+msgid "Payments"
+msgstr "Paiements"
+
+msgid "Payout"
+msgstr "Retrait"
+
+msgid "Payout updated."
+msgstr "Retrait mis à jour."
+
+msgid "Payouts are locked until your identity is verified (KYC) by the payment provider."
+msgstr "Les retraits sont bloqués tant que votre identité n’est pas vérifiée (KYC) par le prestataire de paiement."
+
+msgid "Payouts to process"
+msgstr "Retraits à traiter"
+
+msgid "Personal"
+msgstr "Personnelle"
+
+msgid "Personal information"
+msgstr "Informations personnelles"
+
+msgid "Personal license (USD, 0 = free)"
+msgstr "Licence personnelle (USD, 0 = gratuit)"
+
+msgid "Personal, commercial, extended."
+msgstr "Personnelle, commerciale, étendue."
+
+msgid "Pick a product and license"
+msgstr "Choisissez un produit et une licence"
+
+msgid "Picked for you"
+msgstr "Sélectionnés pour vous"
+
+msgid "Plan"
+msgstr "Forfait"
+
+msgid "Plan %(p)s · %(c)s%% commission"
+msgstr "Forfait %(p)s · commission %(c)s%%"
+
+msgid "Plan saved. The pricing page is updated."
+msgstr "Forfait enregistré. La page des tarifs est à jour."
+
+msgid "Plans are not configured yet."
+msgstr "Les forfaits ne sont pas encore configurés."
+
+msgid "Platform"
+msgstr "Plateforme"
+
+msgid "Platform commission"
+msgstr "Commission de la plateforme"
+
+msgid "Platform commissions (net)"
+msgstr "Commissions de la plateforme (nettes)"
+
+msgid "Please choose a rating."
+msgstr "Veuillez choisir une note."
+
+msgid "Please fix the issues below before publishing."
+msgstr "Corrigez les problèmes ci-dessous avant de publier."
+
+msgid "Plugins & extensions"
+msgstr "Extensions et modules"
+
+msgid "Pre-submission checks"
+msgstr "Contrôles avant publication"
+
+msgid "Preferences"
+msgstr "Préférences"
+
+msgid "Preview page"
+msgstr "Aperçu de la page"
+
+msgid "Preview — this product is %(s)s and not visible to the public."
+msgstr "Aperçu : ce produit est « %(s)s » et n’est pas visible du public."
+
+msgid "Price and license"
+msgstr "Prix et licence"
+
+msgid "Pricing saved."
+msgstr "Tarification enregistrée."
+
+msgid "Print invoice"
+msgstr "Imprimer la facture"
+
+msgid "Priority support (per conditions)"
+msgstr "Support prioritaire (selon conditions)"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Product"
+msgstr "Produit"
+
+msgid "Product archived. Existing buyers keep their access."
+msgstr "Produit archivé. Les acheteurs existants gardent leur accès."
+
+msgid "Product images"
+msgstr "Images du produit"
+
+msgid "Product logo (square JPG, PNG or WebP)"
+msgstr "Logo du produit (JPG, PNG ou WebP carré)"
+
+msgid "Product name"
+msgstr "Nom du produit"
+
+msgid "Product reinstated."
+msgstr "Produit rétabli."
+
+msgid "Product sections"
+msgstr "Sections du produit"
+
+msgid "Product suspended."
+msgstr "Produit suspendu."
+
+msgid "Product website"
+msgstr "Site du produit"
+
+msgid "Product website (optional)"
+msgstr "Site du produit (facultatif)"
+
+msgid "Products by status"
+msgstr "Produits par statut"
+
+msgid "Products sold or distributed to many end users."
+msgstr "Produits vendus ou distribués à de nombreux utilisateurs finaux."
+
+msgid "Products waiting for review"
+msgstr "Produits en attente d’examen"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile saved."
+msgstr "Profil enregistré."
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Promotion tools"
+msgstr "Outils de promotion"
+
+msgid "Prompts & workflows"
+msgstr "Prompts et flux de travail"
+
+msgid "Provider"
+msgstr "Prestataire"
+
+msgid "Public API"
+msgstr "API publique"
+
+msgid "Public images storage"
+msgstr "Stockage des images publiques"
+
+msgid "Public profile"
+msgstr "Profil public"
+
+msgid "Public shop"
+msgstr "Boutique publique"
+
+msgid "Publish"
+msgstr "Publier"
+
+msgid "Publish after moderation"
+msgstr "Publication après modération"
+
+msgid "Publish now"
+msgstr "Publier maintenant"
+
+msgid "Publish review"
+msgstr "Publier l’avis"
+
+msgid "Publishing workflow and payouts."
+msgstr "Parcours de publication et retraits."
+
+msgid "Purchase"
+msgstr "Achat"
+
+msgid "Python"
+msgstr "Python"
+
+msgid "Quality first"
+msgstr "La qualité d’abord"
+
+msgid "Quality resources at no cost"
+msgstr "Des ressources de qualité sans frais"
+
+msgid "Questions, partnerships, or a problem with an order? Send us a message."
+msgstr "Une question, un partenariat ou un problème avec une commande ? Envoyez-nous un message."
+
+msgid "Quick answers to the most common questions."
+msgstr "Réponses rapides aux questions les plus fréquentes."
+
+msgid "Quick answers."
+msgstr "Réponses rapides."
+
+msgid "Rating"
+msgstr "Note"
+
+msgid "React"
+msgstr "React"
+
+msgid "Reactivate account"
+msgstr "Réactiver le compte"
+
+msgid "Read-only products API at /api/v1/products/."
+msgstr "API des produits en lecture seule sur /api/v1/products/."
+
+msgid "Read-only status of the platform configuration. Secret values are never shown."
+msgstr "État de la configuration de la plateforme, en lecture seule. Les valeurs secrètes ne sont jamais affichées."
+
+msgid "Reason (kept in the audit log)"
+msgstr "Motif (conservé dans le journal d’audit)"
+
+msgid "Reason (required to reject or suspend)"
+msgstr "Motif (obligatoire pour refuser ou suspendre)"
+
+msgid "Reason for suspending this product?"
+msgstr "Motif de la suspension de ce produit ?"
+
+msgid "Receive all future updates of the product"
+msgstr "Recevez toutes les futures mises à jour du produit"
+
+msgid "Recent activity"
+msgstr "Activité récente"
+
+msgid "Recent purchases"
+msgstr "Achats récents"
+
+msgid "Recent sign-in activity"
+msgstr "Connexions récentes"
+
+msgid "Recent sign-ins"
+msgstr "Connexions récentes"
+
+msgid "Recently sent"
+msgstr "Envoyées récemment"
+
+msgid "Reconnect to continue browsing the marketplace."
+msgstr "Reconnectez-vous pour continuer à parcourir la place de marché."
+
+msgid "Redis / background tasks"
+msgstr "Redis / tâches en arrière-plan"
+
+msgid "Reduced commission"
+msgstr "Commission réduite"
+
+msgid "Refund (platform)"
+msgstr "Remboursement (plateforme)"
+
+msgid "Refund (seller)"
+msgstr "Remboursement (vendeur)"
+
+msgid "Refund this order?"
+msgstr "Rembourser cette commande ?"
+
+msgid "Refunded"
+msgstr "Remboursé"
+
+msgid "Reinstated"
+msgstr "Rétabli"
+
+msgid "Remove filter"
+msgstr "Retirer le filtre"
+
+msgid "Removed from favorites"
+msgstr "Retiré des favoris"
+
+msgid "Reply by email"
+msgstr "Répondre par e-mail"
+
+msgid "Repository"
+msgstr "Dépôt"
+
+msgid "Republish"
+msgstr "Republier"
+
+msgid "Request a new confirmation email from the login page."
+msgstr "Demandez un nouvel e-mail de confirmation depuis la page de connexion."
+
+msgid "Request a new link"
+msgstr "Demander un nouveau lien"
+
+msgid "Request account deletion"
+msgstr "Demander la suppression du compte"
+
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "Reset password"
+msgstr "Réinitialiser le mot de passe"
+
+msgid "Resources"
+msgstr "Ressources"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Results for “%(q)s”"
+msgstr "Résultats pour « %(q)s »"
+
+msgid "Revenue"
+msgstr "Revenus"
+
+msgid "Review and publish"
+msgstr "Vérification et publication"
+
+msgid "Revoked"
+msgstr "Révoquée"
+
+msgid "SDKs & libraries"
+msgstr "SDK et bibliothèques"
+
+msgid "Safety"
+msgstr "Sécurité"
+
+msgid "Sale earning"
+msgstr "Gain de vente"
+
+msgid "Sales, last 14 days"
+msgstr "Ventes des 14 derniers jours"
+
+msgid "Save cover"
+msgstr "Enregistrer la couverture"
+
+msgid "Save plan"
+msgstr "Enregistrer le forfait"
+
+msgid "Save preferences"
+msgstr "Enregistrer les préférences"
+
+msgid "Save repository"
+msgstr "Enregistrer le dépôt"
+
+msgid "Scan error"
+msgstr "Erreur d’analyse"
+
+msgid "Scan to open on your phone"
+msgstr "Scannez pour ouvrir sur votre téléphone"
+
+msgid "Scripts"
+msgstr "Scripts"
+
+msgid "Search accounts, suspend or reactivate them, and close their sessions."
+msgstr "Recherchez des comptes, suspendez-les ou réactivez-les, et fermez leurs sessions."
+
+msgid "Search an order by number or buyer email, and refund a paid order."
+msgstr "Recherchez une commande par numéro ou e-mail de l’acheteur, et remboursez une commande payée."
+
+msgid "Search email or name"
+msgstr "Rechercher un e-mail ou un nom"
+
+msgid "Search messages"
+msgstr "Rechercher des messages"
+
+msgid "Search title, shop or slug"
+msgstr "Rechercher un titre, une boutique ou un identifiant"
+
+msgid "Secure file delivery with license keys"
+msgstr "Livraison sécurisée des fichiers avec clés de licence"
+
+msgid "Secure, signed downloads"
+msgstr "Téléchargements sécurisés et signés"
+
+msgid "Security check"
+msgstr "Contrôle de sécurité"
+
+msgid "See all"
+msgstr "Tout voir"
+
+msgid "See attempts"
+msgstr "Voir les tentatives"
+
+msgid "See seller pricing"
+msgstr "Voir les tarifs vendeur"
+
+msgid "See the Refund policy, then contact support with your order number."
+msgstr "Consultez la politique de remboursement, puis contactez le support avec votre numéro de commande."
+
+msgid "See the public pricing page"
+msgstr "Voir la page publique des tarifs"
+
+msgid "See what buyers see"
+msgstr "Voyez ce que voient les acheteurs"
+
+msgid "Self-service"
+msgstr "Libre-service"
+
+msgid "Seller guide"
+msgstr "Guide du vendeur"
+
+msgid "Seller pricing"
+msgstr "Tarifs vendeur"
+
+msgid "Sellers must upload these images again. Run: python manage.py check_media"
+msgstr "Les vendeurs doivent renvoyer ces images. Lancez : python manage.py check_media"
+
+msgid "Send a notification to users. It appears in their notification list; no email is sent."
+msgstr "Envoyez une notification aux utilisateurs. Elle apparaît dans leur liste de notifications ; aucun e-mail n’est envoyé."
+
+msgid "Send announcement"
+msgstr "Envoyer l’annonce"
+
+msgid "Send this announcement now?"
+msgstr "Envoyer cette annonce maintenant ?"
+
+msgid "Server disk"
+msgstr "Disque du serveur"
+
+msgid "Server time"
+msgstr "Heure du serveur"
+
+msgid "Services"
+msgstr "Services"
+
+msgid "Sessions and sign-ins"
+msgstr "Sessions et connexions"
+
+msgid "Set ADMIN_PANEL_PASSWORD_HASH (recommended) or ADMIN_PANEL_PASSWORD in the environment variables, then redeploy."
+msgstr "Définissez ADMIN_PANEL_PASSWORD_HASH (recommandé) ou ADMIN_PANEL_PASSWORD dans les variables d’environnement, puis redéployez."
+
+msgid "Set a price for the personal license."
+msgstr "Fixez un prix pour la licence personnelle."
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Shop name"
+msgstr "Nom de la boutique"
+
+msgid "Shop updated."
+msgstr "Boutique mise à jour."
+
+msgid "Shops"
+msgstr "Boutiques"
+
+msgid "Sign up and confirm your email."
+msgstr "Inscrivez-vous et confirmez votre e-mail."
+
+msgid "Sign-in activity. Open a user to close their sessions or suspend the account."
+msgstr "Activité de connexion. Ouvrez un utilisateur pour fermer ses sessions ou suspendre le compte."
+
+msgid "Sign-in history"
+msgstr "Historique des connexions"
+
+msgid "Site URL"
+msgstr "Adresse du site"
+
+msgid "Skipped (no antivirus configured)"
+msgstr "Ignorée (aucun antivirus configuré)"
+
+msgid "Social networks"
+msgstr "Réseaux sociaux"
+
+msgid "Something went wrong"
+msgstr "Une erreur s’est produite"
+
+msgid "Source code"
+msgstr "Code source"
+
+msgid "Source repository"
+msgstr "Dépôt du code source"
+
+msgid "Source repository URL (GitHub, GitLab…)"
+msgstr "Adresse du dépôt source (GitHub, GitLab…)"
+
+msgid "Standard commission"
+msgstr "Commission standard"
+
+msgid "Start exploring"
+msgstr "Commencer à explorer"
+
+msgid "Start selling"
+msgstr "Commencer à vendre"
+
+msgid "Starter"
+msgstr "Starter"
+
+msgid "Starter and Pro have no long-term commitment. Business plans are agreed individually."
+msgstr "Starter et Pro sont sans engagement de durée. Les forfaits Business sont convenus individuellement."
+
+msgid "Status and edits"
+msgstr "Statut et modifications"
+
+msgid "Step %(step_number)s of %(step_total)s"
+msgstr "Étape %(step_number)s sur %(step_total)s"
+
+msgid "Steps"
+msgstr "Étapes"
+
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Succeeded"
+msgstr "Réussi"
+
+msgid "Success"
+msgstr "Succès"
+
+msgid "Successful"
+msgstr "Réussi"
+
+msgid "Successful sign-ins, last 24 h"
+msgstr "Connexions réussies, dernières 24 h"
+
+msgid "Summary"
+msgstr "Récapitulatif"
+
+msgid "Suspend this account and close its sessions?"
+msgstr "Suspendre ce compte et fermer ses sessions ?"
+
+msgid "Suspended"
+msgstr "Suspendu"
+
+msgid "Suspended accounts"
+msgstr "Comptes suspendus"
+
+msgid "THE COMMUNITY"
+msgstr "LA COMMUNAUTÉ"
+
+msgid "Tagline"
+msgstr "Accroche"
+
+msgid "Take this product off the store? You can republish it later."
+msgstr "Retirer ce produit de la boutique ? Vous pourrez le republier plus tard."
+
+msgid "Target"
+msgstr "Cible"
+
+msgid "Team seats"
+msgstr "Comptes d’équipe"
+
+msgid "Templates & themes"
+msgstr "Modèles et thèmes"
+
+msgid "Thank you for your purchase. Your products are in your library."
+msgstr "Merci pour votre achat. Vos produits sont dans votre bibliothèque."
+
+msgid "Thank you. Our team will review your report."
+msgstr "Merci. Notre équipe examinera votre signalement."
+
+msgid "The ZIP archive is corrupted."
+msgstr "L’archive ZIP est corrompue."
+
+msgid "The administration is closed: no administrator password is configured on the server."
+msgstr "L’administration est fermée : aucun mot de passe administrateur n’est configuré sur le serveur."
+
+msgid "The archive contains a blocked file type: %(n)s"
+msgstr "L’archive contient un type de fichier interdit : %(n)s"
+
+msgid "The archive contains too many files."
+msgstr "L’archive contient trop de fichiers."
+
+msgid "The archive contains unsafe paths."
+msgstr "L’archive contient des chemins dangereux."
+
+msgid "The archive is too large once extracted."
+msgstr "L’archive est trop volumineuse une fois extraite."
+
+msgid "The cover image file is missing from storage (it was probably uploaded before permanent storage was enabled). Upload the cover again below."
+msgstr "Le fichier de l’image de couverture est absent du stockage (il a probablement été envoyé avant l’activation du stockage permanent). Envoyez à nouveau la couverture ci-dessous."
+
+msgid "The exact rights and restrictions are displayed on every product page before you buy. Always read them; they take precedence over this summary."
+msgstr "Les droits et restrictions exacts sont affichés sur chaque page produit avant l’achat. Lisez-les toujours ; ils priment sur ce résumé."
+
+msgid "The ledger is append-only: every sale, refund and payout is recorded as a separate entry."
+msgstr "Le registre est en ajout seul : chaque vente, remboursement et retrait est enregistré comme une entrée distincte."
+
+msgid "The marketplace is getting ready."
+msgstr "La place de marché se prépare."
+
+msgid "The page you are looking for does not exist."
+msgstr "La page que vous cherchez n’existe pas."
+
+msgid "The payment provider is not configured; refund it at the provider first."
+msgstr "Le prestataire de paiement n’est pas configuré ; remboursez d’abord chez le prestataire."
+
+msgid "The plans shown on the public pricing page. A commission change only affects future sales."
+msgstr "Les forfaits affichés sur la page publique des tarifs. Un changement de commission ne concerne que les ventes futures."
+
+msgid "The refund failed. Check the provider dashboard."
+msgstr "Le remboursement a échoué. Vérifiez le tableau de bord du prestataire."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "This code is already used."
+msgstr "Ce code est déjà utilisé."
+
+msgid "This device"
+msgstr "Cet appareil"
+
+msgid "This file is not a valid PDF."
+msgstr "Ce fichier n’est pas un PDF valide."
+
+msgid "This file is not a valid ZIP archive."
+msgstr "Ce fichier n’est pas une archive ZIP valide."
+
+msgid "This is your own account: it cannot be suspended."
+msgstr "Il s’agit de votre propre compte : il ne peut pas être suspendu."
+
+msgid "This license is not offered for this product."
+msgstr "Cette licence n’est pas proposée pour ce produit."
+
+msgid "This product is live. Your changes are visible to buyers as soon as you save."
+msgstr "Ce produit est en ligne. Vos modifications sont visibles des acheteurs dès l’enregistrement."
+
+msgid "This product is not available."
+msgstr "Ce produit n’est pas disponible."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "To change these values, edit the environment variables of the service (Render → Environment) and redeploy."
+msgstr "Pour modifier ces valeurs, changez les variables d’environnement du service (Render → Environment) et redéployez."
+
+msgid "To delete your account and personal data, send us a request from the contact page. Invoices we are legally required to keep are retained."
+msgstr "Pour supprimer votre compte et vos données personnelles, envoyez-nous une demande depuis la page de contact. Les factures que la loi nous oblige à conserver sont gardées."
+
+msgid "To handle"
+msgstr "À traiter"
+
+msgid "Today"
+msgstr "Aujourd’hui"
+
+msgid "Too many failed attempts."
+msgstr "Trop de tentatives échouées."
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total spent"
+msgstr "Total dépensé"
+
+msgid "Track sales in your ledger; payouts follow identity verification."
+msgstr "Suivez vos ventes dans votre registre ; les retraits suivent la vérification d’identité."
+
+msgid "Tracked sessions"
+msgstr "Sessions suivies"
+
+msgid "Transparency"
+msgstr "Transparence"
+
+msgid "Transparent ledger of sales and commissions"
+msgstr "Registre transparent des ventes et des commissions"
+
+msgid "Two-factor authentication (TOTP) is planned but not yet available."
+msgstr "L’authentification à deux facteurs (TOTP) est prévue mais pas encore disponible."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "UI components"
+msgstr "Composants d’interface"
+
+msgid "Understand your rights."
+msgstr "Comprenez vos droits."
+
+msgid "Unlock admin panel"
+msgstr "Déverrouiller le panneau d’administration"
+
+msgid "Unread messages"
+msgstr "Messages non lus"
+
+msgid "Unsupported file type. Allowed: %(ext)s"
+msgstr "Type de fichier non pris en charge. Autorisés : %(ext)s"
+
+msgid "Update password"
+msgstr "Mettre à jour le mot de passe"
+
+msgid "Upload"
+msgstr "Envoyer"
+
+msgid "Upload a cover image."
+msgstr "Envoyez une image de couverture."
+
+msgid "Upload a file that passed the security checks."
+msgstr "Envoyez un fichier ayant passé les contrôles de sécurité."
+
+msgid "Upload logo"
+msgstr "Envoyer le logo"
+
+msgid "Use a 2-letter country code."
+msgstr "Utilisez un code pays de 2 lettres."
+
+msgid "Use a path of this site that starts with a single “/”."
+msgstr "Utilisez un chemin de ce site commençant par un seul « / »."
+
+msgid "Use in a product distributed or sold to multiple end users"
+msgstr "Utilisation dans un produit distribué ou vendu à de nombreux utilisateurs finaux"
+
+msgid "Use in one commercial project or client project"
+msgstr "Utilisation dans un projet commercial ou un projet client"
+
+msgid "Use in one personal, non-commercial project"
+msgstr "Utilisation dans un projet personnel non commercial"
+
+msgid "Use the button below to choose a new password. If you did not ask for this, ignore this email."
+msgstr "Utilisez le bouton ci-dessous pour choisir un nouveau mot de passe. Si vous n’avez rien demandé, ignorez cet e-mail."
+
+msgid "User"
+msgstr "Utilisateur"
+
+msgid "User email"
+msgstr "E-mail de l’utilisateur"
+
+msgid "Verification requested. Our team will review your shop."
+msgstr "Vérification demandée. Notre équipe examinera votre boutique."
+
+msgid "Verified"
+msgstr "Vérifié"
+
+msgid "Verified-buyer reviews"
+msgstr "Avis d’acheteurs vérifiés"
+
+msgid "Verified-purchase reviews"
+msgstr "Avis d’achats vérifiés"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Video URL"
+msgstr "Adresse de la vidéo"
+
+msgid "View notifications"
+msgstr "Voir les notifications"
+
+msgid "View profile"
+msgstr "Voir le profil"
+
+msgid "View public page"
+msgstr "Voir la page publique"
+
+msgid "Visible"
+msgstr "Visible"
+
+msgid "Visible on the pricing page"
+msgstr "Visible sur la page des tarifs"
+
+msgid "Vue"
+msgstr "Vue"
+
+msgid "Watch the video"
+msgstr "Voir la vidéo"
+
+msgid "We keep a percentage of each sale, which depends on your plan. The rest is credited to your balance in an immutable ledger."
+msgstr "Nous gardons un pourcentage de chaque vente, qui dépend de votre forfait. Le reste est crédité sur votre solde dans un registre immuable."
+
+msgid "We reply by email."
+msgstr "Nous répondons par e-mail."
+
+msgid "We sent a confirmation link to %(email)s. It is valid for 48 hours."
+msgstr "Nous avons envoyé un lien de confirmation à %(email)s. Il est valable 48 heures."
+
+msgid "Web apps"
+msgstr "Applications web"
+
+msgid "Website templates"
+msgstr "Modèles de sites web"
+
+msgid "What changed?"
+msgstr "Qu’est-ce qui a changé ?"
+
+msgid "What needs your attention, and how the marketplace is doing."
+msgstr "Ce qui requiert votre attention et la situation de la place de marché."
+
+msgid "What the community is downloading right now"
+msgstr "Ce que la communauté télécharge en ce moment"
+
+msgid "When can I withdraw my earnings?"
+msgstr "Quand puis-je retirer mes gains ?"
+
+msgid "When do sellers get paid?"
+msgstr "Quand les vendeurs sont-ils payés ?"
+
+msgid "Where are my purchases?"
+msgstr "Où sont mes achats ?"
+
+msgid "Which languages are supported?"
+msgstr "Quelles langues sont prises en charge ?"
+
+msgid "Write a description of at least 50 characters."
+msgstr "Rédigez une description d’au moins 50 caractères."
+
+msgid "Write a review"
+msgstr "Écrire un avis"
+
+msgid "Yearly price"
+msgstr "Prix annuel"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "Yes, with the Commercial license. Check the rights on the product page."
+msgstr "Oui, avec la licence commerciale. Vérifiez les droits sur la page du produit."
+
+msgid "Yes. You can downgrade at any time; your published products stay online."
+msgstr "Oui. Vous pouvez rétrograder à tout moment ; vos produits publiés restent en ligne."
+
+msgid "Yes. Your license gives permanent access to all published versions of the product."
+msgstr "Oui. Votre licence donne un accès permanent à toutes les versions publiées du produit."
+
+msgid "You already own this product. Find it in your library."
+msgstr "Vous possédez déjà ce produit. Retrouvez-le dans votre bibliothèque."
+
+msgid "You already reviewed this product."
+msgstr "Vous avez déjà donné votre avis sur ce produit."
+
+msgid "You cannot buy your own product."
+msgstr "Vous ne pouvez pas acheter votre propre produit."
+
+msgid "You cannot suspend your own account."
+msgstr "Vous ne pouvez pas suspendre votre propre compte."
+
+msgid "You do not have permission to view this page."
+msgstr "Vous n’avez pas l’autorisation de voir cette page."
+
+msgid "You have not reviewed any product yet"
+msgstr "Vous n’avez encore évalué aucun produit"
+
+msgid "You keep your buyer account. The Starter plan is free."
+msgstr "Vous gardez votre compte acheteur. Le forfait Starter est gratuit."
+
+msgid "You save %(s)s per year"
+msgstr "Vous économisez %(s)s par an"
+
+msgid "Your INDPNS Market order %(n)s"
+msgstr "Votre commande INDPNS Market %(n)s"
+
+msgid "Your library is empty"
+msgstr "Votre bibliothèque est vide"
+
+msgid "Your own shop page"
+msgstr "Votre propre page de boutique"
+
+msgid "Your product goes on sale as soon as you publish it. You can edit or delete it at any time."
+msgstr "Votre produit est mis en vente dès sa publication. Vous pouvez le modifier ou le supprimer à tout moment."
+
+msgid "Your product goes on sale immediately. No review and no identity check are needed to start selling."
+msgstr "Votre produit est mis en vente immédiatement. Aucune validation ni vérification d’identité n’est nécessaire pour commencer à vendre."
+
+msgid "Your product is live again."
+msgstr "Votre produit est de nouveau en ligne."
+
+msgid "Your product is live. Buyers can purchase it now."
+msgstr "Votre produit est en ligne. Les acheteurs peuvent l’acheter dès maintenant."
+
+msgid "Your product “%(t)s”: %(s)s"
+msgstr "Votre produit « %(t)s » : %(s)s"
+
+msgid "Your purchases and downloads are never cached on the device."
+msgstr "Vos achats et téléchargements ne sont jamais mis en cache sur l’appareil."
+
+msgid "Your purchases and free downloads will appear here."
+msgstr "Vos achats et téléchargements gratuits apparaîtront ici."
+
+msgid "Your purchases, downloads and licenses in one place."
+msgstr "Vos achats, téléchargements et licences au même endroit."
+
+msgid "Your review"
+msgstr "Votre avis"
+
+msgid "Your share"
+msgstr "Votre part"
+
+msgid "Your shop has been created. Complete your profile and publish your first product."
+msgstr "Votre boutique est créée. Complétez votre profil et publiez votre premier produit."
+
+msgid "Your shop is not active."
+msgstr "Votre boutique n’est pas active."
+
+msgid "commission per sale"
+msgstr "commission par vente"
+
+msgid "failed attempts"
+msgstr "tentatives échouées"
+
+msgid "or"
+msgstr "ou"
+
+msgid "orders"
+msgstr "commandes"
+
+msgid "recipients"
+msgstr "destinataires"
+
+msgid "this week"
+msgstr "cette semaine"
+
+msgid "“%(t)s” has already been purchased, so it cannot be erased. It was removed from the store (archived) and existing buyers keep their access."
+msgstr "« %(t)s » a déjà été acheté et ne peut donc pas être effacé. Il a été retiré de la boutique (archivé) et les acheteurs existants gardent leur accès."
+
+msgid "“%(t)s” was deleted."
+msgstr "« %(t)s » a été supprimé."
+
+msgid "%(n)s product, newest first"
+msgid_plural "%(n)s products, newest first"
+msgstr[0] "%(n)s produit, les plus récents d’abord"
+msgstr[1] "%(n)s produits, les plus récents d’abord"
+
+msgid "%(n)s sale"
+msgid_plural "%(n)s sales"
+msgstr[0] "%(n)s vente"
+msgstr[1] "%(n)s ventes"
+
+msgid "%(n)s product"
+msgid_plural "%(n)s products"
+msgstr[0] "%(n)s produit"
+msgstr[1] "%(n)s produits"

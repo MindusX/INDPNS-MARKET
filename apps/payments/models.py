@@ -1,10 +1,11 @@
 import uuid
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class PaymentTransaction(models.Model):
-    STATUS = [("pending", "Pending"), ("succeeded", "Succeeded"), ("failed", "Failed"), ("refunded", "Refunded")]
+    STATUS = [("pending", _("Pending")), ("succeeded", _("Succeeded")), ("failed", _("Failed")), ("refunded", _("Refunded"))]
     order = models.ForeignKey("orders.Order", on_delete=models.PROTECT, related_name="transactions")
     provider = models.CharField(max_length=20)
     provider_ref = models.CharField(max_length=120, blank=True, db_index=True)

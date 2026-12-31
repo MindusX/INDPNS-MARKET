@@ -26,7 +26,7 @@
           <li><a href="{% url 'products:popular' %}">{% trans "Popular" %}</a></li><li><a href="{% url 'products:new' %}">{% trans "New releases" %}</a></li>
           <li><a href="{% url 'products:free' %}">{% trans "Free products" %}</a></li><li><a href="{% url 'sellers:list' %}">{% trans "Sellers" %}</a></li></ul></details>
         <details class="fcol" open><summary>{% trans "Categories" %} {% icon "chevron" 16 %}</summary><ul>
-          {% for c in NAV_CATEGORIES|slice:":6" %}<li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>{% empty %}<li><a href="{% url 'products:explore' %}">{% trans "All products" %}</a></li>{% endfor %}</ul></details>
+          {% for c in NAV_CATEGORIES|slice:":6" %}<li><a href="{{ c.get_absolute_url }}">{{ c.name|tr }}</a></li>{% empty %}<li><a href="{% url 'products:explore' %}">{% trans "All products" %}</a></li>{% endfor %}</ul></details>
         <details class="fcol" open><summary>{% trans "Sell" %} {% icon "chevron" 16 %}</summary><ul>
           <li><a href="{% url 'core:how_to_sell' %}">{% trans "How to sell" %}</a></li><li><a href="{% url 'sellers:pricing' %}">{% trans "Pricing" %}</a></li>
           <li><a href="{% url 'core:affiliate' %}">{% trans "Affiliate program" %}</a></li><li><a href="{% url 'core:legal' 'seller-terms' %}">{% trans "Seller policy" %}</a></li>
@@ -48,7 +48,7 @@
     <div class="footer-bottom">
       <p>© <span data-year>{% now "Y" %}</span> INDPNS. {% trans "All rights reserved." %}</p>
       <div class="footer-controls">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="{% trans 'Toggle dark mode' %}">{% icon "moon" 18 %}</button>
+        <button class="icon-btn" type="button" data-theme-toggle{% if user.is_authenticated %} data-save-url="{% url 'dashboard:set_theme' %}"{% endif %} aria-label="{% trans 'Toggle dark mode' %}">{% icon "moon" 18 %}</button>
         <button class="btn btn-sm" type="button" data-totop>{% icon "chevron" 14 %} {% trans "Back to top" %}</button>
       </div>
     </div>

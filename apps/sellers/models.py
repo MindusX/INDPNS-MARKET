@@ -41,8 +41,8 @@ class SellerPlan(models.Model):
 
 
 class Shop(models.Model):
-    VERIFICATION = [("none", "Not verified"), ("pending", "Pending"), ("verified", "Verified"), ("rejected", "Rejected")]
-    KYC = [("none", "Not started"), ("pending", "Pending"), ("verified", "Verified"), ("rejected", "Rejected")]
+    VERIFICATION = [("none", _("Not verified")), ("pending", _("Pending")), ("verified", _("Verified")), ("rejected", _("Rejected"))]
+    KYC = [("none", _("Not started")), ("pending", _("Pending")), ("verified", _("Verified")), ("rejected", _("Rejected"))]
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shop")
     name = models.CharField(max_length=80)

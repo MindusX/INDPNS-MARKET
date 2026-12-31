@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Payout(models.Model):
-    STATUS = [("requested", "Requested"), ("approved", "Approved"), ("paid", "Paid"), ("rejected", "Rejected")]
+    STATUS = [("requested", _("Requested")), ("approved", _("Approved")), ("paid", _("Paid")), ("rejected", _("Rejected"))]
     shop = models.ForeignKey("sellers.Shop", on_delete=models.PROTECT, related_name="payouts")
     amount = models.DecimalField(max_digits=12, decimal_places=2)
     currency = models.CharField(max_length=3, default="USD")

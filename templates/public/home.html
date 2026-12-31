@@ -15,7 +15,7 @@
   {# ===== Pastilles de catégories (défilement horizontal) ===== #}
   {% if chips %}
   <nav class="tchips" aria-label="{% trans 'Browse by category' %}">
-    {% for c in chips %}<a class="tchip" href="{{ c.get_absolute_url }}"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i>{{ c.name }}</a>{% endfor %}
+    {% for c in chips %}<a class="tchip" href="{{ c.get_absolute_url }}"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i>{{ c.name|tr }}</a>{% endfor %}
   </nav>
   {% endif %}
 

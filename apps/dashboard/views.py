@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -7,7 +8,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Sum
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -16,6 +17,7 @@ from apps.accounts.models import LoginEvent, UserSession
 from apps.commissions.models import LedgerEntry
 from apps.commissions.services import seller_available, seller_balance
 from apps.core.permissions import seller_required
+from apps.core.utils import set_language_cookie
 from apps.core.storage import missing_media_names
 from apps.core.ratelimit import ratelimit
 from apps.core.services import audit
@@ -24,11 +26,12 @@ from apps.notifications.models import Notification
 from apps.orders.models import Order, OrderItem
 from apps.payouts.models import Payout
 from apps.payouts.services import PayoutError, request_payout
-from apps.products.forms import (DescriptionForm, GalleryForm, InfoForm, MediaForm, PricingForm,
-                                 TechForm, VersionForm)
+from apps.licenses.models import ProductLicensePrice
+from apps.products.forms import (DescriptionForm, GalleryForm, MediaForm, OpenSourceForm, PricingForm, ProjectForm,
+                                 RepositoryForm, VersionForm)
 from apps.products.models import Favorite, Product, ProductImage
-from apps.products.services import (ProductHasSales, add_version, delete_product, publish_product,
-                                    submission_problems)
+from apps.products.services import (ProductHasSales, add_version, delete_product, first_incomplete_step, publish_product,
+                                    set_open_source_price, step_complete, submission_problems)
 from apps.reviews.models import Review
 from apps.sellers.forms import ShopForm, ShopLogoForm
 
@@ -52,7 +55,7 @@ def home(request):
 @require_POST
 def set_theme(request):
     t = request.POST.get("theme")
-    if t in ("light", "dark"):
+    if t in ("light", "dark", "system"):
         request.user.theme = t
         request.user.save(update_fields=["theme"])
     return JsonResponse({"ok": True})
@@ -118,6 +121,43 @@ def buyer_security(request):
         events=LoginEvent.objects.filter(user=u)[:15]))
 
 
+@login_required
+@ratelimit("settings", limit=30, window=600)
+def user_settings(request):
+    """Page Paramètres (même organisation que Mindus Forge) : une section, un formulaire."""
+    u = request.user
+    if request.method == "POST":
+        action = request.POST.get("action")
+        response = redirect("dashboard:settings")
+        if action == "identity":
+            name = " ".join(request.POST.get("display_name", "").split())[:80]
+            if len(name) < 2:
+                messages.error(request, _("Please enter at least 2 characters."))
+                return response
+            u.display_name = name
+            u.save(update_fields=["display_name"])
+        elif action == "preferences":
+            theme, lang = request.POST.get("theme"), request.POST.get("language")
+            if theme in dict(u.THEME_CHOICES):
+                u.theme = theme
+            if lang in dict(settings.LANGUAGES):
+                u.preferred_language = lang
+                set_language_cookie(response, lang)
+                translation.activate(lang)          # le message de confirmation sort dans la nouvelle langue
+            u.save(update_fields=["theme", "preferred_language"])
+        elif action == "notifications":
+            u.marketing_consent = request.POST.get("marketing_consent") == "on"
+            u.save(update_fields=["marketing_consent"])
+        else:
+            return response
+        audit(u, f"user.settings_{action}", u, request)
+        messages.success(request, _("Saved."))
+        return response
+    return render(request, "dashboard/buyer/settings.html", context(request, "buyer",
+        sessions=UserSession.objects.filter(user=u), current_key=request.session.session_key,
+        events=LoginEvent.objects.filter(user=u)[:5]))
+
+
 # Textes affichés par static/js/modules/profile.js (envoi des images, recadrage, cadrage de la couverture)
 def profile_js_texts():
     return {
@@ -180,70 +220,109 @@ def seller_products(request):
     return render(request, "dashboard/seller/products.html", context(request, "seller", page=page))
 
 
-STEPS = [("info", _("Basics")), ("description", _("Description")), ("tech", _("Tech & compatibility")),
-         ("media", _("Media")), ("files", _("Files")), ("pricing", _("Pricing & licenses")), ("review", _("Review & publish"))]
-STEP_FORMS = {"info": InfoForm, "description": DescriptionForm, "tech": TechForm, "media": MediaForm}
+STEPS = [("project", _("Project")), ("description", _("Description")), ("media", _("Media and files")),
+         ("pricing", _("Price and license")), ("review", _("Review and publish"))]
+STEP_ALIASES = {"info": "project", "tech": "description", "files": "media"}      # anciennes adresses conservées
 
 
-def _editable_steps(product):
-    """Le vendeur peut modifier toutes les étapes de son projet, quel que soit son statut."""
-    return {s for s, _l in STEPS}
+def _wizard_context(product, step):
+    """Étapes avec leur état : faite, courante, ou verrouillée (brouillon dont une étape précédente est incomplète)."""
+    items, open_so_far = [], True
+    draft = product is None or product.status in ("draft", "rejected")
+    for key, label in STEPS:
+        done = bool(product) and key != "review" and step_complete(product, key)
+        unlocked = not draft or (product is not None and open_so_far) or key == "project"
+        items.append({"key": key, "label": label, "done": done, "locked": not unlocked, "current": key == step})
+        open_so_far = open_so_far and done
+    keys = [k for k, _l in STEPS]
+    i = keys.index(step)
+    return {"wizard": items, "step_number": i + 1, "step_total": len(keys), "progress": int((i + 1) * 100 / len(keys)),
+            "prev_step": keys[i - 1] if i else None, "next_step": keys[i + 1] if i + 1 < len(keys) else None,
+            "step_done": bool(product) and step != "review" and step_complete(product, step)}
 
 
 @seller_required
 def product_new(request):
-    form = InfoForm(request.POST or None)
+    form = ProjectForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         from apps.core.utils import unique_slug
         p = form.save(commit=False)
         p.shop, p.slug = request.user.shop, unique_slug(Product, p.title, max_len=70)
         p.save()
         return redirect("dashboard:product_edit", pk=p.pk, step="description")
-    return render(request, "dashboard/seller/product_edit.html", context(request, "seller", form=form, product=None, step="info", steps=STEPS, editable=True))
+    return render(request, "dashboard/seller/product_edit.html",
+                  context(request, "seller", form=form, product=None, step="project", editable=True, **_wizard_context(None, "project")))
 
 
 @seller_required
-def product_edit(request, pk, step="info"):
+def product_edit(request, pk, step="project"):
     product = get_object_or_404(Product.objects.prefetch_related("versions", "images"), pk=pk, shop=request.user.shop)
+    step = STEP_ALIASES.get(step, step)
     keys = [s for s, _l in STEPS]
     if step not in keys:
         raise Http404
-    editable = step in _editable_steps(product)
-    form, extra = None, {}
-    if step in STEP_FORMS:
-        Form = STEP_FORMS[step]
-        if request.method == "POST" and editable and request.POST.get("action") != "gallery":
+    # pas de saut d'étape : un brouillon revient à la première étape incomplète
+    if product.status in ("draft", "rejected"):
+        first = first_incomplete_step(product)
+        if keys.index(step) > keys.index(first):
+            messages.warning(request, _("Complete this step before moving on."))
+            return redirect("dashboard:product_edit", pk=product.pk, step=first)
+    editable, form, extra = True, None, {}
+    action = request.POST.get("action", "")
+
+    def go(to, message=_("Saved.")):
+        messages.success(request, message)
+        return redirect("dashboard:product_edit", pk=product.pk, step=to)
+
+    if step in ("project", "description"):
+        Form = ProjectForm if step == "project" else DescriptionForm
+        if request.method == "POST":
             form = Form(request.POST, request.FILES, instance=product)
             if form.is_valid():
                 form.save()
-                messages.success(request, _("Saved."))
-                return redirect("dashboard:product_edit", pk=product.pk, step=keys[keys.index(step) + 1])
+                return go(keys[keys.index(step) + 1])
+            product.refresh_from_db()
         else:
             form = Form(instance=product)
-        if step == "media":
-            gform = GalleryForm(request.POST or None, request.FILES or None)
-            if request.method == "POST" and editable and request.POST.get("action") == "gallery" and gform.is_valid():
-                img = gform.save(commit=False)
-                img.product = product
-                img.save()
-                return redirect("dashboard:product_edit", pk=product.pk, step="media")
-            extra["gform"] = gform
-            names = ([product.cover.name] if product.cover else []) + [i.image.name for i in product.images.all()]
-            extra["missing_media"] = missing_media_names(names)      # fichiers perdus (ancien disque éphémère) : à renvoyer
-    elif step == "files":
-        form = VersionForm(request.POST or None, request.FILES or None)
-        if request.method == "POST" and editable and form.is_valid():
-            add_version(product, form.cleaned_data["file"], form.cleaned_data["version"], form.cleaned_data["changelog"])
-            messages.success(request, _("File uploaded. It is checked before it can be published."))
-            return redirect("dashboard:product_edit", pk=product.pk, step="files")
+    elif step == "media":
+        def bound(name):
+            return (request.POST, request.FILES) if request.method == "POST" and action == name else (None, None)
+        cover_form = MediaForm(*bound("cover"), instance=product)
+        gform = GalleryForm(*bound("gallery"))
+        vform = VersionForm(*bound("file"))
+        rform = RepositoryForm(*bound("repository"), instance=product)
+        if action == "cover" and cover_form.is_valid():
+            cover_form.save()
+            return go("media")
+        if action == "gallery" and gform.is_valid():
+            img = gform.save(commit=False)
+            img.product = product
+            img.save()
+            return go("media")
+        if action == "file" and vform.is_valid():
+            add_version(product, vform.cleaned_data["file"], vform.cleaned_data["version"], vform.cleaned_data["changelog"])
+            return go("media", _("File uploaded. It is checked before it can be published."))
+        if action == "repository" and rform.is_valid():
+            rform.save()
+            return go("media")
+        names = ([product.cover.name] if product.cover else []) + [i.image.name for i in product.images.all()]
+        extra.update(cover_form=cover_form, gform=gform, vform=vform, rform=rform,
+                     missing_media=missing_media_names(names))      # fichiers perdus (ancien disque éphémère) : à renvoyer
     elif step == "pricing":
-        form = PricingForm(request.POST or None, product=product)
-        if request.method == "POST" and editable and form.is_valid():
-            form.save()
-            messages.success(request, _("Pricing saved."))
-            return redirect("dashboard:product_edit", pk=product.pk, step="review")
+        if product.is_open_source:
+            form = OpenSourceForm(request.POST or None, instance=product)
+            if request.method == "POST" and form.is_valid():
+                form.save()
+                set_open_source_price(product)
+                return go("review")
+        else:
+            form = PricingForm(request.POST or None, product=product)
+            if request.method == "POST" and form.is_valid():
+                form.save()
+                return go("review", _("Pricing saved."))
     elif step == "review":
         extra["problems"] = submission_problems(product)
+        extra["prices"] = ProductLicensePrice.objects.filter(product=product).select_related("license_type")
         if request.method == "POST":
             if product.status not in ("draft", "rejected", "pending", "archived"):
                 raise PermissionDenied
@@ -255,8 +334,9 @@ def product_edit(request, pk, step="info"):
                 messages.success(request, _("Your product is live. Buyers can purchase it now."))
                 return redirect("dashboard:seller_products")
             extra["problems"] = problems
-    return render(request, "dashboard/seller/product_edit.html", context(request, "seller", product=product, step=step, steps=STEPS,
-                                                                           form=form, editable=editable, **extra))
+    return render(request, "dashboard/seller/product_edit.html",
+                  context(request, "seller", product=product, step=step, form=form, editable=editable,
+                          **_wizard_context(product, step), **extra))
 
 
 @seller_required
