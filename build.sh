@@ -11,5 +11,5 @@ python manage.py check --deploy --fail-level ERROR
 # Recommandé : générez-les en local (voir docs/DEPLOYMENT.md) et commitez-les.
 if [ "${BOOTSTRAP_MIGRATIONS:-0}" = "1" ] && [ -z "$(find apps -path '*/migrations/0001_*.py' | head -1)" ]; then
   echo ">> BOOTSTRAP_MIGRATIONS=1 : génération des migrations initiales (création de tables uniquement)"
-  python manage.py makemigrations accounts core catalog sellers licenses products orders payments commissions payouts reviews moderation notifications dashboard
+  python manage.py makemigrations accounts core catalog sellers licenses products orders payments commissions payouts reviews moderation notifications affiliates dashboard
 fi

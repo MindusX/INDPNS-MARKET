@@ -15,5 +15,5 @@
   <td><a class="btn btn-sm" href="{% url 'dashboard:admin_plan_edit' p.pk %}">{% trans "Edit" %}</a></td>
 </tr>{% empty %}<tr><td colspan="7" class="muted">{% trans "No plans yet." %}</td></tr>{% endfor %}
 </tbody></table></div>
-<p><a href="{% url 'sellers:pricing' %}">{% trans "See the public pricing page" %} ›</a></p>
+<p><a href="{% url 'sellers:pricing' %}">{% trans "See the public pricing page" %} {% lu "chevron-right" 14 %}</a></p>
 {% endblock %}

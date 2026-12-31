@@ -2,7 +2,7 @@
 {% load i18n core_tags %}
 {% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="crumbs"><a href="{% url 'core:home' %}">{% trans "Home" %}</a> › {% if category %}<a href="{% url 'products:explore' %}">{% trans "Discover" %}</a> › {{ category.name }}{% else %}{% trans "Discover" %}{% endif %}</div>
+<div class="crumbs"><a href="{% url 'core:home' %}">{% trans "Home" %}</a> {% lu "chevron-right" 14 %} {% if category %}<a href="{% url 'products:explore' %}">{% trans "Discover" %}</a> {% lu "chevron-right" 14 %} {{ category.name }}{% else %}{% trans "Discover" %}{% endif %}</div>
 <div class="explore-head"><div><h1>{% if q %}{% blocktrans %}Results for “{{ q }}”{% endblocktrans %}{% else %}{{ title }}{% endif %}</h1><p class="muted" style="margin:6px 0 0">{% blocktrans count n=total %}{{ n }} product{% plural %}{{ n }} products{% endblocktrans %}</p></div>
   <button class="btn filters-toggle" type="button" data-filters-toggle>{% icon "settings" 16 %} {% trans "Filters" %}</button></div>
 <div class="explore">
@@ -21,7 +21,7 @@
         <label class="opt"><input type="radio" name="license" value="" {% if not params.license %}checked{% endif %}> {% trans "Any" %}</label>
         {% for l in license_types %}<label class="opt"><input type="radio" name="license" value="{{ l.code }}" {% if params.license == l.code %}checked{% endif %}> {{ l.name }}</label>{% endfor %}</fieldset>
       <fieldset><legend>{% trans "Technology" %}</legend>{% for t in technologies %}<label class="opt"><input type="checkbox" name="tech" value="{{ t.slug }}" {% if t.slug in selected_techs %}checked{% endif %}> {{ t.name }}</label>{% endfor %}</fieldset>
-      <fieldset><legend>{% trans "Minimum rating" %}</legend><select class="input" name="rating"><option value="">{% trans "Any" %}</option>{% for r in "4321" %}<option value="{{ r }}" {% if params.rating == r %}selected{% endif %}>{{ r }}+ ★</option>{% endfor %}</select></fieldset>
+      <fieldset><legend>{% trans "Minimum rating" %}</legend><select class="input" name="rating"><option value="">{% trans "Any" %}</option>{% for r in "4321" %}<option value="{{ r }}" {% if params.rating == r %}selected{% endif %}>{{ r }}+ / 5</option>{% endfor %}</select></fieldset>
       <fieldset><legend>{% trans "Published" %}</legend><select class="input" name="since"><option value="">{% trans "Any time" %}</option><option value="7" {% if params.since == "7" %}selected{% endif %}>{% trans "Last 7 days" %}</option><option value="30" {% if params.since == "30" %}selected{% endif %}>{% trans "Last 30 days" %}</option><option value="365" {% if params.since == "365" %}selected{% endif %}>{% trans "Last year" %}</option></select></fieldset>
       <fieldset style="border:0"><legend>{% trans "Compatibility" %}</legend><input class="input" type="text" name="compat" value="{{ params.compat }}" placeholder="Django, React…"></fieldset>
       <input type="hidden" name="sort" value="{{ sort }}">
@@ -31,15 +31,15 @@
   </aside>
   <section>
     <div class="chips">
-      {% if q %}<span class="chip">“{{ q }}” <a href="?{% qs_replace q='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.category %}<span class="chip">{{ category.name|default:params.category }} <a href="?{% qs_replace category='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.price %}<span class="chip">{% if params.price == "free" %}{% trans "Free" %}{% else %}{% trans "Paid" %}{% endif %} <a href="?{% qs_replace price='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.license %}<span class="chip">{{ params.license|capfirst }} <a href="?{% qs_replace license='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.rating %}<span class="chip">{{ params.rating }}+ ★ <a href="?{% qs_replace rating='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.since %}<span class="chip">{% trans "Last" %} {{ params.since }}d <a href="?{% qs_replace since='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.compat %}<span class="chip">{{ params.compat }} <a href="?{% qs_replace compat='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if params.min or params.max %}<span class="chip">${{ params.min|default:"0" }} – {% if params.max %}${{ params.max }}{% else %}∞{% endif %} <a href="?{% qs_replace min='' max='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
-      {% if selected_techs %}<span class="chip">{% trans "Technologies" %}: {{ selected_techs|length }} <a href="?{% qs_replace tech='' page='' %}" aria-label="{% trans 'Remove filter' %}">×</a></span>{% endif %}
+      {% if q %}<span class="chip">“{{ q }}” <a href="?{% qs_replace q='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.category %}<span class="chip">{{ category.name|default:params.category }} <a href="?{% qs_replace category='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.price %}<span class="chip">{% if params.price == "free" %}{% trans "Free" %}{% else %}{% trans "Paid" %}{% endif %} <a href="?{% qs_replace price='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.license %}<span class="chip">{{ params.license|capfirst }} <a href="?{% qs_replace license='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.rating %}<span class="chip">{{ params.rating }}+ {% lu "star" 14 %} <a href="?{% qs_replace rating='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.since %}<span class="chip">{% trans "Last" %} {{ params.since }}d <a href="?{% qs_replace since='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.compat %}<span class="chip">{{ params.compat }} <a href="?{% qs_replace compat='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if params.min or params.max %}<span class="chip">${{ params.min|default:"0" }} – {% if params.max %}${{ params.max }}{% else %}∞{% endif %} <a href="?{% qs_replace min='' max='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
+      {% if selected_techs %}<span class="chip">{% trans "Technologies" %}: {{ selected_techs|length }} <a href="?{% qs_replace tech='' page='' %}" aria-label="{% trans 'Remove filter' %}">{% lu "x" 14 %}</a></span>{% endif %}
     </div>
     <div class="toolbar">
       <div class="view-toggle" role="group" aria-label="{% trans 'View' %}"><button type="button" data-view="grid" aria-pressed="true" aria-label="{% trans 'Grid view' %}">{% icon "dashboard" 16 %}</button><button type="button" data-view="list" aria-pressed="false" aria-label="{% trans 'List view' %}">{% icon "menu" 16 %}</button></div>

@@ -3,7 +3,7 @@
 {% block title %}{% trans "Identity check" %}{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/connect.css' %}">{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{% trans "Identity check" %} #{{ v.pk }}</h1><a class="btn" href="{% url 'dashboard:admin_kyc' %}">← {% trans "Back to the list" %}</a></div>
+<div class="page-head"><h1>{% trans "Identity check" %} #{{ v.pk }}</h1><a class="btn" href="{% url 'dashboard:admin_kyc' %}">{% lu "arrow-left" 14 %} {% trans "Back to the list" %}</a></div>
 
 <div class="cx-review">
   <section class="card cx-section"><h2>{{ v.full_name }}</h2>

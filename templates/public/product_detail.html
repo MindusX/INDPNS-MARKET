@@ -5,7 +5,7 @@
 {% block og_title %}{{ product.title }}{% endblock %}
 {% block content %}
 {% if product.status != "approved" %}<div class="notice">{% blocktrans with s=product.get_status_display %}Preview — this product is {{ s }} and not visible to the public.{% endblocktrans %}</div>{% endif %}
-<div class="crumbs"><a href="{% url 'products:explore' %}">{% trans "Marketplace" %}</a>{% if product.category %} › <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>{% endif %} › {{ product.title }}</div>
+<div class="crumbs"><a href="{% url 'products:explore' %}">{% trans "Marketplace" %}</a>{% if product.category %} {% lu "chevron-right" 14 %} <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>{% endif %} {% lu "chevron-right" 14 %} {{ product.title }}</div>
 <div class="product-layout">
   <div>
     <h1 style="margin-bottom:10px">{{ product.title }}</h1>
@@ -19,7 +19,7 @@
     {% if product.images.all %}<div class="thumbs">{% if product.cover %}<img data-gallery-thumb src="{{ product.cover.url }}" alt="">{% endif %}{% for i in product.images.all %}<img data-gallery-thumb src="{{ i.image.url }}" alt="{{ i.caption }}" loading="lazy">{% endfor %}</div>{% endif %}
     <nav class="tabs" aria-label="{% trans 'Product sections' %}"><a class="active" href="#description">{% trans "Description" %}</a><a href="#details">{% trans "Details" %}</a>{% if product.documentation %}<a href="#docs">{% trans "Documentation" %}</a>{% endif %}<a href="#changelog">{% trans "Updates" %}</a><a href="#reviews">{% trans "Reviews" %}</a></nav>
     <section id="description" class="pd-section prose"><h2>{% trans "Description" %}</h2>{{ product.description|linebreaks }}
-      <p>{% if product.demo_url %}<a class="btn" href="{{ product.demo_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Live demo" %} ↗</a> {% endif %}{% if product.video_url %}<a class="btn" href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Watch the video" %} ↗</a>{% endif %}</p></section>
+      <p>{% if product.demo_url %}<a class="btn" href="{{ product.demo_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Live demo" %} {% lu "external-link" %}</a> {% endif %}{% if product.video_url %}<a class="btn" href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Watch the video" %} {% lu "external-link" %}</a>{% endif %}</p></section>
     <section id="details" class="pd-section"><h2>{% trans "Details" %}</h2>
       <div class="kv"><table><tbody>
         {% if product.compatibility %}<tr><th>{% trans "Compatibility" %}</th><td>{{ product.compatibility }}</td></tr>{% endif %}
@@ -50,7 +50,7 @@
         {% for lp in prices %}
         <label class="license-opt"><div class="top"><span><input type="radio" name="license" value="{{ lp.license_type.code }}" {% if forloop.first %}checked{% endif %}> {{ lp.license_type.name }}</span><span class="price">{% if lp.price == 0 %}{% trans "Free" %}{% else %}{{ lp.price|money }}{% endif %}</span></div>
           <div class="muted" style="font-size:.84rem;margin-top:4px">{{ lp.license_type.summary }}</div>
-          <ul>{% for r in lp.license_type.rights %}<li>{{ r }}</li>{% endfor %}{% for r in lp.license_type.restrictions %}<li>✕ {{ r }}</li>{% endfor %}</ul></label>
+          <ul>{% for r in lp.license_type.rights %}<li>{{ r }}</li>{% endfor %}{% for r in lp.license_type.restrictions %}<li>{% lu "x" 14 %} {{ r }}</li>{% endfor %}</ul></label>
         {% empty %}<p class="muted">{% trans "No license available." %}</p>{% endfor %}
         {% if prices %}{% if product.is_free or PAYMENTS_ENABLED %}<button class="btn btn-primary btn-block btn-lg" type="submit">{% if product.is_free %}{% trans "Get for free" %}{% else %}{% trans "Buy now" %}{% endif %}</button>
         {% else %}<button class="btn btn-primary btn-block btn-lg" type="button" disabled>{% trans "Checkout unavailable" %}</button><p class="muted" style="font-size:.84rem;margin:8px 0 0">{% trans "Paid checkout is not enabled yet on this marketplace." %}</p>{% endif %}{% endif %}

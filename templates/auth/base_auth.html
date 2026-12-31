@@ -1,12 +1,14 @@
 {% load i18n static core_tags %}<!DOCTYPE html>
 {% get_current_language as LANG %}
-<html lang="{{ LANG }}" data-theme="light" class="no-js">
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}" data-theme="light" class="no-js">
 <head>
   {% include "components/head.html" %}
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/public.css' %}">
   <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'css/public_sidebar.css' %}">
   <link rel="stylesheet" href="{% static 'css/pro.css' %}">
+  <link rel="stylesheet" href="{% static 'css/forge.css' %}">
 </head>
 <body class="pro pro-auth">
 <div class="auth-split">
@@ -23,7 +25,7 @@
     {% include "auth/components/auth_footer.html" %}
   </div>
 </div>
-{% include "components/full_menu.html" %}
+{% include "components/public_sidebar.html" %}
 <script type="module" src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

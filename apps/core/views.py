@@ -16,6 +16,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from apps.affiliates.services import share as affiliate_share
 from apps.catalog.models import Category
 from apps.products.models import Favorite, Product
 from apps.sellers.models import Shop
@@ -73,7 +74,11 @@ def static_page(request, page):
     if page not in STATIC_PAGES:
         raise Http404
     try:
-        return render(request, f"public/pages/{page}.html", {"page_slug": page})
+        ctx = {"page_slug": page}
+        if page == "affiliate":
+            ctx.update(share=int(affiliate_share() * 100), cookie_days=settings.AFFILIATE_COOKIE_DAYS,
+                       hold_days=settings.PAYOUT_HOLD_DAYS, minimum=settings.MIN_PAYOUT_AMOUNT)
+        return render(request, f"public/pages/{page}.html", ctx)
     except TemplateDoesNotExist:
         raise Http404
 

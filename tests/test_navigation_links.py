@@ -1,5 +1,5 @@
-"""Liens de navigation : vérification d'identité et moyens de paiement visibles dans les DEUX barres latérales
-(barre de bureau + menu ☰ mobile), et plus d'icône clair/sombre dans les barres horizontales du haut."""
+"""Liens de navigation : vérification d'identité et moyens de paiement visibles dans la barre latérale UNIQUE
+(ordinateur et téléphone), et pas d'icône clair/sombre dans les barres horizontales du haut."""
 import re
 
 from django.test import TestCase
@@ -27,19 +27,18 @@ class SellerLinksTests(TestCase):
     def html(self, name):
         return self.client.get(reverse(name)).content.decode()
 
-    def test_both_links_in_desktop_sidebar_and_mobile_drawer(self):
+    def test_both_links_in_the_single_sidebar(self):
         html = self.html("dashboard:seller_home")
+        sidebar = segment(html, '<aside class="sidebar"', "</aside>")
         for url in (self.methods, self.verif):
-            self.assertGreaterEqual(html.count(f'href="{url}"'), 2, url)          # barre de bureau + menu ☰
-        self.assertIn('class="side-link', segment(html, '<aside class="sidebar"', "</aside>"))
-        self.assertIn(self.methods, segment(html, '<aside class="sidebar"', "</aside>"))
-        self.assertIn(self.verif, segment(html, 'id="app-sidebar"', "</aside>"))
-        self.assertIn(self.methods, segment(html, 'id="app-sidebar"', "</aside>"))
+            self.assertIn(f'href="{url}"', sidebar, url)
+        self.assertEqual(html.count('<aside class="sidebar"'), 1)                    # une seule barre latérale
+        self.assertNotIn('id="app-sidebar"', html)
 
     def test_seller_in_buyer_space_still_finds_the_links(self):
-        html = self.html("dashboard:buyer_home")
+        sidebar = segment(self.html("dashboard:buyer_home"), '<aside class="sidebar"', "</aside>")
         for url in (self.methods, self.verif):
-            self.assertGreaterEqual(html.count(f'href="{url}"'), 2, url)
+            self.assertIn(f'href="{url}"', sidebar, url)
 
     def test_buyer_without_shop_does_not_see_seller_links(self):
         buyer = self.client_class()
@@ -64,11 +63,11 @@ class AdminLinkTests(TestCase):
     def setUpTestData(cls):
         seed()
 
-    def test_admin_sees_identity_checks_in_both_sidebars(self):
+    def test_admin_sees_identity_checks_in_the_sidebar(self):
         self.client.force_login(make_owner())
         url = reverse("dashboard:admin_kyc")
         html = self.client.get(reverse("dashboard:admin_home")).content.decode()
-        self.assertGreaterEqual(html.count(f'href="{url}"'), 2)
+        self.assertIn(f'href="{url}"', segment(html, '<aside class="sidebar"', "</aside>"))
 
     def test_plain_buyer_never_sees_admin_link(self):
         self.client.force_login(make_user("buyer@example.com"))

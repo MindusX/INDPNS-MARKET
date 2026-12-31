@@ -6,7 +6,7 @@ export function initGallery() {
   let box = document.querySelector(".lightbox");
   if (!box) {
     box = document.createElement("div"); box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
-    box.innerHTML = '<button class="icon-btn btn" type="button" aria-label="Close">✕</button><img alt="">'; document.body.appendChild(box);
+    box.innerHTML = '<button class="icon-btn btn" type="button" aria-label="Close"><i data-lucide="x" class="lu lu-18" aria-hidden="true"></i></button><img alt="">'; document.body.appendChild(box);
     box.addEventListener("click", (e) => { if (e.target !== box.querySelector("img")) box.classList.remove("open"); });
   }
   main.parentElement.addEventListener("click", () => { box.querySelector("img").src = main.src; box.classList.add("open"); });

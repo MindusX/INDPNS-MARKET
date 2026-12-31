@@ -43,3 +43,15 @@ class StoredFile(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class TranslationCache(models.Model):
+    """Cache des traductions DeepL (même principe que Mindus Forge) : une phrase n'est traduite qu'une fois."""
+    lang = models.CharField(max_length=10, db_index=True)
+    source_hash = models.CharField(max_length=64)
+    source_text = models.TextField()
+    translated_text = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["lang", "source_hash"], name="uniq_translation_lang_hash")]

@@ -15,7 +15,7 @@
   {# ===== Pastilles de catégories (défilement horizontal) ===== #}
   {% if chips %}
   <nav class="tchips" aria-label="{% trans 'Browse by category' %}">
-    {% for c in chips %}<a class="tchip" href="{{ c.get_absolute_url }}"><span class="tchip-emoji" aria-hidden="true">{{ c|cat_emoji }}</span>{{ c.name }}</a>{% endfor %}
+    {% for c in chips %}<a class="tchip" href="{{ c.get_absolute_url }}"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i>{{ c.name }}</a>{% endfor %}
   </nav>
   {% endif %}
 
@@ -75,7 +75,7 @@
 
   {# ===== Comment ça marche ===== #}
   <section class="market-section" aria-labelledby="market-how">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "HOW IT WORKS" %}</span><h2 id="market-how">{% trans "From search to download in three steps" %}</h2></div><a class="market-view-all" href="{% url 'core:how_to_buy' %}">{% trans "Learn more" %} →</a></div>
+    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "HOW IT WORKS" %}</span><h2 id="market-how">{% trans "From search to download in three steps" %}</h2></div><a class="market-view-all" href="{% url 'core:how_to_buy' %}">{% trans "Learn more" %} {% lu "arrow-right" %}</a></div>
     <div class="market-steps">
       <div class="market-step"><img src="{% static 'images/illustrations/step-search.svg' %}" alt="" width="56" height="56" loading="lazy"><span class="market-step-num">01</span><h3>{% trans "Search" %}</h3><p>{% trans "Browse categories or search by keyword to find the right product." %}</p></div>
       <div class="market-step"><img src="{% static 'images/illustrations/step-license.svg' %}" alt="" width="56" height="56" loading="lazy"><span class="market-step-num">02</span><h3>{% trans "Check the license" %}</h3><p>{% trans "Every listing explains what you are allowed to do with it." %}</p></div>
@@ -86,7 +86,7 @@
   {# ===== Créateurs ===== #}
   {% if top_shops %}
   <section class="market-section" aria-labelledby="market-creators">
-    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "THE COMMUNITY" %}</span><h2 id="market-creators">{% trans "Featured creators" %}</h2><p>{% trans "Meet the independent makers behind the products." %}</p></div><a class="market-view-all" href="{% url 'sellers:list' %}">{% trans "All creators" %} →</a></div>
+    <div class="market-section-head"><div><span class="market-section-kicker">{% trans "THE COMMUNITY" %}</span><h2 id="market-creators">{% trans "Featured creators" %}</h2><p>{% trans "Meet the independent makers behind the products." %}</p></div><a class="market-view-all" href="{% url 'sellers:list' %}">{% trans "All creators" %} {% lu "arrow-right" %}</a></div>
     <div class="market-shop-grid">
       {% for s in top_shops %}
       <a class="card shop-tile" href="{{ s.get_absolute_url }}"><span class="shop-logo">{% if s.logo %}<img src="{{ s.logo.url }}" alt="" loading="lazy">{% else %}{{ s.name|first|upper }}{% endif %}</span><span><strong>{{ s.name }}</strong>{% if s.description %}<br><span class="muted" style="font-size:.84rem">{{ s.description|truncatechars:60 }}</span>{% endif %}</span></a>
@@ -98,7 +98,7 @@
   {# ===== Vendre ===== #}
   <section class="market-seller-banner">
     <div><span class="market-section-kicker">{% trans "FOR INDEPENDENT CREATORS" %}</span><h2>{% trans "Have something great to share?" %}</h2><p>{% trans "Open your shop and put your digital products in front of a worldwide audience." %}</p></div>
-    <a class="btn btn-primary btn-lg" href="{% url 'accounts:become_seller' %}">{% trans "Start selling" %} →</a>
+    <a class="btn btn-primary btn-lg" href="{% url 'accounts:become_seller' %}">{% trans "Start selling" %} {% lu "arrow-right" %}</a>
   </section>
 </div>
 {% endblock %}

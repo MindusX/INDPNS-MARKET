@@ -31,6 +31,9 @@ services:
       - { key: AWS_ACCESS_KEY_ID, sync: false }
       - { key: AWS_SECRET_ACCESS_KEY, sync: false }
       - { key: AWS_S3_ENDPOINT_URL, sync: false }
+      - { key: DEEPL_API_KEY, sync: false }         # traduction des 20 langues (même clé que Mindus Forge)
+      - { key: AFFILIATE_COMMISSION_SHARE, value: "0.30" }
+      - { key: AFFILIATE_COOKIE_DAYS, value: "30" }
       - { key: PAYMENT_PROVIDER, value: "" }        # vide = mode catalogue
       - { key: STRIPE_SECRET_KEY, sync: false }
       - { key: STRIPE_WEBHOOK_SECRET, sync: false }

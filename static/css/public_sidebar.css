@@ -1,5 +1,5 @@
 /* INDPNS Market — barre latérale PUBLIQUE (components/public_sidebar.html).
-   Pages sans connexion + authentification. Le tableau de bord garde sidebar.css / components/sidebar.html.
+   Pages sans connexion + authentification. Le tableau de bord a sa propre barre (forge.css).
    Piloté par js/modules/public_sidebar.js. Fermé : visibility:hidden + inert.
    Ouvert : couvre TOUTE la fenêtre — largeur (100vw) et hauteur (100dvh). */
 html.psb-lock { overflow: hidden; padding-right: var(--psb-scrollbar, 0px); }

@@ -7,7 +7,7 @@ export DJANGO_SETTINGS_MODULE=config.settings.production
 # (création de tables uniquement). Recommandé ensuite : les générer en local et les commiter.
 if [ -z "$(find apps -path '*/migrations/0001_*.py' | head -1)" ]; then
   echo ">> Aucune migration trouvée : génération des migrations initiales"
-  python manage.py makemigrations accounts core catalog sellers licenses products orders payments commissions payouts reviews moderation notifications || echo "!! makemigrations a échoué"
+  python manage.py makemigrations accounts core catalog sellers licenses products orders payments commissions payouts reviews moderation notifications affiliates || echo "!! makemigrations a échoué"
 fi
 
 # Migration Neon -> Supabase (une seule fois, si SUPABASE_DATABASE_URL est définie ; sinon ne fait rien).

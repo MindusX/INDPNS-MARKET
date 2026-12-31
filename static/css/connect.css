@@ -42,7 +42,7 @@ button:disabled, .btn:disabled { opacity: .55; cursor: not-allowed; }
 .cx-steps li { counter-increment: s; flex: 1 1 160px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-muted); font-size: .88rem; font-weight: 600; }
 .cx-steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-surface-2); font-size: .78rem; }
 .cx-steps li.current { border-color: var(--color-accent-2); color: var(--color-text); } .cx-steps li.current::before { background: var(--color-accent); color: #fff; }
-.cx-steps li.done { color: var(--color-text); } .cx-steps li.done::before { content: "✓"; background: var(--color-success); color: #fff; }
+.cx-steps li.done { color: var(--color-text); } .cx-steps li.done::before { content: ""; -webkit-mask: url("https://unpkg.com/lucide-static@0.460.0/icons/check.svg") center / 70% no-repeat; mask: url("https://unpkg.com/lucide-static@0.460.0/icons/check.svg") center / 70% no-repeat; background: var(--color-success); color: #fff; }
 
 .cx-form { display: grid; gap: 18px; max-width: 860px; }
 .cx-section { padding: 22px 24px; }

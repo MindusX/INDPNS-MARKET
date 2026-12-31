@@ -24,7 +24,7 @@ export function initUI() {
 
   // Messages fermables
   document.querySelectorAll(".message").forEach((m) => {
-    const x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Dismiss"); x.textContent = "×"; x.addEventListener("click", () => m.remove()); m.appendChild(x);
+    const x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Dismiss"); x.innerHTML = '<i data-lucide="x" class="lu lu-16" aria-hidden="true"></i>'; x.addEventListener("click", () => m.remove()); m.appendChild(x);
     if (m.classList.contains("success")) setTimeout(() => m.remove(), 6000);
   });
 
@@ -64,3 +64,13 @@ export function initUI() {
   document.querySelector("[data-totop]")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.querySelectorAll("[data-year]").forEach((y) => (y.textContent = new Date().getFullYear()));
 }
+
+// Boutons « Copier » (data-copy="#id")
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-copy]");
+  if (!button) return;
+  const field = document.querySelector(button.dataset.copy);
+  if (!field) return;
+  field.select();
+  navigator.clipboard?.writeText(field.value).then(() => button.classList.add("is-copied"), () => {});
+});

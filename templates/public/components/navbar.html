@@ -1,7 +1,6 @@
 {% load i18n core_tags %}
 <header class="navbar">
   <div class="container navbar-inner">
-    {% include "components/public_menu_button.html" %}
     <a class="brand" href="{% url 'core:home' %}" aria-label="INDPNS Market">{% include "components/brand.html" %}</a>
     <nav aria-label="{% trans 'Main' %}">
       <ul class="nav-links">
@@ -9,7 +8,7 @@
         <li class="dropdown">
           <button class="nav-link" type="button" data-dropdown aria-expanded="false" aria-haspopup="true">{% trans "Categories" %} {% icon "chevron" 16 %}</button>
           <div class="dropdown-menu mega">
-            {% for c in NAV_CATEGORIES %}<a href="{{ c.get_absolute_url }}"><span class="mega-ico cat-art cat-{{ c.slug }}"></span><span>{{ c.name }}<small>{{ c.description|default:"" }}</small></span></a>
+            {% for c in NAV_CATEGORIES %}<a href="{{ c.get_absolute_url }}"><span class="mega-ico"><i data-lucide="{{ c|cat_icon }}" class="lu lu-18" aria-hidden="true"></i></span><span>{{ c.name }}<small>{{ c.description|default:"" }}</small></span></a>
             {% empty %}<span class="muted" style="padding:8px 10px">{% trans "No categories yet" %}</span>{% endfor %}
           </div>
         </li>
@@ -19,12 +18,8 @@
         <li><a href="{% url 'sellers:pricing' %}" {% if request.resolver_match.url_name == 'pricing' %}aria-current="page"{% endif %}>{% trans "Pricing" %}</a></li>
       </ul>
     </nav>
-    <form class="nav-search" action="{% url 'products:search' %}" method="get" role="search">
-      {% icon "search" 16 %}<label class="sr-only" for="nav-q">{% trans "Search" %}</label>
-      <input id="nav-q" type="search" name="q" placeholder="{% trans 'Search products…' %}" maxlength="100" autocomplete="off"><kbd aria-hidden="true">/</kbd>
-    </form>
     <div class="nav-actions">
-      <a class="icon-btn nav-quick" href="{% url 'products:search' %}" aria-label="{% trans 'Search' %}">{% icon "search" 20 %}</a>
+      <a class="icon-btn" href="{% url 'products:search' %}" aria-label="{% trans 'Search' %}">{% icon "search" 20 %}</a>
       <div class="dropdown hide-mobile">
         <button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 20 %}</button>
         <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}
@@ -48,10 +43,11 @@
         </div>
       {% else %}
         <a class="icon-btn nav-quick" href="{% url 'accounts:login' %}" aria-label="{% trans 'Log in' %}">{% icon "user" 20 %}</a>
-        <a class="btn btn-ghost btn-sm hide-mobile" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
-        <a class="btn btn-sm hide-mobile" href="{% url 'accounts:register' %}">{% trans "Sign up" %}</a>
+        <a class="btn btn-sm hide-mobile" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
+        <a class="btn btn-sm hide-mobile nav-signup" href="{% url 'accounts:register' %}">{% trans "Sign up" %}</a>
       {% endif %}
       <a class="btn btn-primary btn-sm hide-mobile" href="{% if user.is_seller %}{% url 'dashboard:seller_home' %}{% else %}{% url 'accounts:become_seller' %}{% endif %}">{% trans "Become a seller" %}</a>
+      {% include "components/public_menu_button.html" %}
     </div>
   </div>
 </header>

@@ -77,7 +77,7 @@
 
   {% if products %}
   <section class="pp-products" aria-labelledby="pp-products-h">
-    <div class="pp-products-head"><h2 id="pp-products-h">{% trans "Latest products" %}</h2><a href="{{ shop.get_absolute_url }}">{% trans "View all in shop" %} →</a></div>
+    <div class="pp-products-head"><h2 id="pp-products-h">{% trans "Latest products" %}</h2><a href="{{ shop.get_absolute_url }}">{% trans "View all in shop" %} {% lu "arrow-right" %}</a></div>
     <div class="grid grid-products">{% for p in products %}{% include "public/components/product_card.html" %}{% endfor %}</div>
   </section>
   {% endif %}

@@ -1,4 +1,4 @@
-{% load i18n %}{% get_current_language as L %}
+{% load i18n core_tags %}{% get_current_language as L %}
 {% if L == "fr" %}
 <p class="legal-lead">Cette page décrit les droits de propriété intellectuelle sur la plateforme et sur les produits, ainsi que les licences accordées aux acheteurs.</p>
 <h2 id="ownership">1. Propriété</h2>
@@ -10,12 +10,12 @@
 <h2 id="buyers">4. Obligations des acheteurs</h2>
 <ul><li>Respecter la licence achetée et les licences tierces incluses dans le produit.</li><li>Ne pas revendre, sous-licencier, publier ou redistribuer le produit en dehors de votre licence.</li><li>Conserver vos clés et fichiers de manière sécurisée.</li></ul>
 <h2 id="infringement">5. Droits d’auteur et signalement d’infraction</h2>
-<p>Nous prenons au sérieux les atteintes aux droits d’auteur. Si vous pensez qu’un contenu enfreint vos droits, utilisez le bouton « Signaler » du produit ou la <a href="{% url 'core:legal' 'report' %}">page de réclamation</a> en indiquant : votre identité et vos coordonnées, l’œuvre concernée, l’adresse du contenu litigieux, une déclaration de bonne foi et de l’exactitude de votre demande. Procédure détaillée : <mark class="todo">À compléter par INDPNS : procédure de notification et de contre-notification, adresse du point de contact</mark>.</p><p>Nous pouvons retirer ou suspendre un contenu, informer le vendeur et clôturer les comptes qui enfreignent de manière répétée.</p>
+<p>Nous prenons au sérieux les atteintes aux droits d’auteur. Si vous pensez qu’un contenu enfreint vos droits, utilisez le bouton « Signaler » du produit ou écrivez à <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> en indiquant : votre identité et vos coordonnées, l’œuvre concernée, l’adresse du contenu litigieux, et une déclaration de bonne foi et d’exactitude. Nous accusons réception, informons le vendeur concerné, qui peut répondre par une contre-notification motivée, puis nous décidons du maintien ou du retrait du contenu.</p><p>Nous pouvons retirer ou suspendre un contenu, informer le vendeur et clôturer les comptes qui enfreignent de manière répétée.</p>
 <h2 id="prohibited">6. Contenus interdits</h2>
 <ul><li>Contenus contrefaits, piratés ou dont le vendeur n’a pas les droits.</li><li>Logiciels malveillants, spywares, outils destinés à la fraude ou au vol de données.</li><li>Contenus illicites, haineux, violents ou portant atteinte à la vie privée.</li><li>Produits utilisant des marques ou des œuvres de tiers sans autorisation.</li></ul>
 <h2 id="trademarks">7. Marques</h2>
 <p>Les marques citées appartiennent à leurs titulaires. Leur mention sur la plateforme n’implique ni partenariat ni approbation.</p>
-{% else %}
+{% else %}{% autotranslate %}
 <p class="legal-lead">This page describes intellectual property rights on the platform and on products, and the licenses granted to buyers.</p>
 <h2 id="ownership">1. Ownership</h2>
 <p>Sellers retain the intellectual property of their products and grant buyers the license purchased. The INDPNS Market name, logo and interface belong to INDPNS or its licensors.</p>
@@ -26,9 +26,9 @@
 <h2 id="buyers">4. Buyer obligations</h2>
 <ul><li>Comply with the license purchased and with third-party licenses included in the product.</li><li>Do not resell, sublicense, publish or redistribute the product outside your license.</li><li>Keep your keys and files secure.</li></ul>
 <h2 id="infringement">5. Copyright and infringement reports</h2>
-<p>We take copyright infringement seriously. If you believe content infringes your rights, use the product’s “Report” button or the <a href="{% url 'core:legal' 'report' %}">claims page</a> and include: your identity and contact details, the work concerned, the address of the content, and a statement of good faith and accuracy. Detailed procedure: <mark class="todo">To be completed by INDPNS: notice and counter-notice procedure, contact address</mark>.</p><p>We may remove or suspend content, inform the seller and close accounts that repeatedly infringe.</p>
+<p>We take copyright infringement seriously. If you believe content infringes your rights, use the product’s “Report” button or write to <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> with: your identity and contact details, the work concerned, the address of the content, and a statement of good faith and accuracy. We acknowledge receipt, inform the seller concerned, who may answer with a reasoned counter-notice, and then decide whether the content stays or is removed.</p><p>We may remove or suspend content, inform the seller and close accounts that repeatedly infringe.</p>
 <h2 id="prohibited">6. Prohibited content</h2>
 <ul><li>Counterfeit or pirated content, or content the seller has no rights to.</li><li>Malware, spyware, or tools meant for fraud or data theft.</li><li>Unlawful, hateful, violent or privacy-violating content.</li><li>Products using third-party trademarks or works without permission.</li></ul>
 <h2 id="trademarks">7. Trademarks</h2>
 <p>Trademarks mentioned belong to their owners. Mentioning them on the platform does not imply partnership or endorsement.</p>
-{% endif %}
+{% endautotranslate %}{% endif %}

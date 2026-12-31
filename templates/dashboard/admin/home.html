@@ -3,7 +3,7 @@
 {% block title %}{% trans "Admin overview" %}{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>{% trans "Administration" %}</h1><p class="muted">{% trans "What needs your attention, and how the marketplace is doing." %}</p></div>
+  <div><h1>{% trans "Overview" %}</h1><p class="muted">{% trans "What needs your attention, and how the marketplace is doing." %}</p></div>
   <a class="btn btn-primary" href="{% url 'dashboard:admin_moderation' %}">{% trans "Open moderation queue" %}</a>
 </div>
 
@@ -35,6 +35,6 @@
 <div class="card table-wrap"><table class="table"><tbody>
   {% for a in recent %}<tr><td>{{ a.created_at|date:"DATETIME_FORMAT" }}</td><td>{{ a.actor.email|default:"—" }}</td><td><code>{{ a.action }}</code></td></tr>{% endfor %}
 </tbody></table></div>
-<p><a href="{% url 'dashboard:admin_audit' %}">{% trans "Open the full audit log" %} ›</a></p>
+<p><a href="{% url 'dashboard:admin_audit' %}">{% trans "Open the full audit log" %} {% lu "chevron-right" 14 %}</a></p>
 {% endif %}
 {% endblock %}

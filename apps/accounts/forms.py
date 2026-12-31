@@ -1,3 +1,4 @@
+from django.conf import settings
 from django import forms
 from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm
@@ -101,7 +102,7 @@ class ProfileForm(forms.ModelForm):
             "github": _("Username or profile URL."), "twitter": _("Username or profile URL."), "linkedin": _("Username or profile URL."),
         }
         widgets = {
-            "preferred_language": forms.Select(choices=[("en", "English"), ("fr", "Français"), ("es", "Español")]),
+            "preferred_language": forms.Select(choices=settings.LANGUAGES),
             "bio": forms.Textarea(attrs={"rows": 5, "maxlength": 600, "data-pf-bio": ""}),
             "headline": forms.TextInput(attrs={"maxlength": 100, "placeholder": _("What you do, in one line")}),
             "username": forms.TextInput(attrs={"maxlength": USERNAME_MAX, "minlength": USERNAME_MIN, "autocomplete": "off", "autocapitalize": "none",

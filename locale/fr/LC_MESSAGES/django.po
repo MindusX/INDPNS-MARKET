@@ -1658,3 +1658,156 @@ msgstr "Permis de conduire"
 
 msgid "Action needed"
 msgstr "Action requise"
+
+msgid "Earned"
+msgstr "Acquise"
+
+msgid "Cancelled"
+msgstr "Annulée"
+
+msgid "Could not create your link. Try again."
+msgstr "Impossible de créer votre lien. Réessayez."
+
+msgid "Your affiliate account is suspended."
+msgstr "Votre compte affilié est suspendu."
+
+msgid "Add your PayPal email first."
+msgstr "Ajoutez d’abord votre adresse PayPal."
+
+msgid "Enter the provider reference."
+msgstr "Saisissez la référence du prestataire."
+
+msgid "Unknown action."
+msgstr "Action inconnue."
+
+msgid "Accept the program terms to create your link."
+msgstr "Acceptez les conditions du programme pour créer votre lien."
+
+msgid "Your affiliate link is ready."
+msgstr "Votre lien d’affiliation est prêt."
+
+msgid "Enter a valid email address."
+msgstr "Saisissez une adresse e-mail valide."
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "Payout requested."
+msgstr "Retrait demandé."
+
+msgid "I accept the affiliate program terms."
+msgstr "J’accepte les conditions du programme d’affiliation."
+
+msgid "Read the terms"
+msgstr "Lire les conditions"
+
+msgid "Create my affiliate link"
+msgstr "Créer mon lien d’affiliation"
+
+msgid "Your link"
+msgstr "Votre lien"
+
+msgid "Clicks"
+msgstr "Clics"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Commissions"
+msgstr "Commissions"
+
+msgid "Order"
+msgstr "Commande"
+
+msgid "Commission"
+msgstr "Commission"
+
+msgid "No commissions yet. Share your link to get started."
+msgstr "Pas encore de commission. Partagez votre lien pour commencer."
+
+msgid "PayPal email"
+msgstr "Adresse e-mail PayPal"
+
+msgid "You receive %(share)s%% of the marketplace commission on paid orders made within %(cookie_days)s days after someone follows your link. Sellers' earnings are not affected."
+msgstr "Vous recevez %(share)s%% de la commission de la place de marché sur les commandes payées passées dans les %(cookie_days)s jours après un clic sur votre lien. Les gains des vendeurs ne changent pas."
+
+msgid "You can also add ?ref=%(code)s at the end of any page address, for example a product page."
+msgstr "Vous pouvez aussi ajouter ?ref=%(code)s à la fin de l’adresse de n’importe quelle page, par exemple celle d’un produit."
+
+msgid "A commission becomes available after %(hold_days)s days. Minimum payout: %(minimum)s."
+msgstr "Une commission devient disponible après %(hold_days)s jours. Retrait minimum : %(minimum)s."
+
+msgid "Affiliates"
+msgstr "Affiliés"
+
+msgid "Send the money with your payment provider, then record its reference. No automatic transfer is performed by this application."
+msgstr "Envoyez l’argent avec votre prestataire de paiement, puis enregistrez sa référence. L’application n’effectue aucun virement automatique."
+
+msgid "Payout requests"
+msgstr "Demandes de retrait"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Reactivate"
+msgstr "Réactiver"
+
+msgid "No affiliates yet"
+msgstr "Aucun affilié pour l’instant"
+
+msgid "Programs"
+msgstr "Programmes"
+
+msgid "Earn by recommending INDPNS Market."
+msgstr "Gagnez en recommandant INDPNS Market."
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid "Create a free account and your personal link."
+msgstr "Créez un compte gratuit et votre lien personnel."
+
+msgid "Share it on your website, videos or social networks."
+msgstr "Partagez-le sur votre site, vos vidéos ou vos réseaux sociaux."
+
+msgid "Earn a commission on each paid order attributed to your link."
+msgstr "Touchez une commission sur chaque commande payée attribuée à votre lien."
+
+msgid "Get my affiliate link"
+msgstr "Obtenir mon lien d’affiliation"
+
+msgid "Program terms"
+msgstr "Conditions du programme"
+
+msgid "The last affiliate link followed receives the order. Your own purchases do not count."
+msgstr "La commande revient au dernier lien affilié suivi. Vos propres achats ne comptent pas."
+
+msgid "A refunded order cancels its commission. Payouts are sent manually to your PayPal email."
+msgstr "Le remboursement d’une commande annule sa commission. Les retraits sont envoyés manuellement à votre adresse PayPal."
+
+msgid "Spam, misleading advertising, fake orders or buying ads under our brand name lead to suspension and loss of unpaid commissions."
+msgstr "Le spam, la publicité trompeuse, les fausses commandes ou l’achat d’annonces sur notre marque entraînent la suspension et la perte des commissions non versées."
+
+msgid "You must say clearly that your link is an affiliate link, and you are responsible for your own taxes."
+msgstr "Vous devez indiquer clairement qu’il s’agit d’un lien affilié, et vous êtes responsable de vos impôts."
+
+msgid "Seller plans"
+msgstr "Forfaits vendeur"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Announcements"
+msgstr "Annonces"
+
+msgid "System"
+msgstr "Système"
+
+msgid "Admin panel"
+msgstr "Panneau d’administration"
+
+msgid "This page was translated automatically. The English version prevails."
+msgstr "Cette page a été traduite automatiquement. La version anglaise fait foi."

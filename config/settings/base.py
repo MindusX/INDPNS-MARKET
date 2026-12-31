@@ -87,6 +87,7 @@ INSTALLED_APPS = [
     "apps.moderation",
     "apps.notifications",
     "apps.dashboard",
+    "apps.affiliates",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -104,6 +105,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "apps.core.admin_gate.AdminGateMiddleware",   # ferme l'admin Django tant que le mot de passe administrateur n'est pas saisi
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.affiliates.middleware.ReferralMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -170,7 +172,16 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # ---------- i18n ----------
 LANGUAGE_CODE = "en"
-LANGUAGES = [("en", _("English")), ("fr", _("Français")), ("es", _("Español"))]
+# Les 20 langues de Mindus Forge (noms écrits dans leur propre langue, donc non traduits)
+LANGUAGES = [("en", "English"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"), ("pt", "Português"), ("it", "Italiano"),
+             ("nl", "Nederlands"), ("pl", "Polski"), ("ru", "Русский"), ("uk", "Українська"), ("tr", "Türkçe"), ("ja", "日本語"),
+             ("ko", "한국어"), ("zh-cn", "中文 (简体)"), ("id", "Bahasa Indonesia"), ("ar", "العربية"), ("sv", "Svenska"),
+             ("ro", "Română"), ("cs", "Čeština"), ("el", "Ελληνικά")]
+# Traduction automatique des phrases absentes de locale/ (comme Mindus Forge). Vide = désactivée.
+DEEPL_API_KEY = env("DEEPL_API_KEY")
+# Affiliation : part de la commission de la plateforme reversée à l'affilié, et durée du lien.
+AFFILIATE_COMMISSION_SHARE = env("AFFILIATE_COMMISSION_SHARE", "0.30")
+AFFILIATE_COOKIE_DAYS = env_int("AFFILIATE_COOKIE_DAYS", 30)
 LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_I18N = True
 USE_TZ = True

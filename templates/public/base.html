@@ -1,6 +1,6 @@
 {% load i18n static %}<!DOCTYPE html>
 {% get_current_language as LANG %}
-<html lang="{{ LANG }}" data-theme="light" class="no-js">
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}" data-theme="light" class="no-js">
 <head>
   {% include "components/head.html" %}
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="{% static 'css/today.css' %}">
   <link rel="stylesheet" href="{% static 'css/public_sidebar.css' %}">
   <link rel="stylesheet" href="{% static 'css/pro.css' %}">
+  <link rel="stylesheet" href="{% static 'css/forge.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="pro pro-public">

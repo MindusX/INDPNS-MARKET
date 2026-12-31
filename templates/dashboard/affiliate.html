@@ -1,0 +1,31 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Affiliate program" %}{% endblock %}
+{% block content %}<div class="page-head"><h1>{% trans "Affiliate program" %}</h1></div>
+<p class="muted">{% blocktrans %}You receive {{ share }}% of the marketplace commission on paid orders made within {{ cookie_days }} days after someone follows your link. Sellers' earnings are not affected.{% endblocktrans %}</p>
+{% if not affiliate %}
+<form method="post" class="card card-pad form-card">{% csrf_token %}<input type="hidden" name="action" value="create">
+  <p><label><input type="checkbox" name="accept" required> {% trans "I accept the affiliate program terms." %}</label> <a href="{% url 'core:affiliate' %}">{% trans "Read the terms" %}</a></p>
+  <button class="btn btn-primary" type="submit">{% lu "link" %} {% trans "Create my affiliate link" %}</button></form>
+{% else %}
+{% if not affiliate.is_active %}<div class="notice notice-info">{% trans "Your affiliate account is suspended." %}</div>{% endif %}
+<h2>{% trans "Your link" %}</h2>
+<div class="inline-search"><input class="input" id="aff-link" style="flex:1" readonly value="{{ link }}" aria-label="{% trans 'Your link' %}"><button class="btn btn-primary" type="button" data-copy="#aff-link">{% lu "copy" %} {% trans "Copy" %}</button></div>
+<p class="muted">{% blocktrans with code=affiliate.code %}You can also add ?ref={{ code }} at the end of any page address, for example a product page.{% endblocktrans %}</p>
+<div class="stats">
+  <div class="stat"><div class="v">{{ stats.clicks }}</div><div class="muted">{% trans "Clicks" %}</div></div>
+  <div class="stat"><div class="v">{{ stats.sales }}</div><div class="muted">{% trans "Sales" %}</div></div>
+  <div class="stat"><div class="v">{{ stats.pending|money }}</div><div class="muted">{% trans "Pending" %}</div></div>
+  <div class="stat"><div class="v">{{ stats.available|money }}</div><div class="muted">{% trans "Available" %}</div></div>
+  <div class="stat"><div class="v">{{ stats.paid|money }}</div><div class="muted">{% trans "Paid" %}</div></div>
+</div>
+<h2>{% trans "Payouts" %}</h2>
+<p class="muted">{% blocktrans %}A commission becomes available after {{ hold_days }} days. Minimum payout: {{ minimum }}.{% endblocktrans %}</p>
+<form method="post" class="inline-search">{% csrf_token %}<input type="hidden" name="action" value="email"><input class="input" style="flex:1;width:auto" type="email" name="payout_email" required value="{{ affiliate.payout_email }}" placeholder="{% trans 'PayPal email' %}"><button class="btn" type="submit">{% trans "Save" %}</button></form>
+<form method="post" class="ad-actions">{% csrf_token %}<input type="hidden" name="action" value="payout"><button class="btn btn-primary" type="submit">{% trans "Request payout" %}</button></form>
+{% if payouts %}<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>{% for p in payouts %}<tr><td>{{ p.created_at|date:"SHORT_DATE_FORMAT" }}</td><td>{{ p.amount|money }}</td><td>{{ p.get_status_display }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<h2>{% trans "Commissions" %}</h2>
+<div class="card table-wrap"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Order" %}</th><th>{% trans "Commission" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+{% for c in page %}<tr><td>{{ c.created_at|date:"SHORT_DATE_FORMAT" }}</td><td>{{ c.order.number }}</td><td>{{ c.amount|money }}</td><td>{% if c.payout %}{{ c.payout.get_status_display }}{% else %}{{ c.get_status_display }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">{% trans "No commissions yet. Share your link to get started." %}</td></tr>{% endfor %}</tbody></table></div>{% include "dashboard/components/pagination.html" %}
+{% endif %}{% endblock %}

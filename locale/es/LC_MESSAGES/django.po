@@ -632,3 +632,222 @@ msgstr "¡Gracias por tu reseña!"
 
 msgid "English"
 msgstr "English"
+
+msgid "Requested"
+msgstr "Solicitado"
+
+msgid "Rejected"
+msgstr "Rechazado"
+
+msgid "Earned"
+msgstr "Ganada"
+
+msgid "Cancelled"
+msgstr "Cancelada"
+
+msgid "Could not create your link. Try again."
+msgstr "No se pudo crear tu enlace. Inténtalo de nuevo."
+
+msgid "Your affiliate account is suspended."
+msgstr "Tu cuenta de afiliado está suspendida."
+
+msgid "Add your PayPal email first."
+msgstr "Añade primero tu correo de PayPal."
+
+msgid "Minimum payout is %(m)s."
+msgstr "El retiro mínimo es %(m)s."
+
+msgid "This payout was already processed."
+msgstr "Este pago ya fue procesado."
+
+msgid "Enter the provider reference."
+msgstr "Introduce la referencia del proveedor."
+
+msgid "Unknown action."
+msgstr "Acción desconocida."
+
+msgid "Accept the program terms to create your link."
+msgstr "Acepta las condiciones del programa para crear tu enlace."
+
+msgid "Your affiliate link is ready."
+msgstr "Tu enlace de afiliado está listo."
+
+msgid "Enter a valid email address."
+msgstr "Introduce un correo válido."
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Payout requested."
+msgstr "Retiro solicitado."
+
+msgid "I accept the affiliate program terms."
+msgstr "Acepto las condiciones del programa de afiliados."
+
+msgid "Read the terms"
+msgstr "Leer las condiciones"
+
+msgid "Create my affiliate link"
+msgstr "Crear mi enlace de afiliado"
+
+msgid "Your link"
+msgstr "Tu enlace"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Clicks"
+msgstr "Clics"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Amount"
+msgstr "Importe"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Commissions"
+msgstr "Comisiones"
+
+msgid "Order"
+msgstr "Pedido"
+
+msgid "Commission"
+msgstr "Comisión"
+
+msgid "No commissions yet. Share your link to get started."
+msgstr "Aún no hay comisiones. Comparte tu enlace para empezar."
+
+msgid "PayPal email"
+msgstr "Correo de PayPal"
+
+msgid "You receive %(share)s%% of the marketplace commission on paid orders made within %(cookie_days)s days after someone follows your link. Sellers' earnings are not affected."
+msgstr "Recibes el %(share)s%% de la comisión del mercado en los pedidos pagados dentro de los %(cookie_days)s días posteriores a un clic en tu enlace. Las ganancias de los vendedores no cambian."
+
+msgid "You can also add ?ref=%(code)s at the end of any page address, for example a product page."
+msgstr "También puedes añadir ?ref=%(code)s al final de la dirección de cualquier página, por ejemplo la de un producto."
+
+msgid "A commission becomes available after %(hold_days)s days. Minimum payout: %(minimum)s."
+msgstr "Una comisión está disponible tras %(hold_days)s días. Retiro mínimo: %(minimum)s."
+
+msgid "Affiliates"
+msgstr "Afiliados"
+
+msgid "Send the money with your payment provider, then record its reference. No automatic transfer is performed by this application."
+msgstr "Envía el dinero con tu proveedor de pagos y registra su referencia. La aplicación no hace transferencias automáticas."
+
+msgid "Payout requests"
+msgstr "Solicitudes de retiro"
+
+msgid "Send to"
+msgstr "Enviar a"
+
+msgid "Mark paid"
+msgstr "Marcar como pagado"
+
+msgid "No payouts"
+msgstr "Sin pagos"
+
+msgid "Code"
+msgstr "Código"
+
+msgid "Reactivate"
+msgstr "Reactivar"
+
+msgid "No affiliates yet"
+msgstr "Aún no hay afiliados"
+
+msgid "Provider reference"
+msgstr "Referencia del proveedor"
+
+msgid "Programs"
+msgstr "Programas"
+
+msgid "Earn by recommending INDPNS Market."
+msgstr "Gana recomendando INDPNS Market."
+
+msgid "How it works"
+msgstr "Cómo funciona"
+
+msgid "Create a free account and your personal link."
+msgstr "Crea una cuenta gratuita y tu enlace personal."
+
+msgid "Share it on your website, videos or social networks."
+msgstr "Compártelo en tu sitio, tus vídeos o tus redes sociales."
+
+msgid "Earn a commission on each paid order attributed to your link."
+msgstr "Gana una comisión por cada pedido pagado atribuido a tu enlace."
+
+msgid "Get my affiliate link"
+msgstr "Obtener mi enlace de afiliado"
+
+msgid "Program terms"
+msgstr "Condiciones del programa"
+
+msgid "The last affiliate link followed receives the order. Your own purchases do not count."
+msgstr "El pedido se atribuye al último enlace de afiliado seguido. Tus propias compras no cuentan."
+
+msgid "A refunded order cancels its commission. Payouts are sent manually to your PayPal email."
+msgstr "El reembolso de un pedido anula su comisión. Los retiros se envían manualmente a tu correo de PayPal."
+
+msgid "Spam, misleading advertising, fake orders or buying ads under our brand name lead to suspension and loss of unpaid commissions."
+msgstr "El spam, la publicidad engañosa, los pedidos falsos o la compra de anuncios con nuestra marca conllevan la suspensión y la pérdida de las comisiones no pagadas."
+
+msgid "You must say clearly that your link is an affiliate link, and you are responsible for your own taxes."
+msgstr "Debes indicar claramente que es un enlace de afiliado y eres responsable de tus impuestos."
+
+msgid "Payout methods"
+msgstr "Métodos de retiro"
+
+msgid "Identity verification"
+msgstr "Verificación de identidad"
+
+msgid "Identity checks"
+msgstr "Controles de identidad"
+
+msgid "Seller plans"
+msgstr "Planes de vendedor"
+
+msgid "Messages"
+msgstr "Mensajes"
+
+msgid "Announcements"
+msgstr "Anuncios"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Administration"
+msgstr "Administración"
+
+msgid "My account"
+msgstr "Mi cuenta"
+
+msgid "Admin panel"
+msgstr "Panel de administración"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Explore products"
+msgstr "Explorar productos"
+
+msgid "Help & company"
+msgstr "Ayuda y empresa"
+
+msgid "Support"
+msgstr "Soporte"
+
+msgid "This page was translated automatically. The English version prevails."
+msgstr "Esta página se tradujo automáticamente. Prevalece la versión en inglés."

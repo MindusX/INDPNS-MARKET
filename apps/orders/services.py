@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from apps.affiliates.services import cancel_commission, record_commission
 from apps.commissions.services import record_refund, record_sale
 from apps.core.services import audit
 from apps.core.utils import money
@@ -63,6 +64,7 @@ def mark_order_paid(order_id, provider, provider_ref=""):
         issue_license(item)
         record_sale(item)
         notify(item.shop.user, "sale", _("New sale: %(t)s") % {"t": item.product.title}, f"{item.seller_amount} {order.currency}", "")
+    record_commission(order)
     Invoice.objects.get_or_create(order=order, defaults={"number": f"INV-{order.paid_at.year}-{order.pk:06d}"})
     notify(order.buyer, "order", _("Order %(n)s confirmed") % {"n": order.number}, "", reverse("dashboard:buyer_order", args=[order.number]))
     transaction.on_commit(lambda: send_email(order.buyer.email, _("Your INDPNS Market order %(n)s") % {"n": order.number},
@@ -93,6 +95,7 @@ def refund_order(order_id, actor, request=None):
     for item in order.items.select_related("order", "shop"):
         revoke_license(item)
         record_refund(item)
+    cancel_commission(order)
     audit(actor, "order.refunded", order, request, total=order.total)
     notify(order.buyer, "refund", _("Order %(n)s refunded") % {"n": order.number}, "", "")
     return order

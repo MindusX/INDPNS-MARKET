@@ -1,12 +1,19 @@
 {% load i18n static core_tags %}
 <header class="topbar">
-  {% include "components/menu_button.html" %}
-  <button class="icon-btn hide-mobile" type="button" data-sidebar-toggle aria-label="{% trans 'Toggle sidebar' %}">{% icon "panel" 20 %}</button>
-  <a class="brand" href="{% url 'core:home' %}" style="display:none" id="mobile-brand"><img src="{% static 'images/logo/logo-mark.svg' %}" alt="" width="30" height="30"></a>
-  <form class="search" action="{% url 'products:search' %}" method="get" role="search">{% icon "search" 16 %}<label class="sr-only" for="dq">{% trans "Search" %}</label><input id="dq" type="search" name="q" placeholder="{% trans 'Search the marketplace…' %}"></form>
+  {% if space == "admin" %}
+    <button class="icon-btn" type="button" data-shell-toggle aria-controls="sidebar" aria-expanded="false" aria-label="{% trans 'Menu' %}">{% icon "menu" 20 %}</button>
+    <a class="brand" href="{% url 'core:home' %}" aria-label="INDPNS Market"><img src="{% static 'images/logo/logo-mark.svg' %}" alt="" width="28" height="28"></a>
+    <span class="tb-space"></span>
+    <span class="tb-email">{{ user.email }}</span>
+    <a class="tb-link" href="{% url 'dashboard:home' %}">{% trans "Dashboard" %}</a>
+  {% else %}
+    <a class="brand" href="{% url 'core:home' %}" aria-label="INDPNS Market"><img src="{% static 'images/logo/logo-mark.svg' %}" alt="" width="30" height="30"></a>
+    <form class="search" action="{% url 'products:search' %}" method="get" role="search">{% icon "search" 16 %}<label class="sr-only" for="dq">{% trans "Search" %}</label><input id="dq" type="search" name="q" placeholder="{% trans 'Search' %}"></form>
+    <span class="tb-space"></span>
+  {% endif %}
   <div class="space-switch">{% for key, label, url in spaces %}<a href="{% url url %}" class="{% if key == space %}active{% endif %}">{{ label }}</a>{% endfor %}</div>
-  <div class="dropdown hide-mobile"><button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 20 %}</button>
-    <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}<form action="{% url 'set_language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% for code, name in LANGUAGES %}<button type="submit" name="language" value="{{ code }}">{{ name }}</button>{% endfor %}</form></div></div>
   <a class="icon-btn" href="{% url 'dashboard:buyer_notifications' %}" aria-label="{% trans 'Notifications' %}">{% icon "bell" 20 %}{% if unread_notifications %}<span class="dot">{{ unread_notifications }}</span>{% endif %}</a>
-  <a class="icon-btn" href="{% url 'dashboard:buyer_profile' %}" aria-label="{% trans 'Profile' %}" title="{{ user.email }}"><span class="avatar" data-avatar-slot style="width:30px;height:30px;font-size:.8rem;overflow:hidden;position:relative">{{ user.avatar_initial }}{% if user.avatar_url %}<img data-avatar-img src="{{ user.avatar_url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">{% endif %}</span></a>
+  {% if space != "admin" %}
+    <button class="icon-btn" type="button" data-shell-toggle aria-controls="sidebar" aria-expanded="false" aria-label="{% trans 'Menu' %}">{% icon "menu" 20 %}</button>
+  {% endif %}
 </header>

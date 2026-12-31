@@ -1,7 +1,7 @@
 {% extends "dashboard/base_dashboard.html" %}
 {% load i18n core_tags %}
 {% block title %}{{ target.email }}{% endblock %}
-{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> › <a href="{% url 'dashboard:admin_users' %}">{% trans "Users" %}</a> › {{ target.email }}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'dashboard:admin_home' %}">{% trans "Administration" %}</a> {% lu "chevron-right" 14 %} <a href="{% url 'dashboard:admin_users' %}">{% trans "Users" %}</a> {% lu "chevron-right" 14 %} {{ target.email }}{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>{{ target.email }}</h1><p class="muted">{{ target.display_name|default:"—" }}</p></div>
   <div>{% if not target.is_active %}<span class="badge badge-danger">{% trans "Suspended" %}</span> {% endif %}{% if not target.email_verified %}<span class="badge badge-warning">{% trans "Email not confirmed" %}</span> {% endif %}{% if shop %}<span class="badge">{% trans "Seller" %}</span>{% endif %}</div></div>

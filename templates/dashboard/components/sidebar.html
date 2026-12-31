@@ -1,14 +1,39 @@
-{% load i18n core_tags %}
-<aside class="sidebar" aria-label="{% trans 'Dashboard navigation' %}">
-  <a class="brand" href="{% url 'core:home' %}" aria-label="INDPNS Market">{% include "components/brand.html" %}</a>
-  <div class="side-title">{% if space == "seller" %}{% trans "Seller" %}{% elif space == "admin" %}{% trans "Administration" %}{% else %}{% trans "My account" %}{% endif %}</div>
-  {% for item in menu %}<a class="side-link {% if current_view == item.url_name %}active{% endif %}" href="{% url item.url_name %}" title="{{ item.label }}" {% if current_view == item.url_name %}aria-current="page"{% endif %}>{% icon item.icon 20 %}<span class="side-label">{{ item.label }}</span></a>{% endfor %}
+{% load i18n static core_tags %}
+{% comment %}Barre latérale UNIQUE des pages connectées (même modèle que Mindus Forge). Ouverture : bouton [data-shell-toggle] de la barre du haut ; comportement : static/js/modules/shell.js.
+Ce composant ne fait qu'afficher des liens : le contrôle d'accès reste côté serveur.{% endcomment %}
+{% sidebar_groups as groups %}
+<aside class="sidebar" id="sidebar" aria-label="{% trans 'Dashboard navigation' %}">
+  <div class="sb-top">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="INDPNS Market"><img src="{% static 'images/logo/logo-mark.svg' %}" alt="" width="32" height="32"><span>{% if space == "admin" %}{% trans "Admin panel" %}{% else %}{% trans "Dashboard" %}{% endif %}</span></a>
+    <button class="icon-btn sb-x" type="button" data-shell-close aria-label="{% trans 'Close menu' %}">{% icon "x" 20 %}</button>
+  </div>
+
+  <div class="sb-card">
+    <span class="avatar" data-avatar-slot style="overflow:hidden;position:relative">{{ user.avatar_initial }}{% if user.avatar_url %}<img data-avatar-img src="{{ user.avatar_url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">{% endif %}</span>
+    <span class="sb-who"><strong>{{ user.get_short_name }}</strong><small>{{ user.email }}</small></span>
+    <div class="dropdown"><button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Language' %}" aria-expanded="false">{% icon "globe" 18 %}</button>
+      <div class="dropdown-menu">{% get_available_languages as LANGUAGES %}<form action="{% url 'set_language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% for code, name in LANGUAGES %}<button type="submit" name="language" value="{{ code }}">{{ name }}</button>{% endfor %}</form></div></div>
+  </div>
+  {% if user.is_seller and user.shop.kyc_status != "verified" and space != "admin" %}
+  <a class="sb-alert" href="{% url 'dashboard:seller_verification' %}">{% icon "shield" 18 %}<span>{% trans "Verify your identity to receive payouts" %}</span></a>
+  {% endif %}
+
+  <nav class="sb-scroll">
+    {% for group in groups %}
+    <details class="hub" {% if group.open %}open{% endif %}>
+      <summary><span>{% icon group.icon 20 %}{{ group.label }}</span>{% icon "chevron" 16 "hub-caret" %}</summary>
+      {% for item in group.links %}<a class="side-link {% if item.active %}active{% endif %}" href="{% url item.url_name %}" {% if item.active %}aria-current="page"{% endif %}>{% icon item.icon 16 %}<span class="side-label">{{ item.label }}</span>{% if item.url_name == "dashboard:seller_verification" and user.shop.kyc_status != "verified" %}<span class="sb-tag">{% trans "Action needed" %}</span>{% endif %}{% if item.url_name == "dashboard:buyer_notifications" and unread_notifications %}<span class="sb-count">{{ unread_notifications }}</span>{% endif %}</a>
+      {% endfor %}
+    </details>
+    {% endfor %}
+  </nav>
+
   <div class="side-foot">
-    {% if user.is_internal and space != "admin" %}<a class="side-link" href="{% url 'dashboard:admin_home' %}" title="{% trans 'Administration' %}">{% icon "shield" 20 %}<span class="side-label">{% trans "Admin panel" %}</span></a>{% endif %}
-    {% if user.is_internal and space == "admin" %}<form action="{% url 'dashboard:admin_gate_lock' %}" method="post">{% csrf_token %}<button class="side-link" style="width:100%;background:none;border:0;font:inherit;cursor:pointer" type="submit" title="{% trans 'Lock admin panel' %}">{% icon "lock" 20 %}<span class="side-label">{% trans "Lock admin panel" %}</span></button></form>{% endif %}
-    <a class="side-link" href="{% url 'products:explore' %}" title="{% trans 'Marketplace' %}">{% icon "store" 20 %}<span class="side-label">{% trans "Marketplace" %}</span></a>
+    <button class="side-link" type="button" data-theme-toggle data-save-url="{% url 'dashboard:set_theme' %}">{% icon "moon" 20 %}<span class="side-label">{% trans "Toggle dark mode" %}</span></button>
+    {% if user.is_internal and space == "admin" %}<form action="{% url 'dashboard:admin_gate_lock' %}" method="post">{% csrf_token %}<button class="side-link" type="submit">{% icon "lock" 20 %}<span class="side-label">{% trans "Lock admin panel" %}</span></button></form>{% endif %}
     {% if user.is_staff %}<a class="side-link" href="{% url 'admin:index' %}">{% icon "settings" 20 %}<span class="side-label">Django admin</span></a>{% endif %}
-    <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="side-link" style="width:100%;background:none;border:0;font:inherit;cursor:pointer" type="submit">{% icon "logout" 20 %}<span class="side-label">{% trans "Log out" %}</span></button></form>
-    <div class="side-user"><span class="avatar" data-avatar-slot style="overflow:hidden;position:relative">{{ user.avatar_initial }}{% if user.avatar_url %}<img data-avatar-img src="{{ user.avatar_url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">{% endif %}</span><div><strong style="font-size:.88rem">{{ user.get_short_name }}</strong><small>{{ user.email }}</small></div></div>
+    <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="side-link side-logout" type="submit">{% icon "logout" 20 %}<span class="side-label">{% trans "Log out" %}</span></button></form>
+    <p class="sb-legal"><a href="{% url 'core:legal' 'privacy' %}">{% trans "Privacy" %}</a><a href="{% url 'core:legal' 'terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:legal' 'cookies' %}">{% trans "Cookies" %}</a></p>
   </div>
 </aside>
+<div class="mf-overlay" aria-hidden="true"></div>

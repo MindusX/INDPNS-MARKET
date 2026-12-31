@@ -6,6 +6,7 @@ from . import views_connect as vc
 from . import views_admin as va
 from . import views_kyc as vk
 from . import views_gate as vg
+from apps.affiliates import views as vaf
 
 app_name = "dashboard"
 
@@ -24,6 +25,7 @@ urlpatterns = [
     path("buyer/profile/", v.buyer_profile, name="buyer_profile"),
     path("buyer/password/", auth_views.PasswordChangeView.as_view(template_name="dashboard/buyer/password_change.html",
          success_url=reverse_lazy("dashboard:buyer_security")), name="password_change"),
+    path("affiliate/", vaf.dashboard, name="affiliate"),
     # seller
     path("seller/", v.seller_home, name="seller_home"),
     path("seller/shop/", v.seller_shop, name="seller_shop"),
@@ -55,6 +57,7 @@ urlpatterns = [
     path("admin/moderation/<int:pk>/", va.admin_moderation_detail, name="admin_moderation_detail"),
     path("admin/orders/", va.admin_orders, name="admin_orders"),
     path("admin/payouts/", va.admin_payouts, name="admin_payouts"),
+    path("admin/affiliates/", vaf.admin_affiliates, name="admin_affiliates"),
     path("admin/kyc/", vk.admin_kyc, name="admin_kyc"),
     path("admin/kyc/<int:pk>/", vk.admin_kyc_detail, name="admin_kyc_detail"),
     path("admin/kyc/<int:pk>/document/<int:doc_id>/", vk.admin_kyc_document, name="admin_kyc_document"),

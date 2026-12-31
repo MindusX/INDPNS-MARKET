@@ -1,6 +1,8 @@
 from decimal import Decimal, InvalidOperation
 
+from django.utils.html import format_html
 from django import template
+from django.utils.translation import gettext as _
 from django.conf import settings
 from django.utils.safestring import mark_safe
 
@@ -89,20 +91,60 @@ def qs_replace(context, **kwargs):
     return q.urlencode()
 
 
-_CAT_EMOJI = (
-    ("template", "🎨"), ("theme", "🎨"), ("ui", "🧩"), ("component", "🧩"), ("plugin", "🔌"), ("extension", "🔌"),
-    ("sdk", "📚"), ("librar", "📚"), ("source", "💻"), ("code", "💻"), ("ai", "🤖"), ("agent", "🤖"),
-    ("tool", "🛠️"), ("develop", "🛠️"), ("design", "🎨"), ("game", "🎮"), ("mobile", "📱"), ("app", "📱"),
-    ("web", "🌐"), ("data", "📊"), ("security", "🔒"), ("market", "📣"), ("product", "⚡"), ("saas", "☁️"),
-    ("course", "🎓"), ("book", "📘"), ("font", "🔤"), ("icon", "✨"), ("audio", "🎧"), ("video", "🎬"),
+_CAT_ICON = (
+    ("template", "layout-template"), ("theme", "palette"), ("ui", "component"), ("component", "component"), ("plugin", "plug"), ("extension", "plug"),
+    ("sdk", "library"), ("librar", "library"), ("source", "code-xml"), ("code", "code-xml"), ("ai", "bot"), ("agent", "bot"),
+    ("tool", "wrench"), ("develop", "wrench"), ("design", "palette"), ("game", "gamepad-2"), ("mobile", "smartphone"), ("app", "smartphone"),
+    ("web", "globe"), ("data", "chart-column"), ("security", "shield-check"), ("market", "megaphone"), ("product", "zap"), ("saas", "cloud"),
+    ("course", "graduation-cap"), ("book", "book-open"), ("font", "type"), ("icon", "shapes"), ("audio", "headphones"), ("video", "clapperboard"),
 )
 
 
 @register.filter
-def cat_emoji(category):
-    """Petit emoji pour les pastilles de catégories (d'après le slug)."""
+def cat_icon(category):
+    """Nom d'icône Lucide (chargée en ligne) pour une catégorie, d'après son slug."""
     slug = (getattr(category, "slug", None) or str(category or "")).lower()
-    for key, emoji in _CAT_EMOJI:
+    for key, name in _CAT_ICON:
         if key in slug:
-            return emoji
-    return "📦"
+            return name
+    return "package"
+
+
+@register.simple_tag
+def lu(name, size=16):
+    """Icône Lucide chargée en ligne (voir components/head.html et static/js/modules/icons.js)."""
+    return format_html('<i data-lucide="{}" class="lu lu-{}" aria-hidden="true"></i>', name, int(size))
+
+
+@register.simple_tag(takes_context=True)
+def sidebar_groups(context):
+    """Groupes de la barre latérale UNIQUE des pages connectées (voir apps/dashboard/navigation.py)."""
+    from apps.dashboard.navigation import groups_for
+    request = context.get("request")
+    current = context.get("current_view") or (request.resolver_match.view_name if request and request.resolver_match else "")
+    return groups_for(context.get("space"), request.user, current) if request else []
+
+
+class AutoTranslateNode(template.Node):
+    def __init__(self, nodelist):
+        self.nodelist = nodelist
+
+    def render(self, context):
+        from django.utils.translation import get_language
+
+        from apps.core.autotranslate import translate_html
+        output = self.nodelist.render(context)
+        text, translated = translate_html(get_language() or "en", output)
+        if translated:
+            context["auto_translated"] = True
+            notice = format_html('<p class="notice notice-info">{}</p>', _("This page was translated automatically. The English version prevails."))
+            return mark_safe(notice + text)
+        return text
+
+
+@register.tag
+def autotranslate(parser, token):
+    """{% autotranslate %}…{% endautotranslate %} : traduit un bloc HTML statique (jamais de contenu utilisateur)."""
+    nodelist = parser.parse(("endautotranslate",))
+    parser.delete_first_token()
+    return AutoTranslateNode(nodelist)

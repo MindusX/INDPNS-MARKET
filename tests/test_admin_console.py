@@ -18,7 +18,7 @@ from .conftest_helpers import make_owner, make_product, make_seller, make_user, 
 
 ADMIN_URLS = ["admin_home", "admin_users", "admin_products", "admin_moderation", "admin_orders", "admin_payouts",
               "admin_kyc", "admin_reports", "admin_plans", "admin_plan_new", "admin_messages", "admin_announce",
-              "admin_security", "admin_audit", "admin_system"]
+              "admin_security", "admin_audit", "admin_system", "admin_affiliates"]
 NO_KYC = [n for n in ADMIN_URLS if n != "admin_kyc"]      # la file KYC dépend de la clé de chiffrement : testée dans test_kyc.py
 
 

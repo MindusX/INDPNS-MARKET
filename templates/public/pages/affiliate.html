@@ -4,5 +4,18 @@
 {% block content %}
 {% trans "Affiliate program" as t %}{% trans "Earn by recommending INDPNS Market." as l %}
 {% include "public/components/page_hero.html" with kicker=_("Programs") title=t lead=l art="images/illustrations/help.svg" %}
-<div class="page-narrow"><div class="notice notice-info">{% trans "The affiliate program is not available yet." %}</div><p>{% trans "Contact us if you would like to be notified when it launches." %}</p><a class="btn btn-primary" href="{% url 'core:contact' %}">{% trans "Contact us" %}</a></div>
+<div class="page-narrow">
+  <h2>{% trans "How it works" %}</h2>
+  <ol><li>{% trans "Create a free account and your personal link." %}</li><li>{% trans "Share it on your website, videos or social networks." %}</li><li>{% trans "Earn a commission on each paid order attributed to your link." %}</li></ol>
+  <p><a class="btn btn-primary" href="{% url 'dashboard:affiliate' %}">{% lu "link" %} {% trans "Get my affiliate link" %}</a></p>
+  <h2>{% trans "Program terms" %}</h2>
+  <ul>
+    <li>{% blocktrans %}You receive {{ share }}% of the marketplace commission on paid orders made within {{ cookie_days }} days after someone follows your link. Sellers' earnings are not affected.{% endblocktrans %}</li>
+    <li>{% trans "The last affiliate link followed receives the order. Your own purchases do not count." %}</li>
+    <li>{% blocktrans %}A commission becomes available after {{ hold_days }} days. Minimum payout: {{ minimum }}.{% endblocktrans %}</li>
+    <li>{% trans "A refunded order cancels its commission. Payouts are sent manually to your PayPal email." %}</li>
+    <li>{% trans "Spam, misleading advertising, fake orders or buying ads under our brand name lead to suspension and loss of unpaid commissions." %}</li>
+    <li>{% trans "You must say clearly that your link is an affiliate link, and you are responsible for your own taxes." %}</li>
+  </ul>
+</div>
 {% endblock %}

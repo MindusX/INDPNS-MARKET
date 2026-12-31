@@ -7,7 +7,7 @@
 {% get_current_language as L %}
 <header class="legal-head">
   <h1>{% include "public/legal/_title.html" with s=slug %}</h1>
-  <p class="legal-meta"><span>{% trans "Last updated" %}: <time datetime="2026-11-24">{% if L == "fr" %}24 novembre 2026{% else %}November 24, 2026{% endif %}</time></span><span class="badge">{% trans "Draft for legal review" %}</span></p>
+  <p class="legal-meta"><span>{% trans "Last updated" %}: <time datetime="2026-12-30">{% if L == "fr" %}30 décembre 2026{% else %}December 30, 2026{% endif %}</time></span><span class="badge">Indpns</span></p>
 </header>
 <div class="legal-layout">
   <aside class="legal-side">
@@ -16,7 +16,6 @@
     <details class="legal-toc" open data-legal-toc><summary>{% trans "On this page" %}</summary><ol></ol></details>
   </aside>
   <article class="legal-article">
-    <div class="notice legal-disclaimer">{% trans "Draft document. It must be reviewed, completed and validated by a qualified lawyer before publication. Fields marked “To be completed by INDPNS” are intentionally left blank." %}</div>
     {% include body_template %}
     <aside class="legal-related" aria-labelledby="legal-rel"><h2 id="legal-rel">{% trans "Related documents" %}</h2>
       <ul><li><a href="{% url 'core:legal' 'privacy' %}">{% trans "Privacy policy" %}</a></li><li><a href="{% url 'core:legal' 'terms' %}">{% trans "Terms of Use & Terms of Sale" %}</a></li><li><a href="{% url 'core:legal' 'refund' %}">{% trans "Refunds & cancellation" %}</a></li><li><a href="{% url 'core:legal' 'ip' %}">{% trans "Intellectual property & licenses" %}</a></li><li><a href="{% url 'core:legal' 'report' %}">{% trans "Legal contact & claims" %}</a></li><li><a href="{% url 'core:contact' %}">{% trans "Contact" %}</a></li></ul></aside>

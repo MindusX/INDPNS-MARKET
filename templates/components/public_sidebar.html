@@ -2,7 +2,7 @@
 {% comment %}
   Barre latérale PUBLIQUE d'INDPNS Market — réservée aux pages accessibles sans connexion
   (templates qui étendent public/base.html + pages d'authentification via auth/base_auth.html).
-  Les pages sécurisées (tableau de bord) gardent components/sidebar.html : ce fichier n'y est JAMAIS inclus.
+  Les pages sécurisées (tableau de bord) ont leur propre barre unique (dashboard/components/sidebar.html).
   Ouverte, elle couvre toute la fenêtre (100vw × 100dvh). Bouton d'ouverture : components/public_menu_button.html ([data-psb-open]).
   Comportement : static/js/modules/public_sidebar.js · styles : static/css/public_sidebar.css.
   Sécurité : uniquement des liens vers des pages publiques ; aucun lien vers /dashboard/, /files/ ou /checkout/.

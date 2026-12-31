@@ -1,4 +1,4 @@
-{% load i18n %}{% get_current_language as L %}
+{% load i18n core_tags %}{% get_current_language as L %}
 {% if L == "fr" %}
 <p class="legal-lead">Utilisez cette page pour signaler un contenu, déposer une réclamation ou nous écrire sur un sujet juridique.</p>
 <h2 id="report">1. Signaler un produit ou un contenu</h2>
@@ -10,8 +10,8 @@
 <h2 id="privacy">4. Données personnelles</h2>
 <p>Pour exercer vos droits sur vos données, voir la <a href="{% url 'core:legal' 'privacy' %}#rights">politique de confidentialité</a>.</p>
 <h2 id="contact">5. Coordonnées juridiques</h2>
-<ul><li>E-mail juridique : <mark class="todo">À compléter par INDPNS : e-mail</mark></li><li>Adresse postale : <mark class="todo">À compléter par INDPNS : adresse</mark></li><li>Représentant pour les autorités : <mark class="todo">À compléter par INDPNS : nom et fonction</mark></li></ul><p>À défaut, utilisez le <a href="{% url 'core:contact' %}">formulaire de contact</a>.</p>
-{% else %}
+<ul><li>E-mail juridique : <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> (données personnelles : <a href="mailto:dpo@mindusforge.dev">dpo@mindusforge.dev</a> ; support : <a href="mailto:support@mindusforge.dev">support@mindusforge.dev</a>)</li><li>Adresse postale : Indpns, République dominicaine</li><li>Représentante pour les autorités : Claire Delacroix, présidente</li></ul><p>À défaut, utilisez le <a href="{% url 'core:contact' %}">formulaire de contact</a>.</p>
+{% else %}{% autotranslate %}
 <p class="legal-lead">Use this page to report content, file a claim or write to us about a legal matter.</p>
 <h2 id="report">1. Reporting a product or content</h2>
 <p>On a product page, use the “Report” button. For any other abuse, write to us with links and a precise description. We review reports and may suspend or remove content.</p>
@@ -22,5 +22,5 @@
 <h2 id="privacy">4. Personal data</h2>
 <p>To exercise your data rights, see the <a href="{% url 'core:legal' 'privacy' %}#rights">privacy policy</a>.</p>
 <h2 id="contact">5. Legal contact details</h2>
-<ul><li>Legal email: <mark class="todo">To be completed by INDPNS: email</mark></li><li>Postal address: <mark class="todo">To be completed by INDPNS: address</mark></li><li>Representative for authorities: <mark class="todo">To be completed by INDPNS: name and title</mark></li></ul><p>Otherwise, use the <a href="{% url 'core:contact' %}">contact form</a>.</p>
-{% endif %}
+<ul><li>Legal email: <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> (personal data: <a href="mailto:dpo@mindusforge.dev">dpo@mindusforge.dev</a>; support: <a href="mailto:support@mindusforge.dev">support@mindusforge.dev</a>)</li><li>Postal address: Indpns, Dominican Republic</li><li>Representative for authorities: Claire Delacroix, President</li></ul><p>Otherwise, use the <a href="{% url 'core:contact' %}">contact form</a>.</p>
+{% endautotranslate %}{% endif %}

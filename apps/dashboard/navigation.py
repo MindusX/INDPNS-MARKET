@@ -12,6 +12,7 @@ MENUS = {
         _i("dashboard:buyer_orders", _("Orders & invoices"), "receipt"),
         _i("dashboard:buyer_favorites", _("Favorites"), "heart"),
         _i("dashboard:buyer_reviews", _("My reviews"), "star"),
+        _i("dashboard:affiliate", _("Affiliate program"), "users"),
         _i("dashboard:buyer_notifications", _("Notifications"), "bell"),
         _i("dashboard:buyer_security", _("Security"), "shield"),
         _i("dashboard:buyer_profile", _("Profile & settings"), "user"),
@@ -34,6 +35,7 @@ MENUS = {
         _i("dashboard:admin_moderation", _("Moderation queue"), "shield"),
         _i("dashboard:admin_orders", _("Orders & refunds"), "receipt"),
         _i("dashboard:admin_payouts", _("Payouts"), "wallet"),
+        _i("dashboard:admin_affiliates", _("Affiliates"), "users"),
         _i("dashboard:admin_kyc", _("Identity checks"), "key"),
         _i("dashboard:admin_reports", _("Reports"), "flag"),
         _i("dashboard:admin_plans", _("Seller plans"), "tag"),
@@ -85,3 +87,35 @@ def context(request, space, **extra):
            "current_view": PARENT_VIEW.get(view_name, view_name)}
     ctx.update(extra)
     return ctx
+
+
+def _group(key, label, icon, items, current):
+    links = [dict(item, active=item["url_name"] == current) for item in items]
+    return {"key": key, "label": label, "icon": icon, "links": links, "open": any(link["active"] for link in links)}
+
+
+def groups_for(space, user, current=""):
+    """Barre latérale unique (modèle Mindus Forge) : groupes repliables selon le rôle.
+    Affichage seulement : l'accès reste contrôlé par les décorateurs des vues."""
+    if space == "admin" and getattr(user, "is_internal", False):
+        groups = [_group("admin", _("Administration"), "shield", MENUS["admin"], current)]
+    else:
+        groups = [_group("account", _("My account"), "dashboard", MENUS["buyer"], current)]
+        if getattr(user, "is_seller", False):
+            groups.append(_group("seller", _("Seller"), "store", MENUS["seller"], current))
+        if getattr(user, "is_internal", False):
+            groups.append(_group("admin", _("Administration"), "shield", [_i("dashboard:admin_home", _("Admin panel"), "shield")], current))
+    groups.append(_group("market", _("Marketplace"), "store", [
+        _i("core:home", _("Home"), "external"),
+        _i("products:explore", _("Explore products"), "search"),
+        _i("sellers:list", _("Sellers"), "users"),
+        _i("sellers:pricing", _("Pricing"), "tag"),
+    ], current))
+    groups.append(_group("help", _("Help & company"), "file", [
+        _i("core:help", _("Help center"), "file"),
+        _i("core:contact", _("Support"), "mail"),
+        _i("core:about", _("About"), "users"),
+    ], current))
+    if not any(g["open"] for g in groups):
+        groups[0]["open"] = True
+    return groups
