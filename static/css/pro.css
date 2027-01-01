@@ -187,7 +187,7 @@ body.pro :where(.product-layout, .explore, .contact-layout, .page-hero, .hero-gr
 @media (max-width: 640px) { body.pro :where(.pf-grid2, .cx-grid2) { grid-template-columns: minmax(0, 1fr); } }
 
 /* grilles automatiques : une colonne ne dépasse jamais la largeur disponible */
-body.pro .grid-products, body.pro .grid-3, body.pro .quick-actions, body.pro .plans, body.pro .market-shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+body.pro .grid-products:not(.list), body.pro .grid-3, body.pro .quick-actions, body.pro .plans, body.pro .market-shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 body.pro .grid-3, body.pro .plans { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 body.pro .market-product-grid { grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr)); }
 body.pro .cx-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }

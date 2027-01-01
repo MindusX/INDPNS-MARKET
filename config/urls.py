@@ -8,6 +8,7 @@ from apps.core import views as core_views
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("i18n/setlang/", core_views.set_language_sync, name="set_language"),
+    path("i18n/status/", core_views.translation_status, name="translation_status"),
     path("accounts/", include("apps.accounts.urls")),
     path("dashboard/", include("apps.dashboard.urls")),
     path("payments/", include("apps.payments.urls")),

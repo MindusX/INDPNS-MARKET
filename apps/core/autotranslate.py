@@ -24,6 +24,9 @@ logger = logging.getLogger(__name__)
 
 DEEPL_CODES = {"zh-cn": "ZH-HANS", "pt": "PT-PT"}
 RELOAD_SECONDS = 30
+MISSING_RELOAD_SECONDS = 3     # phrase absente : un autre processus vient peut-être de la traduire
+BATCH_SIZE = 40
+SWITCH_WAIT_SECONDS = 20       # attente maximale au changement de langue
 RETRY_SECONDS = 600
 PLACEHOLDER = re.compile(r"%\([A-Za-z0-9_]+\)[a-z]|%[sd]|\{[A-Za-z0-9_]*\}")
 
@@ -32,10 +35,21 @@ _loaded = {}     # lang -> instant du dernier chargement
 _jobs = {}       # lang -> instant du dernier lancement
 _html_wanted = {}  # lang -> {hash: fragment HTML statique (pages légales)}
 _lock = threading.Lock()
+_one_at_a_time = threading.Lock()   # une seule langue à la fois : évite les refus « trop de requêtes » de DeepL
+_db_strings = (0.0, frozenset())
+
+
+class TranslationError(Exception):
+    """Message sans secret, affichable à un administrateur."""
+
+
+def api_key():
+    # espaces ou guillemets collés avec la clé dans les variables d'environnement
+    return (getattr(settings, "DEEPL_API_KEY", "") or "").strip().strip("\"'").strip()
 
 
 def enabled():
-    return bool(getattr(settings, "DEEPL_API_KEY", ""))
+    return bool(api_key())
 
 
 def _hash(text):
@@ -70,9 +84,42 @@ def source_strings():
     return frozenset(s for s in found if s and re.search(r"[^\W\d_]", s))
 
 
+def db_strings():
+    """Noms venant de la base et définis par la plateforme (catégories, licences, forfaits). Jamais les produits."""
+    global _db_strings
+    stamp, values = _db_strings
+    if time.monotonic() - stamp < 60 and stamp:
+        return values
+    found = set()
+    try:
+        from django.db import transaction
+
+        from apps.catalog.models import Category
+        from apps.licenses.models import LicenseType
+        from apps.sellers.models import SellerPlan
+
+        with transaction.atomic():
+            found.update(Category.objects.values_list("name", flat=True))
+            for row in LicenseType.objects.values_list("name", "summary", "rights", "restrictions"):
+                found.update(row[:2])
+                for items in row[2:]:
+                    found.update(items or [])
+            for name, tagline, features in SellerPlan.objects.values_list("name", "tagline", "features"):
+                found.update([name, tagline, *(features or [])])
+    except Exception:  # noqa: BLE001 - base pas encore prête
+        logger.warning("Catalog names unavailable for translation")
+    values = frozenset(s for s in found if isinstance(s, str) and re.search(r"[^\W\d_]", s))
+    _db_strings = (time.monotonic(), values)
+    return values
+
+
+def all_strings():
+    return source_strings() | db_strings()
+
+
 # ---------------------------------------------------------------- cache
-def _load(lang, force=False):
-    if not force and time.monotonic() - _loaded.get(lang, -RELOAD_SECONDS) < RELOAD_SECONDS:
+def _load(lang, force=False, max_age=RELOAD_SECONDS):
+    if not force and time.monotonic() - _loaded.get(lang, -RELOAD_SECONDS) < max_age:
         return _cache.get(lang, {})
     _loaded[lang] = time.monotonic()
     try:
@@ -95,17 +142,46 @@ def _restore(text):
     return html.unescape(re.sub(r"</?x>", "", text))
 
 
+def _host():
+    return "api-free.deepl.com" if api_key().endswith(":fx") else "api.deepl.com"
+
+
+def _error_for(status):
+    return {403: "DeepL refused the API key (403). Check DEEPL_API_KEY.",
+            456: "DeepL monthly character quota is used up (456).",
+            429: "DeepL: too many requests (429). It will be retried."}.get(status, f"DeepL error (HTTP {status}).")
+
+
 def _call_deepl(lang, texts, is_html=False):
-    key = settings.DEEPL_API_KEY
-    host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     data = {"text": texts if is_html else [_protect(t) for t in texts], "source_lang": "EN",
             "target_lang": DEEPL_CODES.get(lang, lang.upper()), "tag_handling": "html" if is_html else "xml"}
     if not is_html:
         data["ignore_tags"] = ["x"]
-    response = requests.post(f"https://{host}/v2/translate", json=data, headers={"Authorization": f"DeepL-Auth-Key {key}"}, timeout=30)
-    response.raise_for_status()
-    out = [t["text"] for t in response.json()["translations"]]
-    return out if is_html else [_restore(t) for t in out]
+    for attempt in range(4):
+        try:
+            response = requests.post(f"https://{_host()}/v2/translate", json=data,
+                                     headers={"Authorization": f"DeepL-Auth-Key {api_key()}"}, timeout=30)
+        except requests.RequestException as error:
+            status = 0
+            message = f"DeepL unreachable ({type(error).__name__})."
+        else:
+            status = response.status_code
+            if status == 200:
+                out = [t["text"] for t in response.json()["translations"]]
+                return out if is_html else [_restore(t) for t in out]
+            message = _error_for(status)
+        if status not in (0, 429, 500, 502, 503, 504, 529) or attempt == 3:
+            raise TranslationError(message)
+        time.sleep(2 ** attempt)
+
+
+def usage():
+    """(caractères utilisés, limite) du compte DeepL."""
+    response = requests.get(f"https://{_host()}/v2/usage", headers={"Authorization": f"DeepL-Auth-Key {api_key()}"}, timeout=15)
+    if response.status_code != 200:
+        raise TranslationError(_error_for(response.status_code))
+    data = response.json()
+    return data.get("character_count"), data.get("character_limit")
 
 
 def _store(lang, source, translated):
@@ -115,25 +191,43 @@ def _store(lang, source, translated):
     _cache.setdefault(lang, {})[digest] = translated
 
 
-def translate_language(lang):
-    """Traduit tout ce qui manque pour une langue. Retourne le nombre de phrases ajoutées."""
-    if not enabled() or lang == "en":
-        return 0
+def missing_strings(lang):
     done = _load(lang, force=True)
     catalog = _po_catalog(lang)
-    missing = sorted(s for s in source_strings() if _hash(s) not in done and s not in catalog)
-    count = 0
-    for i in range(0, len(missing), 40):
-        batch = missing[i:i + 40]
-        for source, translated in zip(batch, _call_deepl(lang, batch)):
+    # les phrases courtes d'abord (menus, boutons) : elles sont visibles en premier
+    return sorted((s for s in all_strings() if _hash(s) not in done and s not in catalog), key=lambda s: (len(s), s))
+
+
+def translate_language(lang):
+    """Traduit tout ce qui manque pour une langue. Retourne le nombre de phrases ajoutées.
+    Un lot refusé n'annule pas les autres ; l'erreur est levée à la fin (TranslationError)."""
+    if not enabled() or lang == "en":
+        return 0
+    missing = missing_strings(lang)
+    count, failure = 0, None
+    for i in range(0, len(missing), BATCH_SIZE):
+        batch = missing[i:i + BATCH_SIZE]
+        try:
+            results = _call_deepl(lang, batch)
+        except TranslationError as error:
+            failure = error
+            if "403" in str(error) or "456" in str(error):   # clé ou quota : inutile de continuer
+                break
+            continue
+        for source, translated in zip(batch, results):
             # une variable perdue casserait la page : on garde alors l'anglais
             if sorted(PLACEHOLDER.findall(source)) == sorted(PLACEHOLDER.findall(translated)):
                 _store(lang, source, translated)
                 count += 1
     for digest, fragment in list(_html_wanted.get(lang, {}).items()):
         if digest not in _cache.get(lang, {}):
-            _store(lang, fragment, _call_deepl(lang, [fragment], is_html=True)[0])
-            count += 1
+            try:
+                _store(lang, fragment, _call_deepl(lang, [fragment], is_html=True)[0])
+                count += 1
+            except TranslationError as error:
+                failure = error
+    if failure:
+        raise failure
     return count
 
 
@@ -149,28 +243,45 @@ def _po_catalog(lang):
 def _run(lang):
     from django.db import connection
     try:
-        translate_language(lang)
-    except Exception:  # noqa: BLE001 - quota, réseau : nouvel essai plus tard ; ne jamais journaliser la clé
-        logger.warning("Automatic translation failed for %s", lang)
+        with _one_at_a_time:
+            translate_language(lang)
+    except TranslationError as error:
+        logger.warning("Automatic translation incomplete for %s: %s", lang, error)
+    except Exception as error:  # noqa: BLE001 - ne jamais journaliser la clé
+        logger.warning("Automatic translation failed for %s (%s)", lang, type(error).__name__)
     finally:
         connection.close()
 
 
-def _schedule(lang):
+def _schedule(lang, now=False):
     with _lock:
-        if time.monotonic() - _jobs.get(lang, -RETRY_SECONDS) < RETRY_SECONDS:
-            return
+        if not now and time.monotonic() - _jobs.get(lang, -RETRY_SECONDS) < RETRY_SECONDS:
+            return None
         _jobs[lang] = time.monotonic()
-    threading.Thread(target=_run, args=(lang,), daemon=True).start()
+    thread = threading.Thread(target=_run, args=(lang,), daemon=True)
+    thread.start()
+    return thread
+
+
+def prepare(lang, wait=SWITCH_WAIT_SECONDS):
+    """Au changement de langue : traduit tout de suite et attend, pour que la page suivante soit déjà traduite."""
+    if not enabled() or lang == "en" or not missing_strings(lang):
+        return
+    thread = _schedule(lang, now=True)
+    thread.join(wait)
+    _load(lang, force=True)
 
 
 # ---------------------------------------------------------------- lecture
 def lookup(lang, message):
     if not enabled():
         return None
-    hit = _load(lang).get(_hash(message))
-    if hit is None and message in source_strings():
-        _schedule(lang)
+    digest = _hash(message)
+    hit = _load(lang).get(digest)
+    if hit is None and (message in source_strings() or message in _db_strings[1] or message in db_strings()):
+        hit = _load(lang, max_age=MISSING_RELOAD_SECONDS).get(digest)
+        if hit is None:
+            _schedule(lang)
     return hit
 
 

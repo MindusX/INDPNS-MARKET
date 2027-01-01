@@ -115,9 +115,10 @@
 .price { font-family: var(--font-mono); font-weight: 600; }
 .price small { font-family: var(--font-ui); font-weight: 400; color: var(--color-text-muted); font-size: .76rem; }
 .grid-products.list { grid-template-columns: 1fr; gap: 12px; }
-.grid-products.list .pcard { flex-direction: row; }
+.grid-products.list .pcard { flex-direction: row; align-items: stretch; }
+.grid-products.list .pcard-body { min-width: 0; padding-right: 56px; }
 .grid-products.list .pcard-cover { width: 240px; aspect-ratio: 16 / 10; border-bottom: 0; border-right: 1px solid var(--color-border); flex: none; }
-@media (max-width: 640px) { .grid-products.list .pcard { flex-direction: column; } .grid-products.list .pcard-cover { width: 100%; border-right: 0; border-bottom: 1px solid var(--color-border); } }
+@media (max-width: 640px) { .grid-products.list .pcard-body { padding-right: 16px; } .grid-products.list .pcard { flex-direction: column; } .grid-products.list .pcard-cover { width: 100%; border-right: 0; border-bottom: 1px solid var(--color-border); } }
 
 /* ---------- Explore ---------- */
 .explore-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }

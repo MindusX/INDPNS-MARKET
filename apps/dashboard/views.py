@@ -143,6 +143,8 @@ def user_settings(request):
             if lang in dict(settings.LANGUAGES):
                 u.preferred_language = lang
                 set_language_cookie(response, lang)
+                from apps.core.autotranslate import prepare
+                prepare(lang)
                 translation.activate(lang)          # le message de confirmation sort dans la nouvelle langue
             u.save(update_fields=["theme", "preferred_language"])
         elif action == "notifications":

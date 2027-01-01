@@ -1,5 +1,8 @@
 import { toast } from "./favorites.js";
 
+// textes traduits, fournis par templates/components/head.html
+const t = (name, fallback) => document.querySelector(`meta[name="t-${name}"]`)?.content || fallback;
+
 export function initUI() {
   // Apparition progressive (respecte prefers-reduced-motion)
   const els = document.querySelectorAll(".reveal");
@@ -24,16 +27,16 @@ export function initUI() {
 
   // Messages fermables
   document.querySelectorAll(".message").forEach((m) => {
-    const x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Dismiss"); x.innerHTML = '<i data-lucide="x" class="lu lu-16" aria-hidden="true"></i>'; x.addEventListener("click", () => m.remove()); m.appendChild(x);
+    const x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", t("dismiss", "Dismiss")); x.innerHTML = '<i data-lucide="x" class="lu lu-16" aria-hidden="true"></i>'; x.addEventListener("click", () => m.remove()); m.appendChild(x);
     if (m.classList.contains("success")) setTimeout(() => m.remove(), 6000);
   });
 
   // Mot de passe : afficher/masquer + jauge de robustesse
   document.querySelectorAll("input[type=password]").forEach((inp) => {
     const wrap = document.createElement("div"); wrap.className = "pw-field"; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
-    const b = document.createElement("button"); b.type = "button"; b.className = "pw-toggle"; b.setAttribute("aria-label", "Show password");
+    const b = document.createElement("button"); b.type = "button"; b.className = "pw-toggle"; b.setAttribute("aria-label", t("show-password", "Show password"));
     b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-    b.addEventListener("click", () => { const show = inp.type === "password"; inp.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); });
+    b.addEventListener("click", () => { const show = inp.type === "password"; inp.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? t("hide-password", "Hide password") : t("show-password", "Show password")); });
     wrap.appendChild(b);
     if (/password1|new_password1/.test(inp.name)) {
       const m = document.createElement("div"); m.className = "pw-meter"; m.innerHTML = "<span></span>"; wrap.after(m);
@@ -47,7 +50,7 @@ export function initUI() {
 
   // Copier le lien
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy || location.href); toast(b.dataset.done || "Link copied"); } catch (e) { toast("Copy failed"); }
+    try { await navigator.clipboard.writeText(b.dataset.copy || location.href); toast(b.dataset.done || t("link-copied", "Link copied")); } catch (e) { toast(t("copy-failed", "Copy failed")); }
   }));
 
   // Onglets de la page produit : scroll-spy

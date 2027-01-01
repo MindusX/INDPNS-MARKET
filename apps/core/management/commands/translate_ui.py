@@ -16,4 +16,7 @@ class Command(BaseCommand):
             raise CommandError("DEEPL_API_KEY n'est pas définie.")
         langs = [x for x in options["langs"].split(",") if x] or [code for code, _ in settings.LANGUAGES if code != "en"]
         for lang in langs:
-            self.stdout.write(f"{lang} : {autotranslate.translate_language(lang)} phrase(s) ajoutée(s)")
+            try:
+                self.stdout.write(f"{lang} : {autotranslate.translate_language(lang)} phrase(s) ajoutée(s)")
+            except autotranslate.TranslationError as error:
+                self.stderr.write(f"{lang} : {error}")

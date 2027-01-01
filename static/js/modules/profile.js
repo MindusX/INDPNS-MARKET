@@ -313,7 +313,7 @@ function initShare() {
       try { await navigator.share(data); } catch (err) { /* partage annulé par l'utilisateur */ }
       return;
     }
-    try { await navigator.clipboard.writeText(data.url); toast(b.dataset.done || "Link copied"); } catch (err) { toast("Copy failed"); }
+    try { await navigator.clipboard.writeText(data.url); toast(b.dataset.done || document.querySelector('meta[name="t-link-copied"]')?.content || "Link copied"); } catch (err) { toast(document.querySelector('meta[name="t-copy-failed"]')?.content || "Copy failed"); }
   });
 }
 

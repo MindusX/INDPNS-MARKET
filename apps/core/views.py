@@ -201,7 +201,35 @@ def set_language_sync(request):
     """set_language de Django + mémorisation du choix sur le compte connecté."""
     response = set_language(request)
     code = request.POST.get("language", "")
+    if request.method == "POST" and code in dict(settings.LANGUAGES):
+        from .autotranslate import prepare
+        prepare(code)
     if request.method == "POST" and request.user.is_authenticated and code in dict(settings.LANGUAGES):
         request.user.preferred_language = code
         request.user.save(update_fields=["preferred_language"])
     return response
+
+
+def translation_status(request):
+    """/i18n/status/?lang=de — réservé à l'équipe : dit pourquoi une langue n'est pas traduite (sans montrer la clé)."""
+    from . import autotranslate
+
+    if not (request.user.is_authenticated and request.user.is_staff):
+        raise Http404
+    lines = [f"DEEPL_API_KEY: {'set' if autotranslate.enabled() else 'MISSING'}"]
+    lang = request.GET.get("lang", "de")
+    if lang not in dict(settings.LANGUAGES) or lang == "en":
+        lang = "de"
+    if autotranslate.enabled():
+        try:
+            used, limit = autotranslate.usage()
+            lines.append(f"DeepL usage: {used} / {limit} characters")
+            autotranslate._call_deepl(lang, ["Settings"])
+            lines.append(f"Test translation to {lang}: OK")
+        except autotranslate.TranslationError as error:
+            lines.append(str(error))
+        except Exception as error:  # noqa: BLE001
+            lines.append(f"DeepL unreachable ({type(error).__name__}).")
+    total = len(autotranslate.all_strings())
+    lines.append(f"Still missing in {lang}: {len(autotranslate.missing_strings(lang))} of {total} phrases")
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
