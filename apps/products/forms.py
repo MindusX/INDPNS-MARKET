@@ -94,7 +94,7 @@ class OpenSourceForm(forms.ModelForm):
 class GalleryForm(forms.ModelForm):
     class Meta:
         model = ProductImage
-        fields = ["image", "caption"]
+        fields = ["caption", "image"]
 
     def clean_image(self):
         f = self.cleaned_data["image"]

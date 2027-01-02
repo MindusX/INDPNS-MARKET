@@ -33,19 +33,19 @@
   {% if product.status != "draft" %}<a href="{{ product.get_absolute_url }}">{% trans "Preview page" %}</a>{% endif %}</div>
 {% elif step == "media" %}
   {% if product.cover and product.cover.name in missing_media %}<div class="notice notice-warning">{% trans "The cover image file is missing from storage (it was probably uploaded before permanent storage was enabled). Upload the cover again below." %}</div>{% endif %}
-  <form class="card form-card" method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="cover">
-    <h2>{% trans "Cover image" %}</h2>{% if product.cover %}<img class="wz-cover" src="{{ product.cover.url }}" alt="">{% endif %}
-    {% with form=cover_form %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Save cover" %}</button></form>
-  <div class="card form-card"><h2>{% trans "Gallery" %}</h2>
+  <form class="card form-card" id="up-cover" action="#up-cover" method="post" enctype="multipart/form-data" data-auto-upload>{% csrf_token %}<input type="hidden" name="action" value="cover">
+    <h2>{% trans "Cover image" %}</h2><p class="muted au-hint">{% trans "The upload starts as soon as you choose a file." %}</p>{% if product.cover %}<img class="wz-cover" src="{{ product.cover.url }}" alt="">{% endif %}
+    {% with form=cover_form %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit" data-upload-fallback>{% trans "Save cover" %}</button></form>
+  <div class="card form-card" id="up-gallery"><h2>{% trans "Gallery" %}</h2><p class="muted au-hint">{% trans "Type the caption first (optional): the upload starts as soon as you choose an image." %}</p>
     <div class="wz-gallery">{% for i in product.images.all %}<form method="post" action="{% url 'dashboard:product_image_delete' product.pk i.pk %}">{% csrf_token %}<img src="{{ i.image.url }}" alt="" width="110">{% if i.image.name in missing_media %}<small class="muted" style="display:block">{% trans "File missing: remove it and upload it again." %}</small>{% endif %}<button class="btn btn-sm btn-block" type="submit">{% trans "Remove" %}</button></form>{% endfor %}</div>
-    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="gallery">{% with form=gform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Add image" %}</button></form></div>
+    <form action="#up-gallery" method="post" enctype="multipart/form-data" data-auto-upload>{% csrf_token %}<input type="hidden" name="action" value="gallery">{% with form=gform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit" data-upload-fallback>{% trans "Add image" %}</button></form></div>
   {% if product.is_open_source %}
   <form class="card form-card" method="post">{% csrf_token %}<input type="hidden" name="action" value="repository"><h2>{% trans "Source code" %}</h2>
     <p class="muted">{% trans "Give a public repository URL, upload a file below, or both." %}</p>{% with form=rform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Save repository" %}</button></form>
   {% endif %}
-  <div class="card form-card"><h2>{% trans "Files" %}</h2>
+  <div class="card form-card" id="up-file"><h2>{% trans "Files" %}</h2>
     <table class="table"><tbody>{% for v in product.versions.all %}<tr><td>v{{ v.version }}</td><td>{{ v.file_size|filesizeformat }}</td><td><span class="badge {% if v.is_safe %}badge-success{% else %}badge-warning{% endif %}">{{ v.get_scan_status_display }}</span></td></tr>{% empty %}<tr><td class="muted">{% trans "No file uploaded yet" %}</td></tr>{% endfor %}</tbody></table>
-    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="file">{% with form=vform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit">{% trans "Upload" %}</button></form>
+    <p class="muted au-hint">{% trans "The upload starts as soon as you choose a file." %}</p><form action="#up-file" method="post" enctype="multipart/form-data" data-auto-upload>{% csrf_token %}<input type="hidden" name="action" value="file">{% with form=vform %}{% include "auth/_form.html" %}{% endwith %}<button class="btn" type="submit" data-upload-fallback>{% trans "Upload" %}</button></form>
     <p class="muted">{% trans "Files are never executed. They are validated, hashed and scanned before they can be published." %}</p></div>
   <div class="wz-nav"><a class="btn" href="{% url 'dashboard:product_edit' product.pk prev_step %}">{% trans "Back" %}</a>
     {% if step_done or product.status == "approved" %}<a class="btn btn-primary" href="{% url 'dashboard:product_edit' product.pk next_step %}">{% trans "Continue" %}</a>

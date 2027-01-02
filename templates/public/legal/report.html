@@ -10,7 +10,7 @@
 <h2 id="privacy">4. Données personnelles</h2>
 <p>Pour exercer vos droits sur vos données, voir la <a href="{% url 'core:legal' 'privacy' %}#rights">politique de confidentialité</a>.</p>
 <h2 id="contact">5. Coordonnées juridiques</h2>
-<ul><li>E-mail juridique : <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> (données personnelles : <a href="mailto:dpo@mindusforge.dev">dpo@mindusforge.dev</a> ; support : <a href="mailto:support@mindusforge.dev">support@mindusforge.dev</a>)</li><li>Adresse postale : Indpns, République dominicaine</li><li>Représentante pour les autorités : Claire Delacroix, présidente</li></ul><p>À défaut, utilisez le <a href="{% url 'core:contact' %}">formulaire de contact</a>.</p>
+<ul><li>Questions juridiques, données personnelles et support : <a href="{% url 'core:contact' %}">formulaire de contact</a> (précisez le sujet dans votre message)</li><li>Adresse postale : Indpns, République dominicaine</li><li>Représentante pour les autorités : Claire Delacroix, présidente</li></ul>
 {% else %}{% autotranslate %}
 <p class="legal-lead">Use this page to report content, file a claim or write to us about a legal matter.</p>
 <h2 id="report">1. Reporting a product or content</h2>
@@ -22,5 +22,5 @@
 <h2 id="privacy">4. Personal data</h2>
 <p>To exercise your data rights, see the <a href="{% url 'core:legal' 'privacy' %}#rights">privacy policy</a>.</p>
 <h2 id="contact">5. Legal contact details</h2>
-<ul><li>Legal email: <a href="mailto:legal@mindusforge.dev">legal@mindusforge.dev</a> (personal data: <a href="mailto:dpo@mindusforge.dev">dpo@mindusforge.dev</a>; support: <a href="mailto:support@mindusforge.dev">support@mindusforge.dev</a>)</li><li>Postal address: Indpns, Dominican Republic</li><li>Representative for authorities: Claire Delacroix, President</li></ul><p>Otherwise, use the <a href="{% url 'core:contact' %}">contact form</a>.</p>
+<ul><li>Legal matters, personal data and support: <a href="{% url 'core:contact' %}">contact form</a> (state the subject in your message)</li><li>Postal address: Indpns, Dominican Republic</li><li>Representative for authorities: Claire Delacroix, President</li></ul>
 {% endautotranslate %}{% endif %}

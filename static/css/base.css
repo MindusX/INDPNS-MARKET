@@ -126,3 +126,29 @@ table.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .icon-btn:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
 a.text-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
+
+/* Envoi automatique des fichiers : roue d'attente */
+.au-on [data-upload-fallback] { display: none !important; }
+.au-hint { display: none; font-size: .85rem; }
+html:not(.no-js) .au-hint { display: block; }
+[id^="up-"] { scroll-margin-top: 80px; }
+.au-host { position: relative; }
+.au-busy { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-radius: inherit; background: var(--color-surface); opacity: .94; font-weight: 600; }
+.au-spinner { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 3px solid var(--color-border-strong); border-top-color: var(--color-accent-2); animation: spin .8s linear infinite; }
+.au-preview { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: .85rem; }
+.au-preview .au-spinner { width: 28px; height: 28px; }
+
+/* Barres de défilement : suivent le thème choisi (clair / sombre) */
+:root { color-scheme: light; --scrollbar-track: var(--color-surface-2); --scrollbar-thumb: var(--color-border-strong); --scrollbar-thumb-hover: var(--color-text-muted); }
+:root[data-theme="dark"] { color-scheme: dark; }
+@supports (scrollbar-color: auto) {
+  html { scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+  * { scrollbar-width: thin; }
+  html { scrollbar-width: auto; }
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; border: 2px solid var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+}
